@@ -1,5 +1,37 @@
 # TODOS
 
+## Visual editing / Presentation
+
+### Pin the Studio to the lockfile instead of the auto-update CDN
+
+**Priority:** P2
+The `/studio` CSP allows `https://sanity-cdn.com` (apex) in `script-src`/`connect-src` because Studio 6.9 fetches its auto-update modules from `MODULES_HOST`. That grants a remote CDN permission to execute JavaScript in the alanis.dev origin — code that never passes through `pnpm-lock.yaml`. Setting `autoUpdates: false` in `sanity.config.ts` would let the apex host be dropped, keeping only `core.sanity-cdn.com` for the Presentation bridge. Raised by the security specialist during v0.7.0 ship review.
+
+### Scope frame-ancestors to the routes Presentation actually previews
+
+**Priority:** P3
+`frame-ancestors 'self'` + `X-Frame-Options: SAMEORIGIN` are applied site-wide via `source: "/:path*"`, though only blog routes are ever framed by the Studio. A narrower rule on the blog paths (leaving the rest at `'none'`/`DENY`) would shrink the surface. Low real-world exposure — same-origin framing needs an attacker to already have content on the origin.
+
+### End-to-end coverage for the preview flow
+
+**Priority:** P2
+The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, but nothing exercises the real handshake. Also worth an e2e assertion that the public site ships no `sanity-visual-editing` overlay. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
+
+### Deduplicate the post-detail Sanity fetch
+
+**Priority:** P3
+`src/app/[locale]/blog/[slug]/page.tsx` fetches the same document twice per request — once in `generateMetadata`, once in the page body — with slightly different projections, so Next's request memoization cannot dedupe them. Wrapping one loader in React `cache()` with a superset projection collapses it to a single round-trip. Pre-existing, made slightly heavier under draft mode by the stega payload.
+
+### Reduce repeated stegaClean work in list rendering
+
+**Priority:** P3
+`src/components/Blog/Posts.tsx` calls `stegaClean` inside the sort comparator, so it runs O(n log n) times instead of O(n), plus three more per row. Decorate-sort-undecorate (map once to precomputed clean values, sort on those) would make it O(n). `stegaClean` is a JSON round-trip plus a regex pass, and it runs on the published path too where no payload can exist.
+
+### Author byline is inconsistent between blog cards and article pages
+
+**Priority:** P3
+Now that authors render (fixed in v0.7.0), the index cards show "date · Author" but the article header shows only the date, while the article's JSON-LD asserts an author the page never displays. Either render the byline on the article header or drop it from the card so the two surfaces agree. Raised by the design specialist during v0.7.0 ship review.
+
 ## CI / Infrastructure
 
 ### Run the Sanity Studio e2e spec in CI
