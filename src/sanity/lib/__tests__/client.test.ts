@@ -1,10 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-// Mock next-sanity to prevent validation errors when projectId is empty
+// Mock next-sanity to prevent validation errors when projectId is empty.
+// `withConfig` returns a distinguishable client so tests can assert which of
+// the two clients a fetch was routed through.
+// Implementations are (re)assigned in beforeEach — the suite's afterEach calls
+// vi.restoreAllMocks(), which strips any implementation set at declaration
+const draftFetch = vi.fn();
+const publishedFetch = vi.fn();
+const withConfig = vi.fn();
+
 vi.mock("next-sanity", () => ({
   createClient: vi.fn(() => ({
-    fetch: vi.fn().mockResolvedValue([]),
+    fetch: publishedFetch,
+    withConfig,
   })),
+}));
+
+// draftMode() is controlled per-test; default is off
+const draftModeEnabled = { value: false };
+vi.mock("next/headers", () => ({
+  draftMode: vi.fn(async () => ({ isEnabled: draftModeEnabled.value })),
 }));
 
 // Mock @sanity/image-url
@@ -28,12 +43,20 @@ describe("Sanity Client", () => {
     vi.resetModules();
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
+    draftFetch.mockReset().mockResolvedValue(["draft-result"]);
+    publishedFetch.mockReset().mockResolvedValue(["published-result"]);
+    withConfig.mockReset().mockReturnValue({
+      fetch: draftFetch,
+      __isDraft: true,
+    });
+    draftModeEnabled.value = false;
     // Set up default environment
     process.env = {
       ...originalEnv,
       NEXT_PUBLIC_SANITY_PROJECT_ID: "test-project",
       NEXT_PUBLIC_SANITY_DATASET: "test-dataset",
     };
+    delete process.env.SANITY_API_READ_TOKEN;
   });
 
   afterEach(() => {
@@ -85,6 +108,96 @@ describe("Sanity Client", () => {
       const result = await safeFetchSingle("*[_type == 'post'][0]");
 
       expect(result).toBeNull();
+    });
+  });
+
+  describe("draft mode client selection", () => {
+    it("uses the published client when draft mode is off", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-token";
+      draftModeEnabled.value = false;
+
+      const { safeFetch } = await import("../client");
+      const result = await safeFetch("*[_type == 'post']");
+
+      expect(result).toEqual(["published-result"]);
+      expect(draftFetch).not.toHaveBeenCalled();
+    });
+
+    it("uses the draft client when draft mode is on", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-token";
+      draftModeEnabled.value = true;
+
+      const { safeFetch } = await import("../client");
+      const result = await safeFetch("*[_type == 'post']");
+
+      expect(result).toEqual(["draft-result"]);
+      expect(publishedFetch).not.toHaveBeenCalled();
+    });
+
+    it("stays on the published client when no read token is configured", async () => {
+      // CI has no token; draft mode must never be able to engage there
+      draftModeEnabled.value = true;
+
+      const { safeFetch } = await import("../client");
+      const result = await safeFetch("*[_type == 'post']");
+
+      expect(result).toEqual(["published-result"]);
+      expect(draftFetch).not.toHaveBeenCalled();
+    });
+
+    it("falls back to the published client when next/headers is unavailable", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-token";
+      const { draftMode } = await import("next/headers");
+      vi.mocked(draftMode).mockRejectedValueOnce(
+        new Error("called outside a request scope"),
+      );
+
+      const { safeFetchSingle } = await import("../client");
+      const result = await safeFetchSingle("*[_type == 'post'][0]");
+
+      expect(result).toEqual(["published-result"]);
+    });
+  });
+
+  describe("draft client configuration", () => {
+    // Asserted through getSanityClient, the module's only public entry point.
+    // The draft factory is deliberately module-private so no caller can reach
+    // past the draft-mode guard and fetch drafts unconditionally.
+    it("configures the draft client for drafts with stega pointed at the studio", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-read-token";
+      draftModeEnabled.value = true;
+
+      const { getSanityClient } = await import("../client");
+      await getSanityClient();
+
+      expect(withConfig).toHaveBeenCalledWith({
+        token: "test-read-token",
+        perspective: "drafts",
+        useCdn: false,
+        stega: { enabled: true, studioUrl: "/studio" },
+      });
+    });
+
+    it("builds the draft client once and reuses it", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-read-token";
+      draftModeEnabled.value = true;
+
+      const { getSanityClient } = await import("../client");
+      const first = await getSanityClient();
+      const second = await getSanityClient();
+
+      expect(first).toBe(second);
+      expect(withConfig).toHaveBeenCalledTimes(1);
+    });
+
+    it("never constructs the token-bearing client when draft mode is off", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-read-token";
+      draftModeEnabled.value = false;
+
+      const { getSanityClient } = await import("../client");
+      await getSanityClient();
+
+      expect(withConfig).not.toHaveBeenCalled();
     });
   });
 
