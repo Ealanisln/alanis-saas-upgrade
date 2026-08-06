@@ -2,7 +2,7 @@
  * TypeScript types for Sanity documents
  */
 
-import type { PortableTextBlock } from '@portabletext/types';
+import type { PortableTextBlock } from "@portabletext/types";
 
 /**
  * Internationalized field structure
@@ -17,10 +17,10 @@ export interface I18nValue<T = string> {
  * Sanity image structure
  */
 export interface SanityImage {
-  _type: 'image';
+  _type: "image";
   asset: {
     _ref: string;
-    _type: 'reference';
+    _type: "reference";
   };
   alt?: string;
   hotspot?: {
@@ -41,7 +41,7 @@ export interface SanityImage {
  * Sanity slug structure
  */
 export interface SanitySlug {
-  _type: 'slug';
+  _type: "slug";
   current: string;
 }
 
@@ -60,7 +60,7 @@ export interface SanityDocument {
  * Author document
  */
 export interface SanityAuthor extends SanityDocument {
-  _type: 'author';
+  _type: "author";
   name: string;
   slug: SanitySlug;
   image?: SanityImage;
@@ -71,27 +71,40 @@ export interface SanityAuthor extends SanityDocument {
  * Category document
  */
 export interface SanityCategory extends SanityDocument {
-  _type: 'category';
+  _type: "category";
   title: I18nValue<string>[];
   slug: SanitySlug;
   description?: I18nValue<string>[];
 }
 
 /**
+ * Author as the blog GROQ queries actually return it.
+ *
+ * The two blog queries dereference the author into different shapes:
+ * the index projects `author->{_id, name}` (an object), while the post detail
+ * projects `"author": author->name` (a bare string). Both reach localizePost,
+ * so it passes the value through untouched and each consumer narrows on typeof.
+ * A raw `{_ref}` only survives when a query forgets to dereference.
+ */
+export type ProjectedAuthor = string | { _id?: string; name?: string };
+
+/**
  * Post document
  */
 export interface SanityPost extends SanityDocument {
-  _type: 'post';
+  _type: "post";
   title: I18nValue<string>[];
   slug: SanitySlug;
-  author?: {
-    _ref: string;
-    _type: 'reference';
-  };
+  author?:
+    | {
+        _ref: string;
+        _type: "reference";
+      }
+    | ProjectedAuthor;
   mainImage?: SanityImage;
   categories?: Array<{
     _ref: string;
-    _type: 'reference';
+    _type: "reference";
   }>;
   publishedAt?: string;
   smallDescription?: I18nValue<string>[];
@@ -110,7 +123,7 @@ export interface LocalizedPost {
   _updatedAt: string;
   title: string;
   slug: SanitySlug;
-  author?: SanityAuthor;
+  author?: ProjectedAuthor;
   mainImage?: SanityImage;
   categories?: SanityCategory[];
   publishedAt?: string;
