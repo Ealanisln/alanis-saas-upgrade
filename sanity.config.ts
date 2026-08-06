@@ -9,6 +9,7 @@ import { structureTool } from "sanity/structure";
 import { internationalizedArray } from "sanity-plugin-internationalized-array";
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
+import { STUDIO_BASE_PATH } from "@/sanity/constants";
 import { apiVersion, dataset, projectId } from "@/sanity/env";
 import { schema } from "@/sanity/schema";
 
@@ -19,7 +20,7 @@ const languages = [
 ];
 
 export default defineConfig({
-  basePath: "/studio",
+  basePath: STUDIO_BASE_PATH,
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schema' folder

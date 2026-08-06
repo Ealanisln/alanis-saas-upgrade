@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Live preview in the Studio. Open a post, hit **Presentation**, and the real site renders next to the editor with your unpublished draft in place — click any paragraph, heading or the cover image on that preview and the editor jumps straight to that field. Previously the only way to see how a post looked was to publish it. Works in both English and Spanish; needs a Viewer-role `SANITY_API_READ_TOKEN` (documented in the README)
+- Presentation's drafts/published switcher works, so you can check what the public actually sees without leaving the editor
 
 ### Fixed
 

@@ -16,10 +16,18 @@ vi.mock("next-sanity", () => ({
   })),
 }));
 
-// draftMode() is controlled per-test; default is off
+// draftMode() and the perspective cookie are controlled per-test.
+// Default: draft mode off, no cookie set (so the client falls back to "drafts").
 const draftModeEnabled = { value: false };
+const perspectiveCookie: { value: string | undefined } = { value: undefined };
 vi.mock("next/headers", () => ({
   draftMode: vi.fn(async () => ({ isEnabled: draftModeEnabled.value })),
+  cookies: vi.fn(async () => ({
+    get: (name: string) =>
+      name === "sanity-preview-perspective" && perspectiveCookie.value
+        ? { name, value: perspectiveCookie.value }
+        : undefined,
+  })),
 }));
 
 // Mock @sanity/image-url
@@ -50,6 +58,7 @@ describe("Sanity Client", () => {
       __isDraft: true,
     });
     draftModeEnabled.value = false;
+    perspectiveCookie.value = undefined;
     // Set up default environment
     process.env = {
       ...originalEnv,
@@ -178,7 +187,38 @@ describe("Sanity Client", () => {
       });
     });
 
-    it("builds the draft client once and reuses it", async () => {
+    // Regression: the perspective used to be hard-coded to "drafts", which
+    // made Presentation's perspective switcher inert — selecting "Published"
+    // re-rendered and still showed unpublished content. next-sanity passes the
+    // Studio's selection through this cookie.
+    it("honours the perspective cookie set by the Studio", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-read-token";
+      draftModeEnabled.value = true;
+      perspectiveCookie.value = "published";
+
+      const { getSanityClient } = await import("../client");
+      await getSanityClient();
+
+      expect(withConfig).toHaveBeenCalledWith(
+        expect.objectContaining({ perspective: "published" }),
+      );
+    });
+
+    it("caches per perspective so a switch is not pinned to the first value", async () => {
+      process.env.SANITY_API_READ_TOKEN = "test-read-token";
+      draftModeEnabled.value = true;
+
+      const { getSanityClient } = await import("../client");
+      perspectiveCookie.value = "drafts";
+      await getSanityClient();
+      perspectiveCookie.value = "published";
+      await getSanityClient();
+
+      const perspectives = withConfig.mock.calls.map((c) => c[0].perspective);
+      expect(perspectives).toEqual(["drafts", "published"]);
+    });
+
+    it("builds the draft client once and reuses it per perspective", async () => {
       process.env.SANITY_API_READ_TOKEN = "test-read-token";
       draftModeEnabled.value = true;
 

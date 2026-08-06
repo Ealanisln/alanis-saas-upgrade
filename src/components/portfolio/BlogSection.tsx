@@ -1,4 +1,3 @@
-import { draftMode } from "next/headers";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { groq, stegaClean } from "next-sanity";
@@ -46,15 +45,15 @@ const BlogSection = async ({ locale }: { locale: string }) => {
   let raw: PortfolioPost[] = [];
   if (isSanityConfigured()) {
     try {
-      const { isEnabled: isDraft } = await draftMode();
       const activeClient = await getSanityClient();
       raw = await activeClient.fetch<PortfolioPost[]>(
         portfolioPostsQuery,
         { locale },
-        // Draft reads must not sit in the 60s data cache — the whole point of
-        // preview is seeing edits immediately, and a cached draft response
-        // would show the editor stale content for up to a minute
-        isDraft ? { cache: "no-store" } : { next: { revalidate: 60 } },
+        // Unconditional by design: Next bypasses the data cache entirely in
+        // draft mode (patch-fetch.js returns the original fetch before any
+        // cache handling when workStore.isDraftMode), so preview always reads
+        // through and this window only ever applies to published traffic.
+        { next: { revalidate: 60 } },
       );
     } catch (error) {
       console.error("BlogSection: Sanity fetch failed", error);

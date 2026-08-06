@@ -8,6 +8,7 @@ import { createDataAttribute, stegaClean } from "next-sanity";
 import { portableTextComponents } from "@/components/Blog/PortableText";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
+import { STUDIO_BASE_PATH } from "@/sanity/constants";
 import { urlFor, safeFetchSingle } from "@/sanity/lib/client";
 import { localizePost, resolveAuthorName } from "@/sanity/lib/i18n";
 import type { SanityPost } from "@/sanity/lib/types";
@@ -274,6 +275,12 @@ export default async function BlogPostPage({
                   data-sanity={
                     post._id
                       ? createDataAttribute({
+                          // Must match the stega studioUrl in
+                          // src/sanity/lib/client.ts — createDataAttribute
+                          // defaults baseUrl to "/", which would make this
+                          // overlay node point somewhere no Studio exists
+                          // while every stega-tagged string points at /studio
+                          baseUrl: STUDIO_BASE_PATH,
                           id: post._id,
                           type: post._type,
                           path: "mainImage",
