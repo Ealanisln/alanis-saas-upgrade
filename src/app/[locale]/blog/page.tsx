@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { stegaClean } from "next-sanity";
 import Posts from "@/components/Blog/Posts";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
@@ -52,10 +53,13 @@ export async function generateMetadata({
 // Prepare Next.js to know which routes already exist
 export async function generateStaticParams() {
   // Use safeFetch to handle CI builds without Sanity credentials
-  const posts = await safeFetch(
+  const posts = await safeFetch<string>(
     `*[_type == "post" && defined(slug.current)][].slug.current`,
   );
-  return posts.map((slug) => ({ slug }));
+  // Draft mode is never active at build time, so these are already clean —
+  // stegaClean keeps that an invariant rather than an assumption, since a
+  // stega-tagged slug here would generate a route that can never be matched
+  return posts.map((slug) => ({ slug: stegaClean(slug) }));
 }
 
 async function getData(locale: string): Promise<SimpleBlogCard[]> {
@@ -116,16 +120,23 @@ export default async function Blog({
         url: "https://alanis.dev/images/logo.png",
       },
     },
+    // Structured data is never rendered as editable text, so every CMS-sourced
+    // value here is stega-cleaned — matching the [slug] route. Skipping this
+    // emits invisible characters into JSON-LD and into schema.org URLs whenever
+    // draft mode is on.
     blogPosts: data.map((post) => ({
       "@type": "BlogPosting",
-      headline: post.title,
-      url: generateLocalizedUrl(locale, `/blog/${post.slug?.current || ""}`),
-      dateModified: post._updatedAt,
-      datePublished: post.publishedAt,
+      headline: stegaClean(post.title),
+      url: generateLocalizedUrl(
+        locale,
+        `/blog/${stegaClean(post.slug?.current) || ""}`,
+      ),
+      dateModified: stegaClean(post._updatedAt),
+      datePublished: stegaClean(post.publishedAt),
       inLanguage: locale === "en" ? "en-US" : "es-ES",
       author: {
         "@type": "Person",
-        name: post.author?.name || "Alanis Dev",
+        name: stegaClean(post.author?.name) || "Alanis Dev",
       },
     })),
   };

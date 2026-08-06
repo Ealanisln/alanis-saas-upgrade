@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { stegaClean } from "next-sanity";
 import { urlFor } from "@/sanity/lib/client";
 import { SimpleBlogCard } from "@/types/simple-blog-card";
 
@@ -10,11 +11,14 @@ interface PostsProps {
 }
 
 const Posts = ({ data, locale }: PostsProps) => {
+  // Sort keys and URLs are stega-cleaned; only the rendered text below keeps
+  // its stega payload, which is what makes it clickable in the preview
   const sortedPosts = [...data]
     .filter((post) => post.slug?.current)
     .sort(
       (a, b) =>
-        new Date(b._updatedAt).getTime() - new Date(a._updatedAt).getTime(),
+        new Date(stegaClean(b._updatedAt)).getTime() -
+        new Date(stegaClean(a._updatedAt)).getTime(),
     );
 
   return (
@@ -22,7 +26,7 @@ const Posts = ({ data, locale }: PostsProps) => {
       {sortedPosts.map((post) => (
         <Link
           key={post._id}
-          href={`/${locale}/blog/${post.slug?.current}`}
+          href={`/${locale}/blog/${stegaClean(post.slug?.current)}`}
           className="group"
         >
           <article className="relative overflow-hidden rounded-md border border-t-border shadow-card transition-shadow duration-150 hover:shadow-card-hover">
@@ -33,20 +37,20 @@ const Posts = ({ data, locale }: PostsProps) => {
                     ? urlFor(post.mainImage).url()
                     : "/images/blog/placeholder.jpg"
                 }
-                alt={post.title || "Blog post image"}
+                alt={stegaClean(post.title) || "Blog post image"}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 priority={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-              <h3 className="absolute bottom-3 left-4 right-4 text-base font-semibold text-white">
+              <h3 className="absolute right-4 bottom-3 left-4 text-base font-semibold text-white">
                 {post.title}
               </h3>
             </div>
             <div className="p-4">
               <p className="mb-1 font-mono text-xs text-t-muted">
-                {new Date(post._updatedAt).toLocaleDateString(
+                {new Date(stegaClean(post._updatedAt)).toLocaleDateString(
                   locale === "es" ? "es-ES" : "en-US",
                   { year: "numeric", month: "short", day: "numeric" },
                 )}

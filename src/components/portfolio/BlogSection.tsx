@@ -1,9 +1,10 @@
+import { draftMode } from "next/headers";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { groq } from "next-sanity";
+import { groq, stegaClean } from "next-sanity";
 import { Link } from "@/lib/navigation";
 import { isSanityConfigured } from "@/sanity/env";
-import { client, urlFor } from "@/sanity/lib/client";
+import { getSanityClient, urlFor } from "@/sanity/lib/client";
 import {
   type CardPost,
   type PortfolioPost,
@@ -45,10 +46,15 @@ const BlogSection = async ({ locale }: { locale: string }) => {
   let raw: PortfolioPost[] = [];
   if (isSanityConfigured()) {
     try {
-      raw = await client.fetch<PortfolioPost[]>(
+      const { isEnabled: isDraft } = await draftMode();
+      const activeClient = await getSanityClient();
+      raw = await activeClient.fetch<PortfolioPost[]>(
         portfolioPostsQuery,
         { locale },
-        { next: { revalidate: 60 } },
+        // Draft reads must not sit in the 60s data cache — the whole point of
+        // preview is seeing edits immediately, and a cached draft response
+        // would show the editor stale content for up to a minute
+        isDraft ? { cache: "no-store" } : { next: { revalidate: 60 } },
       );
     } catch (error) {
       console.error("BlogSection: Sanity fetch failed", error);
@@ -123,7 +129,7 @@ const BlogSection = async ({ locale }: { locale: string }) => {
               {featured.image && (
                 <Image
                   src={urlFor(featured.image).width(1200).height(638).url()}
-                  alt={featured.imageAlt ?? featured.title}
+                  alt={stegaClean(featured.imageAlt ?? featured.title)}
                   fill
                   sizes="(max-width: 768px) 100vw, 540px"
                   className="object-cover"

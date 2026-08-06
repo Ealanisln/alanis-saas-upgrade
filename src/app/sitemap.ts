@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { stegaClean } from "next-sanity";
 import { locales, defaultLocale, siteConfig } from "@/config/i18n";
 import { safeFetch } from "@/sanity/lib/client";
 
@@ -29,15 +30,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogEntries: MetadataRoute.Sitemap = [];
 
   posts.forEach((post: SitemapPost) => {
+    // Defence in depth. This route reaches Sanity through the now draft-aware
+    // safeFetch, so in principle a stega payload could arrive here. Verified
+    // against the live API that it does not today — stega's default filter
+    // skips slugs and ISO dates — but a sitemap is machine-consumed output
+    // where an invisible character would poison a URL, and an encoded date
+    // would throw RangeError when Next serialises lastModified.
+    const slug = stegaClean(post.slug);
+    const updatedAt = stegaClean(post._updatedAt);
+
     locales.forEach((locale) => {
       const url =
         locale === defaultLocale
-          ? `${baseUrl}/blog/${post.slug}`
-          : `${baseUrl}/${locale}/blog/${post.slug}`;
+          ? `${baseUrl}/blog/${slug}`
+          : `${baseUrl}/${locale}/blog/${slug}`;
 
       blogEntries.push({
         url,
-        lastModified: new Date(post._updatedAt || new Date()),
+        lastModified: new Date(updatedAt || new Date()),
         changeFrequency: "weekly" as const,
         priority: 0.8,
         alternates: {
@@ -45,8 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             locales.map((loc) => [
               loc,
               loc === defaultLocale
-                ? `${baseUrl}/blog/${post.slug}`
-                : `${baseUrl}/${loc}/blog/${post.slug}`,
+                ? `${baseUrl}/blog/${slug}`
+                : `${baseUrl}/${loc}/blog/${slug}`,
             ]),
           ),
         },
