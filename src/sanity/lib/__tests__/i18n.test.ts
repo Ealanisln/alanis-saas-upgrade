@@ -203,6 +203,46 @@ describe("i18n utilities", () => {
       expect(result?.title).toBe("Untitled");
       expect(result?.smallDescription).toBe("");
     });
+
+    // Author was silently dropped here, so it rendered as undefined on both
+    // blog surfaces. The two queries project it differently, so both shapes
+    // must survive untouched.
+    it("should preserve an object author from the blog index query", () => {
+      const post = createMockPost({
+        author: { _id: "author-1", name: "Emmanuel Alanis" },
+      });
+      const result = localizePost(post, "en", { trackFallbacks: false });
+
+      expect(result?.author).toEqual({
+        _id: "author-1",
+        name: "Emmanuel Alanis",
+      });
+    });
+
+    it("should preserve a string author from the post detail query", () => {
+      const post = createMockPost({ author: "Emmanuel Alanis" });
+      const result = localizePost(post, "en", { trackFallbacks: false });
+
+      expect(result?.author).toBe("Emmanuel Alanis");
+    });
+
+    it("should drop an unresolved author reference", () => {
+      const post = createMockPost({
+        author: { _ref: "author-1", _type: "reference" },
+      });
+      const result = localizePost(post, "en", { trackFallbacks: false });
+
+      // Nothing renderable in a bare reference — better undefined than "[object Object]"
+      expect(result?.author).toBeUndefined();
+    });
+
+    it("should leave author undefined when the query omits it", () => {
+      const result = localizePost(createMockPost(), "en", {
+        trackFallbacks: false,
+      });
+
+      expect(result?.author).toBeUndefined();
+    });
   });
 
   describe("localizeCategory", () => {

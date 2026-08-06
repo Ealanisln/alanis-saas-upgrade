@@ -8,6 +8,7 @@
  * 4. Optionally log missing translations for debugging
  */
 
+import { stegaClean } from "next-sanity";
 import { defaultLocale } from "@/config/i18n";
 import type {
   SanityPost,
@@ -16,7 +17,29 @@ import type {
   LocalizedPost,
   LocalizedCategory,
   LocalizedAuthor,
+  ProjectedAuthor,
 } from "./types";
+
+/**
+ * Resolve a display name from either author shape the blog queries produce.
+ *
+ * The post detail query projects `"author": author->name` (a string) while the
+ * blog index projects `author->{_id, name}` (an object). Both shapes reach the
+ * render layer, so narrow on typeof rather than assuming — an object would
+ * otherwise serialize as "[object Object]" into structured data.
+ *
+ * The result is always stega-cleaned because it feeds metadata and JSON-LD,
+ * never editable text. Kept in one place so the fallback cannot drift between
+ * call sites: an unparenthesized `a ? b : c || fallback` silently applies the
+ * default to only one branch.
+ */
+export function resolveAuthorName(
+  author: ProjectedAuthor | undefined,
+  fallback: string,
+): string {
+  const name = typeof author === "string" ? author : author?.name;
+  return stegaClean(name) || fallback;
+}
 
 // ============================================================================
 // Types
@@ -338,8 +361,17 @@ export function localizePost(
     fallbackFields.push("body");
   }
 
-  // Build the localized post, explicitly omitting non-localized reference fields
-  // These will be populated separately if needed by the component
+  // Author is not a localized field, so it passes through exactly as the query
+  // projected it — an object on the blog index, a bare string on the post
+  // detail page. Consumers narrow on typeof. An unresolved `{_ref}` is dropped
+  // because there is no name in it to render.
+  const author =
+    post.author && typeof post.author === "object" && "_ref" in post.author
+      ? undefined
+      : post.author;
+
+  // Build the localized post. Non-localized fields are copied verbatim; only
+  // the i18n array fields above are collapsed to the requested locale.
   const localizedPost = {
     _id: post._id,
     _type: post._type,
@@ -347,6 +379,7 @@ export function localizePost(
     _updatedAt: post._updatedAt,
     title,
     slug: post.slug,
+    author,
     mainImage: post.mainImage,
     publishedAt: post.publishedAt,
     smallDescription,

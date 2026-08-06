@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 /**
  * This route is responsible for the built-in authoring environment using Sanity Studio.
@@ -9,12 +9,10 @@
  * https://github.com/sanity-io/next-sanity
  */
 
-import { NextStudio } from 'next-sanity/studio'
-import config from '../../../../sanity.config'
+import { NextStudio } from "next-sanity/studio";
+import config from "../../../../sanity.config";
 export default function StudioPage() {
-  return ( 
-  <div className='py-24'>
-  <NextStudio config={config} />
-  </div>
-  )
+  // NextStudio manages its own full-viewport layout — any wrapper padding
+  // shows up as dead space above and below the Studio chrome
+  return <NextStudio config={config} />;
 }

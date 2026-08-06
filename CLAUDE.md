@@ -116,6 +116,7 @@ Required:
 
 - `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`
 - `SANITY_API_TOKEN`
+- `SANITY_API_READ_TOKEN` — **Viewer**-role token, required for the Studio's Presentation preview. Without it draft mode silently no-ops: `/api/draft-mode/enable` returns 401 and `getSanityClient()` always returns the published client. Must never be `NEXT_PUBLIC_`
 - `SANITY_REVALIDATE_SECRET` (the `/api/revalidate` webhook rejects all requests without it)
 - `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_SITE_URL`
 

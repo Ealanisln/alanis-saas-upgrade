@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { groq } from "next-sanity";
+import { groq, stegaClean } from "next-sanity";
 import { Link } from "@/lib/navigation";
 import { isSanityConfigured } from "@/sanity/env";
-import { client, urlFor } from "@/sanity/lib/client";
+import { getSanityClient, urlFor } from "@/sanity/lib/client";
 import {
   type CardPost,
   type PortfolioPost,
@@ -45,9 +45,14 @@ const BlogSection = async ({ locale }: { locale: string }) => {
   let raw: PortfolioPost[] = [];
   if (isSanityConfigured()) {
     try {
-      raw = await client.fetch<PortfolioPost[]>(
+      const activeClient = await getSanityClient();
+      raw = await activeClient.fetch<PortfolioPost[]>(
         portfolioPostsQuery,
         { locale },
+        // Unconditional by design: Next bypasses the data cache entirely in
+        // draft mode (patch-fetch.js returns the original fetch before any
+        // cache handling when workStore.isDraftMode), so preview always reads
+        // through and this window only ever applies to published traffic.
         { next: { revalidate: 60 } },
       );
     } catch (error) {
@@ -123,7 +128,7 @@ const BlogSection = async ({ locale }: { locale: string }) => {
               {featured.image && (
                 <Image
                   src={urlFor(featured.image).width(1200).height(638).url()}
-                  alt={featured.imageAlt ?? featured.title}
+                  alt={stegaClean(featured.imageAlt ?? featured.title)}
                   fill
                   sizes="(max-width: 768px) 100vw, 540px"
                   className="object-cover"
