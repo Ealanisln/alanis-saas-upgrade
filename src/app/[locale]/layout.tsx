@@ -1,3 +1,4 @@
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import {
@@ -5,6 +6,7 @@ import {
   getMessages,
   setRequestLocale,
 } from "next-intl/server";
+import { VisualEditing } from "next-sanity/visual-editing";
 import Footer from "@/components/portfolio/Footer";
 import Nav from "@/components/portfolio/Nav";
 import { routing } from "@/i18n/routing";
@@ -102,6 +104,12 @@ export default async function LocaleLayout({
   // Providing all messages to the client side with explicit locale
   const messages = await getMessages({ locale });
 
+  // Click-to-edit overlays for the Presentation tool. Scoped to draft mode so
+  // the public site never ships the overlay bundle. It lives here rather than
+  // in the root layout because /studio sits outside [locale] — the Studio must
+  // not load the overlay into itself.
+  const { isEnabled: isDraftMode } = await draftMode();
+
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <Nav />
@@ -109,6 +117,7 @@ export default async function LocaleLayout({
         {children}
       </main>
       <Footer />
+      {isDraftMode && <VisualEditing />}
     </NextIntlClientProvider>
   );
 }

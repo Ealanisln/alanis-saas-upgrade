@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.0] - 2026-08-06
+
+### Added
+
+- Live preview in the Studio. Open a post, hit **Presentation**, and the real site renders next to the editor with your unpublished draft in place — click any paragraph, heading or the cover image on that preview and the editor jumps straight to that field. Previously the only way to see how a post looked was to publish it. Works in both English and Spanish; needs a Viewer-role `SANITY_API_READ_TOKEN` (documented in the README)
+- Presentation's drafts/published switcher works, so you can check what the public actually sees without leaving the editor
+
+### Fixed
+
+- Post authors were missing everywhere. The blog cards and article pages had been rendering a blank byline, and the structured data Google reads named the site instead of the writer — the localization step was silently dropping the author field
+- The Studio had a strip of dead space above and below the editor, which cost roughly 200px of working height on every screen
+- Preview links, dates and reading times stay correct while previewing. The invisible markers that make click-to-edit work no longer leak into URLs, publication dates or word counts
+
+### Changed
+
+- Sanity Studio updated to 6.9 (from 6.4), which is what makes the preview handshake work at all
+- The site may now be framed by its own Studio so the preview pane can render it. Third-party sites are still refused, so the clickjacking protection is unchanged
+
+### Security
+
+- Leaving preview mode could be redirected to an outside site. The "exit preview" link accepted a crafted address that slipped past its safety check and sent visitors to another domain, which is the shape of a convincing phishing hop from a trusted URL. It now resolves the address and refuses anything that leaves this site
+- The CMS read token is now structurally prevented from reaching the browser: it moved behind a `server-only` boundary, so any change that would bundle it into client-side code fails the build instead of shipping the secret
+
 ## [0.6.1] - 2026-07-14
 
 ### Changed

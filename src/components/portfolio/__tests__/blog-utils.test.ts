@@ -6,6 +6,27 @@ import {
   type PortfolioPost,
 } from "../blog-utils";
 
+/**
+ * Minimal reimplementation of `vercelStegaEncode` (see @vercel/stega dist),
+ * which is how the draft-mode Sanity client tags every returned string.
+ * Kept local so the tests do not depend on a transitive package.
+ */
+const STEGA_CHARS = ["​", "‌", "‍", "﻿"];
+function stegaEncode(value: string): string {
+  const bytes = new TextEncoder().encode(
+    JSON.stringify({ origin: "sanity.io", href: "/studio" }),
+  );
+  let payload = STEGA_CHARS[0].repeat(4);
+  for (const byte of bytes) {
+    payload +=
+      STEGA_CHARS[(byte >> 6) & 3] +
+      STEGA_CHARS[(byte >> 4) & 3] +
+      STEGA_CHARS[(byte >> 2) & 3] +
+      STEGA_CHARS[byte & 3];
+  }
+  return `${value}${payload}`;
+}
+
 describe("formatDate", () => {
   it("formats English dates as 'Mon D, YYYY'", () => {
     expect(formatDate("2026-06-28T12:00:00Z", "en")).toBe("Jun 28, 2026");
@@ -21,6 +42,17 @@ describe("formatDate", () => {
 
   it("returns empty string for undefined input", () => {
     expect(formatDate(undefined, "en")).toBe("");
+  });
+
+  it("formats a stega-tagged date instead of blanking it in preview", () => {
+    // Without stegaClean this parses as Invalid Date and returns ""
+    expect(formatDate(stegaEncode("2026-06-28T12:00:00Z"), "en")).toBe(
+      "Jun 28, 2026",
+    );
+  });
+
+  it("still returns empty string for a stega-tagged malformed date", () => {
+    expect(formatDate(stegaEncode("not-a-date"), "en")).toBe("");
   });
 });
 
@@ -70,6 +102,14 @@ describe("localizePortfolioPost", () => {
 
   it("builds the post href from the slug", () => {
     expect(localizePortfolioPost(post, "en").href).toBe("/blog/my-post");
+  });
+
+  it("strips stega characters from the href so the URL stays routable", () => {
+    const card = localizePortfolioPost(
+      { ...post, slug: { current: stegaEncode("my-post") } },
+      "en",
+    );
+    expect(card.href).toBe("/blog/my-post");
   });
 
   it("uses publishedAt for the date and computes read time", () => {

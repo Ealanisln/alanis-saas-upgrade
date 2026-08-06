@@ -107,6 +107,17 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // `server-only` throws unless resolved under the react-server condition,
+      // which vitest does not set — that is exactly how it guards the client
+      // build. Alias it to the package's own no-op entry so server modules
+      // (e.g. src/sanity/env.server.ts) stay importable from tests. Aliasing
+      // just this one specifier, rather than adding the react-server condition
+      // globally, keeps React on its client build so component tests still
+      // have hooks.
+      "server-only": path.resolve(
+        __dirname,
+        "node_modules/server-only/empty.js",
+      ),
     },
   },
 });
