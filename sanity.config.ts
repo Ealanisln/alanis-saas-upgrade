@@ -19,6 +19,23 @@ const languages = [
   { id: "es", title: "Spanish", icon: () => "🇪🇸" },
 ];
 
+/**
+ * Unwrap an internationalized-array title for Presentation's location labels.
+ *
+ * `title` is stored as [{_key: "en", value}, {_key: "es", value}]. Prefer
+ * English, fall back to whatever the first entry is, and tolerate a plain
+ * string in case a query ever projects one.
+ */
+function pickLocaleTitle(title: unknown): string | undefined {
+  if (typeof title === "string") return title;
+  if (!Array.isArray(title)) return undefined;
+
+  const entries = title as Array<{ _key?: string; value?: string }>;
+  return (
+    entries.find((entry) => entry?._key === "en")?.value ?? entries[0]?.value
+  );
+}
+
 export default defineConfig({
   basePath: STUDIO_BASE_PATH,
   projectId,
@@ -44,31 +61,34 @@ export default defineConfig({
       resolve: {
         locations: {
           post: defineLocations({
+            // Plain attribute paths only. Presentation embeds these values in
+            // the projection it builds, so an expression containing quotes or
+            // commas — e.g. coalesce(title[_key == "en"][0].value, ...) —
+            // breaks that query with "expected '}' following object body" and
+            // the panel hangs on "Resolving locations...". `title` therefore
+            // arrives as the raw internationalized array and is unwrapped
+            // below, in JS, where no escaping is involved.
             select: {
-              // `title` is an internationalized array, so it has to be
-              // unwrapped in GROQ before Presentation can label the location
-              title: `coalesce(title[_key == "en"][0].value, title[0].value)`,
+              title: "title",
               slug: "slug.current",
             },
-            resolve: (doc) => ({
-              locations: doc?.slug
-                ? [
-                    // Routing is localePrefix: "as-needed" and src/proxy.ts
-                    // 301s /en/* to root, so English must NOT be prefixed —
-                    // a prefixed URL would bounce through a redirect and
-                    // break the Presentation bridge
-                    {
-                      title: doc.title || "Untitled",
-                      href: `/blog/${doc.slug}`,
-                    },
-                    {
-                      title: `${doc.title || "Untitled"} (ES)`,
-                      href: `/es/blog/${doc.slug}`,
-                    },
-                    { title: "Blog index", href: "/blog" },
-                  ]
-                : [],
-            }),
+            resolve: (doc) => {
+              const title = pickLocaleTitle(doc?.title) || "Untitled";
+
+              return {
+                locations: doc?.slug
+                  ? [
+                      // Routing is localePrefix: "as-needed" and src/proxy.ts
+                      // 301s /en/* to root, so English must NOT be prefixed —
+                      // a prefixed URL would bounce through a redirect and
+                      // break the Presentation bridge
+                      { title, href: `/blog/${doc.slug}` },
+                      { title: `${title} (ES)`, href: `/es/blog/${doc.slug}` },
+                      { title: "Blog index", href: "/blog" },
+                    ]
+                  : [],
+              };
+            },
           }),
         },
       },
