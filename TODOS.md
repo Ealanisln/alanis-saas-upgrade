@@ -53,12 +53,14 @@ Deferred from the v0.5.0 redesign ship. The `@portabletext/react` 6 and `@vercel
 **Priority:** P3
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
+## Completed
+
 ### Move the blog OG image route off the Edge Runtime
 
 **Priority:** P3
 Next.js 16.4 logs "The Edge Runtime is deprecated" at build time for the route that sets `runtime = "edge"` (the blog `opengraph-image`). Switch it to the `nodejs` runtime and confirm the generated image is unchanged. Noticed during the 16.4.6 security bump (2026-12-21).
-
-## Completed
+`src/app/[locale]/blog/[slug]/opengraph-image.tsx` no longer exports `runtime`, so it runs on the default Node.js runtime (the Next 16.4 docs say to remove the export rather than set `"nodejs"`); the dead `runtime = "edge"` export in `src/lib/og-utils.tsx`, a module no route imports, is gone too. The route loads no local fonts or assets, so the JSX, size and Sanity fetch are untouched. Both build warnings are gone.
+**Completed:** unreleased (2026-12-21)
 
 ### Deduplicate the post-detail Sanity fetch
 
