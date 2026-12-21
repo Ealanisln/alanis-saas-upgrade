@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { defaultLocale } from "@/config/i18n";
+import { THEME_COLOR } from "@/config/theme";
 import { usePathname, useRouter } from "@/lib/navigation";
 import {
   CloseIcon,
@@ -72,7 +73,7 @@ const Nav = () => {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute(
         "content",
-        resolvedTheme === "dark" ? "#0F1115" : "#F7F8FA",
+        resolvedTheme === "dark" ? THEME_COLOR.dark : THEME_COLOR.light,
       );
   }, [resolvedTheme]);
 
