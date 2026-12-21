@@ -7,21 +7,6 @@
 **Priority:** P2
 The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, and `e2e/visual-editing.spec.ts` asserts the public site ships no overlay, but nothing exercises the real handshake. That e2e needs a real Sanity project with an authenticated Studio session and a Viewer `SANITY_API_READ_TOKEN`. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
 
-### Deduplicate the post-detail Sanity fetch
-
-**Priority:** P3
-`src/app/[locale]/blog/[slug]/page.tsx` fetches the same document twice per request — once in `generateMetadata`, once in the page body — with slightly different projections, so Next's request memoization cannot dedupe them. Wrapping one loader in React `cache()` with a superset projection collapses it to a single round-trip. Pre-existing, made slightly heavier under draft mode by the stega payload.
-
-### Reduce repeated stegaClean work in list rendering
-
-**Priority:** P3
-`src/components/Blog/Posts.tsx` calls `stegaClean` inside the sort comparator, so it runs O(n log n) times instead of O(n), plus three more per row. Decorate-sort-undecorate (map once to precomputed clean values, sort on those) would make it O(n). `stegaClean` is a JSON round-trip plus a regex pass, and it runs on the published path too where no payload can exist.
-
-### Author byline is inconsistent between blog cards and article pages
-
-**Priority:** P3
-Now that authors render (fixed in v0.7.0), the index cards show "date · Author" but the article header shows only the date, while the article's JSON-LD asserts an author the page never displays. Either render the byline on the article header or drop it from the card so the two surfaces agree. Raised by the design specialist during v0.7.0 ship review.
-
 ## CI / Infrastructure
 
 ### Run the Sanity Studio e2e spec in CI
@@ -72,12 +57,40 @@ Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/ana
 **Priority:** P3
 (1) `contact.ts` builds the mail subject as `t("mailSubject") + name` — the trailing space in the translation is load-bearing and locales can't reorder; switch to an ICU placeholder `{name}`. (2) The hero Terminal typing loop ignores `prefers-reduced-motion` while the CSS animations respect it — render the finished script for reduced-motion visitors. (3) The green "AML/KYC · in production" badge keeps its light-mode pair in dark mode (~3:1 contrast); add a dark remap (e.g. `dark:text-[#34D399]`) and record it in DESIGN.md. (4) Contact email/social literals are duplicated across Contact/Footer/ContactForm/email.ts — import from `siteConfig`. (5) The theme-color hexes are hand-synced across Nav.tsx/layout.tsx/index.css — centralize.
 
+### Pin the e2e env contract in playwright.config
+
+**Priority:** P3
+`e2e/contact.spec.ts` assumes no `RESEND_API_KEY`/Turnstile keys in the server env — a dev running `pnpm test:e2e` with real keys in `.env.local` would send an actual email and fail the assertion. Pin `webServer.env` (empty contact vars) in `playwright.config.ts`, and consider moving the duplicated timeout bumps from contact/dark-mode specs into the config. Also: the ES validation e2e only asserts `body` is visible — mirror the EN assertions. From the v0.6.0 release review.
+
+## Completed
+
+### Deduplicate the post-detail Sanity fetch
+
+**Priority:** P3
+`src/app/[locale]/blog/[slug]/page.tsx` fetches the same document twice per request — once in `generateMetadata`, once in the page body — with slightly different projections, so Next's request memoization cannot dedupe them. Wrapping one loader in React `cache()` with a superset projection collapses it to a single round-trip. Pre-existing, made slightly heavier under draft mode by the stega payload.
+One `getPost(slug)` loader (`src/app/[locale]/blog/[slug]/get-post.ts`) wrapped in React `cache()` now serves both `generateMetadata` and the page body from the superset `postDetailQuery` in `src/sanity/lib/queries.ts`.
+**Completed:** unreleased (2026-12-21)
+
+### Reduce repeated stegaClean work in list rendering
+
+**Priority:** P3
+`src/components/Blog/Posts.tsx` calls `stegaClean` inside the sort comparator, so it runs O(n log n) times instead of O(n), plus three more per row. Decorate-sort-undecorate (map once to precomputed clean values, sort on those) would make it O(n). `stegaClean` is a JSON round-trip plus a regex pass, and it runs on the published path too where no payload can exist.
+`Posts.tsx` now decorates each post once (clean `_updatedAt`, slug and title), sorts on the precomputed timestamp and renders from the decorated values: 3 `stegaClean` calls per post, none in the comparator.
+**Completed:** unreleased (2026-12-21)
+
+### Author byline is inconsistent between blog cards and article pages
+
+**Priority:** P3
+Now that authors render (fixed in v0.7.0), the index cards show "date · Author" but the article header shows only the date, while the article's JSON-LD asserts an author the page never displays. Either render the byline on the article header or drop it from the card so the two surfaces agree. Raised by the design specialist during v0.7.0 ship review.
+The article header now renders "Published on {date} · {Author}" like the cards (date alone when the post has no author). JSON-LD keeps its deliberate site-level `Alanis Dev` fallback for author-less posts.
+**Completed:** unreleased (2026-12-21)
+
 ### Trim the home-page data payloads
 
 **Priority:** P3
 (1) The home GROQ query ships full post bodies (`pt::text`) just to count words server-side — compute the count in GROQ instead. (2) `NextIntlClientProvider` receives the full message bag; pass only the client-consumed namespaces (nav/hero/contact). From the v0.6.0 release review.
-
-## Completed
+(1) `portfolioPostsQuery` (moved to `src/sanity/lib/queries.ts`) returns a numeric `wordCount` computed in GROQ instead of `pt::text` bodies; `readMinutes` takes the count. (2) `[locale]/layout.tsx` passes `pickClientMessages()` (`src/i18n/client-messages.ts`: `common`, `blog`, `portfolio.{nav,hero,contact}`) to `NextIntlClientProvider`; a test scans `useTranslations` calls so a new client namespace cannot be forgotten.
+**Completed:** unreleased (2026-12-21)
 
 ### Conditional x-locale Set-Cookie for CDN cacheability
 

@@ -9,6 +9,7 @@ import {
 import { VisualEditing } from "next-sanity/visual-editing";
 import Footer from "@/components/portfolio/Footer";
 import Nav from "@/components/portfolio/Nav";
+import { pickClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { generateAlternates } from "@/lib/seo";
 
@@ -101,8 +102,10 @@ export default async function LocaleLayout({
   // Enable static rendering
   setRequestLocale(locale);
 
-  // Providing all messages to the client side with explicit locale
-  const messages = await getMessages({ locale });
+  // Only the namespaces Client Components read are serialized into the page;
+  // everything else is resolved on the server by getTranslations(). The list
+  // lives in src/i18n/client-messages.ts and is guarded by its test
+  const messages = pickClientMessages(await getMessages({ locale }));
 
   // Click-to-edit overlays for the Presentation tool. Scoped to draft mode so
   // the public site never ships the overlay bundle. It lives here rather than
