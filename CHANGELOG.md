@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.0] - 2026-12-21
+
+### Added
+
+- Vetify joins the portfolio. Featured Projects has a new card for the veterinary-clinic SaaS, with a link to the live product, and the Experience timeline has a "Founder & Lead Developer" entry between the two existing roles. Both appear in English and Spanish
+- Blog articles show who wrote them. The article header now reads "date · author", matching the cards on the blog index, which already did
+- Visitors who ask their device for reduced motion see the hero terminal already typed out instead of the typing animation
+
+### Changed
+
+- The home page and blog send less data. The home page no longer downloads every post's full text just to estimate reading time, article pages fetch their post once instead of twice, and the translation bundle sent to the browser is about a third of its previous size. Reading times may shift by a minute on a few posts because paragraphs are now counted correctly
+- The contact form's anti-bot check loads only when the form comes near the screen, a field gets focus, or someone tries to send. Before, it loaded with the page for every visitor
+- The green "AML/KYC · in production" badge is readable in dark mode. Its contrast went from about 3:1 to 8:1
+- The locale cookie is set only when the language actually changes, instead of on every response
+- Next.js updated to 16.4.6, plus routine updates to the article renderer, analytics, the HTTP client and the email library
+
+### Fixed
+
+- A name containing braces, quotes or angle brackets can no longer break the subject line of a contact-form email
+- The contact details on the page stay fixed to the published address. They could previously be swapped by a deployment setting
+
+### Security
+
+- Next.js 16.4.6 closes 16 published advisories in the framework, five of them rated critical, including remote code execution through image optimization and through generated social-preview images
+- Other sites can no longer frame any page. Framing is allowed only from this site's own editor, and only for the home page and blog pages it previews. Everything else, the editor included, refuses to be framed
+- The editor page no longer permits scripts from Sanity's general module CDN, only from the one host its preview bridge needs
+- Running the end-to-end tests on a machine with real email keys can no longer send a real email
+
+### Removed
+
+- Six outdated report files from the repository root that described the site before the redesign
+
 ## [0.7.0] - 2026-08-06
 
 ### Added
