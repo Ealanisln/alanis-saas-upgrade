@@ -9,9 +9,9 @@ import { portableTextComponents } from "@/components/Blog/PortableText";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 import { STUDIO_BASE_PATH } from "@/sanity/constants";
-import { urlFor, safeFetchSingle } from "@/sanity/lib/client";
+import { urlFor } from "@/sanity/lib/client";
 import { localizePost, resolveAuthorName } from "@/sanity/lib/i18n";
-import type { SanityPost } from "@/sanity/lib/types";
+import { getPost } from "./get-post";
 
 export const revalidate = 300;
 
@@ -25,17 +25,8 @@ export async function generateMetadata({
   const { slug, locale } = await params;
   const t = await getTranslations({ locale, namespace: "blog" });
 
-  // Get post data
-  const query = `
-    *[_type == "post" && slug.current == $slug][0] {
-      title,
-      mainImage,
-      smallDescription,
-      publishedAt,
-      "author": author->name
-    }`;
-
-  const rawPost = await safeFetchSingle<SanityPost>(query, { slug });
+  // Shared with the page body through the request-scoped cache in get-post.ts
+  const rawPost = await getPost(slug);
 
   // If no post found, return default metadata
   if (!rawPost) {
@@ -118,21 +109,8 @@ export default async function BlogPostPage({
   const t = await getTranslations({ locale, namespace: "blog" });
   const tNav = await getTranslations({ locale, namespace: "navigation" });
 
-  // Fetch post data
-  const query = `
-    *[_type == "post" && slug.current == $slug][0] {
-      _id,
-      _type,
-      "currentSlug": slug.current,
-      title,
-      body,
-      mainImage,
-      smallDescription,
-      publishedAt,
-      "author": author->name
-    }`;
-
-  const rawPost = await safeFetchSingle<SanityPost>(query, { slug });
+  // Same cached loader as generateMetadata: one Sanity round-trip per request
+  const rawPost = await getPost(slug);
 
   // Return 404 if post not found
   if (!rawPost) {
