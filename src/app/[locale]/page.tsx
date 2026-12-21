@@ -1,7 +1,5 @@
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-
-export const revalidate = 60;
 import About from "@/components/portfolio/About";
 import BlogSection from "@/components/portfolio/BlogSection";
 import Contact from "@/components/portfolio/Contact";
@@ -16,6 +14,8 @@ import {
   getLocaleCode,
   generateAlternates,
 } from "@/lib/seo";
+
+export const revalidate = 60;
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
