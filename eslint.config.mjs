@@ -71,7 +71,12 @@ const eslintConfig = [
   },
   {
     // Override for test files
-    files: ["**/__tests__/**/*", "**/*.test.ts", "**/*.test.tsx", "**/e2e/**/*"],
+    files: [
+      "**/__tests__/**/*",
+      "**/*.test.ts",
+      "**/*.test.tsx",
+      "**/e2e/**/*",
+    ],
     rules: {
       "@typescript-eslint/no-non-null-assertion": "off",
     },
@@ -83,6 +88,15 @@ const eslintConfig = [
     rules: {
       "react-hooks/rules-of-hooks": "off",
       "no-console": "off",
+    },
+  },
+  {
+    // One-off Sanity migration scripts, run by hand with `sanity exec`:
+    // console output is their progress log and documents are untyped
+    files: ["migrations/**/*"],
+    rules: {
+      "no-console": "off",
+      "@typescript-eslint/no-explicit-any": "off",
     },
   },
   {
