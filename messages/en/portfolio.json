@@ -198,7 +198,7 @@
     "phMessage": "What are you hiring for?",
     "fSend": "Send Message",
     "fNote": "Protected by Cloudflare Turnstile — your message goes straight to my inbox.",
-    "mailSubject": "Opportunity for Emmanuel — from ",
+    "mailSubject": "Opportunity for Emmanuel — from {name}",
     "fSending": "Sending…",
     "fSuccess": "Message sent — I'll get back to you within one business day.",
     "errVerify": "Please complete the anti-bot verification and try again.",
