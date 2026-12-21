@@ -89,31 +89,50 @@ const nextConfig = {
       .filter(Boolean)
       .join(" ");
 
-    const cspDirectives = [
-      "default-src 'self'",
-      scriptSrc,
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://cdn.sanity.io",
-      "font-src 'self' data:",
-      "connect-src 'self' https://*.sanity.io https://analytics.alanis.dev",
-      "frame-src 'self' https://challenges.cloudflare.com",
-      // 'self' (not 'none') so the Sanity Presentation tool at /studio can
-      // frame the site for live preview. Third-party origins are still
-      // refused, so clickjacking protection is unchanged — the only new
-      // permission is the site framing itself.
-      "frame-ancestors 'self'",
-      "form-action 'self'",
-      "base-uri 'self'",
-      "object-src 'none'",
-      "upgrade-insecure-requests",
-    ];
+    // The whole policy is one header, so a route that needs a different
+    // frame-ancestors has to be sent the complete policy again — hence a
+    // builder rather than a constant.
+    const buildCsp = (frameAncestors) =>
+      [
+        "default-src 'self'",
+        scriptSrc,
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https://cdn.sanity.io",
+        "font-src 'self' data:",
+        "connect-src 'self' https://*.sanity.io https://analytics.alanis.dev",
+        "frame-src 'self' https://challenges.cloudflare.com",
+        `frame-ancestors ${frameAncestors}`,
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "upgrade-insecure-requests",
+      ].join("; ");
 
-    const ContentSecurityPolicy = cspDirectives.join("; ");
+    // Routes the Sanity Presentation tool (/studio/presentation) loads in its
+    // preview iframe. Only these may be framed, and only by the site itself;
+    // everything else refuses framing outright. Keep in sync with
+    // presentationTool() in sanity.config.ts:
+    //   / and /es            — Presentation's default initial URL is "/" (no
+    //                          previewUrl.initial is set) and the home page
+    //                          renders Sanity posts with click-to-edit overlays
+    //   /blog…, /es/blog…    — the locations resolved for `post` documents.
+    //                          English is unprefixed: src/proxy.ts 301s /en/*
+    //   /api/draft-mode/enable — where the iframe is pointed first; it answers
+    //                          with a redirect to the preview path
+    const framableSources = [
+      "/",
+      "/es",
+      "/blog/:path*",
+      "/es/blog/:path*",
+      "/api/draft-mode/enable",
+    ];
 
     return [
       {
-        // Apply these headers to all routes
-        source: "/:path*",
+        // Baseline for every route. "/(.*)" rather than "/:path*": Next
+        // compiles sources in strict mode, where "/:path*" does not match the
+        // bare root "/" and would leave the home page with no headers at all.
+        source: "/(.*)",
         headers: [
           {
             key: "X-DNS-Prefetch-Control",
@@ -124,10 +143,9 @@ const nextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           {
-            // Legacy counterpart to frame-ancestors 'self' above — must match,
-            // or the Presentation preview iframe is blocked by the older header
+            // Legacy counterpart to frame-ancestors — the two must agree
             key: "X-Frame-Options",
-            value: "SAMEORIGIN",
+            value: "DENY",
           },
           {
             key: "X-Content-Type-Options",
@@ -148,19 +166,36 @@ const nextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: ContentSecurityPolicy,
+            value: buildCsp("'none'"),
           },
         ],
       },
+      // Next applies every matching entry in order and a later entry
+      // overwrites an earlier one that set the same key, so these must stay
+      // AFTER the baseline. Third-party origins are still refused — the only
+      // permission granted is the site framing itself.
+      ...framableSources.map((source) => ({
+        source,
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: buildCsp("'self'") },
+        ],
+      })),
       {
-        // Sanity Studio needs more permissive CSP. Two Sanity CDN hosts matter
-        // here and neither is covered by the *.sanity.io wildcards:
+        // Sanity Studio needs a more permissive CSP. It frames the site but is
+        // never framed itself, so it keeps the baseline DENY / 'none'.
+        //
+        // Two Sanity CDN hosts matter here and neither is covered by the
+        // *.sanity.io wildcards (a CSP host never covers its own apex either):
         //   core.sanity-cdn.com — bridge.js, how NextStudio talks to the
         //     Presentation preview iframe. Missing it breaks visual editing
         //     silently, with no error in the Studio UI.
-        //   sanity-cdn.com (apex) — MODULES_HOST, which the Studio fetches for
-        //     its auto-update version check. A CSP host never implicitly covers
-        //     its own apex, so the subdomain entry above does not grant this.
+        //   sanity-cdn.com (apex) — the auto-update module CDN. connect-src
+        //     ONLY: the Studio polls /v1/modules/sanity/latest/... as JSON on
+        //     load and every 15 minutes to show "new version available", and
+        //     does so whether or not auto-updates are on. It must never be in
+        //     script-src: this Studio is bundled by Next from pnpm-lock.yaml
+        //     (no import map), so no code is ever loaded from that host.
         source: "/studio/:path*",
         headers: [
           {
@@ -168,7 +203,7 @@ const nextConfig = {
             value:
               // font-src includes design-system-static.sanity.io: Studio 6.9+
               // serves its Inter webfonts from there
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com https://sanity-cdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io; font-src 'self' data: https://design-system-static.sanity.io; connect-src 'self' https://*.sanity.io https://*.api.sanity.io wss://*.sanity.io https://core.sanity-cdn.com https://sanity-cdn.com; frame-src 'self'; frame-ancestors 'self'",
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.sanity.io https://*.sanity.io; font-src 'self' data: https://design-system-static.sanity.io; connect-src 'self' https://*.sanity.io https://*.api.sanity.io wss://*.sanity.io https://core.sanity-cdn.com https://sanity-cdn.com; frame-src 'self'; frame-ancestors 'none'",
           },
         ],
       },
