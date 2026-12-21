@@ -17,7 +17,9 @@ export interface PortfolioPost {
   mainImage?: SanityImage;
   publishedAt?: string;
   categories?: I18nString[][];
-  bodyText?: string;
+  // Words in the localized body, counted in GROQ (see portfolioPostsQuery).
+  // null when the post has no body
+  wordCount?: number | null;
 }
 
 export const formatDate = (iso: string | undefined, locale: string) => {
@@ -40,13 +42,14 @@ export const formatDate = (iso: string | undefined, locale: string) => {
 };
 
 // ~200 wpm reading speed, minimum 1 minute.
-// stegaClean first: the invisible characters would otherwise inflate the word
-// count and report a different reading time in preview than in production
-export const readMinutes = (bodyText: string | undefined) =>
-  Math.max(
-    1,
-    Math.round((stegaClean(bodyText)?.trim().split(/\s+/).length ?? 0) / 200),
-  );
+// The count arrives as a number computed by Sanity from the stored content, so
+// unlike a string it can never carry a stega payload: preview and production
+// report the same reading time without any cleaning here. Anything that is not
+// a usable count (no body, or an unexpected query result) falls to the minimum
+export const readMinutes = (wordCount: number | null | undefined) =>
+  typeof wordCount === "number" && Number.isFinite(wordCount)
+    ? Math.max(1, Math.round(wordCount / 200))
+    : 1;
 
 export const localizePortfolioPost = (post: PortfolioPost, locale: string) => ({
   key: post._id,
@@ -58,7 +61,7 @@ export const localizePortfolioPost = (post: PortfolioPost, locale: string) => ({
     ? (getLocalizedValue(post.categories[0], locale) ?? "")
     : "",
   date: formatDate(post.publishedAt ?? post._createdAt, locale),
-  minutes: readMinutes(post.bodyText),
+  minutes: readMinutes(post.wordCount),
   image: post.mainImage,
   imageAlt: post.mainImage?.alt,
 });
