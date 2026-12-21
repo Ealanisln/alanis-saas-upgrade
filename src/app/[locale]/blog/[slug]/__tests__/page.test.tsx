@@ -1,0 +1,155 @@
+import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import BlogPostPage, { generateMetadata } from "../page";
+
+const { getPost } = vi.hoisted(() => ({ getPost: vi.fn() }));
+
+vi.mock("../get-post", () => ({ getPost }));
+
+vi.mock("next-intl/server", () => ({
+  getTranslations: async () => (key: string) => key,
+}));
+
+vi.mock("@/sanity/lib/client", () => ({
+  urlFor: () => {
+    const builder = {
+      width: () => builder,
+      height: () => builder,
+      url: () => "/mock-image.jpg",
+    };
+    return builder;
+  },
+}));
+
+// The real module pulls in the lazy syntax highlighter; the header under test
+// does not need it
+vi.mock("@/components/Blog/PortableText", () => ({
+  portableTextComponents: {},
+}));
+
+const params = Promise.resolve({ slug: "my-post", locale: "en" });
+
+const rawPost = {
+  _id: "post-1",
+  _type: "post",
+  currentSlug: "my-post",
+  title: [{ _key: "en", value: "My post" }],
+  smallDescription: [{ _key: "en", value: "A short description" }],
+  body: [{ _key: "en", value: [] }],
+  publishedAt: "2026-06-28T12:00:00Z",
+  author: "Emmanuel Alanis",
+};
+
+describe("blog post page data loading", () => {
+  beforeEach(() => {
+    getPost.mockReset();
+    getPost.mockResolvedValue(rawPost);
+  });
+
+  it("generateMetadata and the page body read through the same loader", async () => {
+    const metadata = await generateMetadata({ params });
+    render(await BlogPostPage({ params }));
+
+    expect(getPost).toHaveBeenCalledTimes(2);
+    expect(getPost).toHaveBeenNthCalledWith(1, "my-post");
+    expect(getPost).toHaveBeenNthCalledWith(2, "my-post");
+    expect(metadata.title).toBe("My post | Alanis Dev Blog");
+    expect(metadata.description).toBe("A short description");
+  });
+
+  it("returns not-found metadata when the post does not exist", async () => {
+    getPost.mockResolvedValue(null);
+
+    await expect(generateMetadata({ params })).resolves.toMatchObject({
+      title: "Post not found",
+    });
+  });
+});
+
+/**
+ * Minimal reimplementation of `vercelStegaEncode` (see @vercel/stega dist),
+ * which is how the draft-mode Sanity client tags every returned string.
+ */
+const STEGA_CHARS = ["\u200b", "\u200c", "\u200d", "\ufeff"];
+function stegaEncode(value: string): string {
+  const bytes = new TextEncoder().encode(
+    JSON.stringify({ origin: "sanity.io", href: "/studio" }),
+  );
+  let payload = STEGA_CHARS[0].repeat(4);
+  for (const byte of bytes) {
+    payload +=
+      STEGA_CHARS[(byte >> 6) & 3] +
+      STEGA_CHARS[(byte >> 4) & 3] +
+      STEGA_CHARS[(byte >> 2) & 3] +
+      STEGA_CHARS[byte & 3];
+  }
+  return `${value}${payload}`;
+}
+
+async function renderPage(post: Record<string, unknown> | null) {
+  getPost.mockResolvedValue(post);
+  const { container } = render(await BlogPostPage({ params }));
+  const jsonLd = [
+    ...container.querySelectorAll('script[type="application/ld+json"]'),
+  ]
+    .map((script) => JSON.parse(script.textContent ?? "{}"))
+    .find((data) => data["@type"] === "BlogPosting");
+  return { container, jsonLd };
+}
+
+describe("blog post byline", () => {
+  beforeEach(() => {
+    getPost.mockReset();
+  });
+
+  it("shows 'date · Author' in the article header, like the index cards", async () => {
+    const { jsonLd } = await renderPage(rawPost);
+
+    const byline = screen.getByTestId("post-byline");
+    expect(byline).toHaveTextContent(
+      "publishedOn June 28, 2026 · Emmanuel Alanis",
+    );
+    // The author structured data asserts is the one the reader sees
+    expect(jsonLd.author.name).toBe("Emmanuel Alanis");
+  });
+
+  it("shows the date alone when the post has no author", async () => {
+    const { jsonLd } = await renderPage({ ...rawPost, author: undefined });
+
+    const byline = screen.getByTestId("post-byline");
+    expect(byline).toHaveTextContent("publishedOn June 28, 2026");
+    expect(byline.textContent).not.toContain("·");
+    // Deliberate site-level fallback (resolveAuthorName), not a per-post claim
+    expect(jsonLd.author.name).toBe("Alanis Dev");
+  });
+
+  it("treats an empty author name as no author", async () => {
+    await renderPage({ ...rawPost, author: "" });
+
+    expect(screen.getByTestId("post-byline").textContent).not.toContain("·");
+  });
+
+  it("shows the author alone when the post has no publish date", async () => {
+    await renderPage({ ...rawPost, publishedAt: undefined });
+
+    const byline = screen.getByTestId("post-byline");
+    expect(byline).toHaveTextContent("Emmanuel Alanis");
+    expect(byline.textContent).not.toContain("·");
+    expect(byline.textContent).not.toContain("publishedOn");
+  });
+
+  it("renders no byline when there is neither a date nor an author", async () => {
+    await renderPage({ ...rawPost, publishedAt: undefined, author: undefined });
+
+    expect(screen.queryByTestId("post-byline")).not.toBeInTheDocument();
+  });
+
+  it("keeps the stega payload on the rendered name but not in JSON-LD", async () => {
+    const tagged = stegaEncode("Emmanuel Alanis");
+    const { jsonLd } = await renderPage({ ...rawPost, author: tagged });
+
+    // Payload intact on screen: that is what makes the name click-to-edit
+    expect(screen.getByTestId("post-byline").textContent).toContain(tagged);
+    expect(jsonLd.author.name).toBe("Emmanuel Alanis");
+  });
+});

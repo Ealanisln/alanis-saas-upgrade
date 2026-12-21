@@ -285,12 +285,6 @@ Additional documentation available in `/docs`:
 
 See [CHANGELOG.md](./CHANGELOG.md) for versioned release notes.
 
-Historical reports:
-
-- `WEEK1_REPORT.md` - Initial setup and testing
-- `WEEK2_REPORT.md` - Code quality improvements
-- `MAINTENANCE_REPORT.md` - Security updates
-
 ## License
 
 [Your License Here]

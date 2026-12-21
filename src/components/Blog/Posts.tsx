@@ -11,24 +11,29 @@ interface PostsProps {
 }
 
 const Posts = ({ data, locale }: PostsProps) => {
-  // Sort keys and URLs are stega-cleaned; only the rendered text below keeps
-  // its stega payload, which is what makes it clickable in the preview
-  const sortedPosts = [...data]
+  // Decorate-sort-undecorate: every stega-sensitive value is cleaned exactly
+  // once per post, up front, instead of inside the sort comparator (which runs
+  // O(n log n) times) and again per row. Sort keys, URLs and alt text use the
+  // clean values; only the rendered text below keeps its stega payload, which
+  // is what makes it clickable in the preview
+  const sortedPosts = data
     .filter((post) => post.slug?.current)
-    .sort(
-      (a, b) =>
-        new Date(stegaClean(b._updatedAt)).getTime() -
-        new Date(stegaClean(a._updatedAt)).getTime(),
-    );
+    .map((post) => {
+      const updatedAt = new Date(stegaClean(post._updatedAt));
+      return {
+        post,
+        updatedAt,
+        sortKey: updatedAt.getTime(),
+        slug: stegaClean(post.slug?.current),
+        alt: stegaClean(post.title) || "Blog post image",
+      };
+    })
+    .sort((a, b) => b.sortKey - a.sortKey);
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {sortedPosts.map((post) => (
-        <Link
-          key={post._id}
-          href={`/${locale}/blog/${stegaClean(post.slug?.current)}`}
-          className="group"
-        >
+      {sortedPosts.map(({ post, updatedAt, slug, alt }) => (
+        <Link key={post._id} href={`/${locale}/blog/${slug}`} className="group">
           <article className="relative overflow-hidden rounded-md border border-t-border shadow-card transition-shadow duration-150 hover:shadow-card-hover">
             <div className="relative h-48 overflow-hidden">
               <Image
@@ -37,7 +42,7 @@ const Posts = ({ data, locale }: PostsProps) => {
                     ? urlFor(post.mainImage).url()
                     : "/images/blog/placeholder.jpg"
                 }
-                alt={stegaClean(post.title) || "Blog post image"}
+                alt={alt}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -50,7 +55,7 @@ const Posts = ({ data, locale }: PostsProps) => {
             </div>
             <div className="p-4">
               <p className="mb-1 font-mono text-xs text-t-muted">
-                {new Date(stegaClean(post._updatedAt)).toLocaleDateString(
+                {updatedAt.toLocaleDateString(
                   locale === "es" ? "es-ES" : "en-US",
                   { year: "numeric", month: "short", day: "numeric" },
                 )}

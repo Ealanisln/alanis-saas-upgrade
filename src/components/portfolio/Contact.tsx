@@ -1,24 +1,29 @@
 import { getTranslations } from "next-intl/server";
+import { PORTFOLIO_CONTACT } from "@/config/contact";
 import ContactForm from "./ContactForm";
 import { Eyebrow, SECTION_CONTAINER, SectionTitle } from "./Eyebrow";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
+// "https://www.linkedin.com/in/ealanis/" → "linkedin.com/in/ealanis"
+const displayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 const CONTACT_LINKS = [
   {
-    label: "emmanuel@alanis.dev",
-    href: "mailto:emmanuel@alanis.dev",
+    label: PORTFOLIO_CONTACT.email,
+    href: `mailto:${PORTFOLIO_CONTACT.email}`,
     Icon: MailIcon,
     external: false,
   },
   {
-    label: "linkedin.com/in/ealanis",
-    href: "https://www.linkedin.com/in/ealanis/",
+    label: displayUrl(PORTFOLIO_CONTACT.linkedin),
+    href: PORTFOLIO_CONTACT.linkedin,
     Icon: LinkedInIcon,
     external: true,
   },
   {
-    label: "github.com/Ealanisln",
-    href: "https://github.com/Ealanisln",
+    label: displayUrl(PORTFOLIO_CONTACT.github),
+    href: PORTFOLIO_CONTACT.github,
     Icon: GitHubIcon,
     external: true,
   },

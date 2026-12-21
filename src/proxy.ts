@@ -31,11 +31,15 @@ export default function proxy(request: NextRequest) {
   const locale =
     pathname === "/es" || pathname.startsWith("/es/") ? "es" : "en";
   response.headers.set("x-locale", locale);
-  response.cookies.set("x-locale", locale, {
-    path: "/",
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+  // Only emit Set-Cookie when the value actually changes: an unconditional
+  // Set-Cookie on every response can keep the CDN from caching ISR pages
+  if (request.cookies.get("x-locale")?.value !== locale) {
+    response.cookies.set("x-locale", locale, {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
 
   return response;
 }

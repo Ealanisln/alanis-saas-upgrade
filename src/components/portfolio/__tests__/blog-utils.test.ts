@@ -58,22 +58,29 @@ describe("formatDate", () => {
 
 describe("readMinutes", () => {
   it("estimates at ~200 words per minute", () => {
-    const words = Array(600).fill("word").join(" ");
-    expect(readMinutes(words)).toBe(3);
+    expect(readMinutes(600)).toBe(3);
   });
 
   it("returns at least 1 minute for short bodies", () => {
-    expect(readMinutes("just a few words")).toBe(1);
+    expect(readMinutes(4)).toBe(1);
   });
 
-  it("returns 1 minute for undefined or empty body", () => {
+  it("returns 1 minute when the count is missing or zero", () => {
+    // GROQ yields null when a post has no body at all
     expect(readMinutes(undefined)).toBe(1);
-    expect(readMinutes("")).toBe(1);
+    expect(readMinutes(null)).toBe(1);
+    expect(readMinutes(0)).toBe(1);
   });
 
   it("rounds to the nearest minute", () => {
-    const words = Array(500).fill("word").join(" ");
-    expect(readMinutes(words)).toBe(3); // 2.5 rounds up
+    expect(readMinutes(500)).toBe(3); // 2.5 rounds up
+    expect(readMinutes(499)).toBe(2);
+  });
+
+  it("never reports NaN or a negative time for a malformed count", () => {
+    expect(readMinutes(Number.NaN)).toBe(1);
+    expect(readMinutes(-50)).toBe(1);
+    expect(readMinutes("600" as unknown as number)).toBe(1);
   });
 });
 
@@ -89,7 +96,7 @@ describe("localizePortfolioPost", () => {
     smallDescription: [{ _key: "en", value: "English excerpt" }],
     publishedAt: "2026-06-28T12:00:00Z",
     categories: [[{ _key: "en", value: "DevOps" }]],
-    bodyText: Array(400).fill("word").join(" "),
+    wordCount: 400,
   };
 
   it("localizes title, excerpt and category for the requested locale", () => {

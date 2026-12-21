@@ -5,8 +5,8 @@ import { test, expect, type Page } from "@playwright/test";
  *
  * The form submits through the `submitContact` server action (Cloudflare
  * Turnstile verification + Resend delivery). Validation is native HTML (all
- * three fields required, email uses type="email"). In this e2e environment
- * neither the Turnstile keys nor RESEND_API_KEY are configured, so the widget
+ * three fields required, email uses type="email"). playwright.config.ts pins
+ * the Turnstile keys and RESEND_API_KEY to empty in webServer.env, so the widget
  * is hidden, verification is skipped, and a valid submission deterministically
  * surfaces the send-failure state with the direct-email fallback link.
  * The old /contact route survives only as a redirect to /#contact.
@@ -28,11 +28,6 @@ async function fillContactForm(
 }
 
 test.describe("Contact Section", () => {
-  // The dev server compiles routes on demand and may be shared with parallel
-  // suites; allow generous navigation time so cold compiles don't flake.
-  test.use({ navigationTimeout: 60_000 });
-  test.describe.configure({ timeout: 90_000 });
-
   test.describe("English locale", () => {
     test("old /contact route redirects to the home contact section", async ({
       page,
