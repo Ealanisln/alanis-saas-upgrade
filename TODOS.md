@@ -53,11 +53,6 @@ Deferred from the v0.5.0 redesign ship. The `@portabletext/react` 6 and `@vercel
 **Priority:** P3
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
-### Pin the e2e env contract in playwright.config
-
-**Priority:** P3
-`e2e/contact.spec.ts` assumes no `RESEND_API_KEY`/Turnstile keys in the server env — a dev running `pnpm test:e2e` with real keys in `.env.local` would send an actual email and fail the assertion. Pin `webServer.env` (empty contact vars) in `playwright.config.ts`, and consider moving the duplicated timeout bumps from contact/dark-mode specs into the config. Also: the ES validation e2e only asserts `body` is visible — mirror the EN assertions. From the v0.6.0 release review.
-
 ## Completed
 
 ### Deduplicate the post-detail Sanity fetch
@@ -98,6 +93,8 @@ The article header now renders "Published on {date} · {Author}" like the cards 
 
 **Priority:** P3
 `e2e/contact.spec.ts` assumed no `RESEND_API_KEY`/Turnstile keys in the server env — a dev running `pnpm test:e2e` with real keys in `.env.local` would have sent an actual email. `playwright.config.ts` now pins the three contact vars to empty in `webServer.env` (process env beats dotenv files in Next.js, and empty counts as set), the duplicated timeout bumps from the contact/dark-mode specs moved into the config, and the ES validation e2e mirrors the EN assertions. Caveat: the pin does not reach a server that was already running and got reused.
+**Completed:** unreleased (2026-12-21)
+
 ### Pin the Studio to the lockfile instead of the auto-update CDN
 
 **Priority:** P2
