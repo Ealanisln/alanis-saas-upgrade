@@ -70,10 +70,10 @@ test.describe("Dark Mode", () => {
       const html = page.locator("html");
       await expect(html).not.toHaveClass(/dark/);
 
-      const bodyBg = await page
-        .locator("body")
-        .evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(bodyBg).toBe(LIGHT_BODY_BG);
+      await expect(page.locator("body")).toHaveCSS(
+        "background-color",
+        LIGHT_BODY_BG,
+      );
     });
 
     test("should switch to dark mode on click", async ({ page }) => {
@@ -136,15 +136,11 @@ test.describe("Dark Mode", () => {
       await page.goto("/");
       await page.waitForLoadState("load");
 
-      const bodyBg = () =>
-        page
-          .locator("body")
-          .evaluate((el) => getComputedStyle(el).backgroundColor);
-
-      expect(await bodyBg()).toBe(LIGHT_BODY_BG);
+      const body = page.locator("body");
+      await expect(body).toHaveCSS("background-color", LIGHT_BODY_BG);
 
       await setTheme(page, "dark");
-      expect(await bodyBg()).toBe(DARK_BODY_BG);
+      await expect(body).toHaveCSS("background-color", DARK_BODY_BG);
     });
   });
 
@@ -222,10 +218,10 @@ test.describe("Dark Mode", () => {
       const html = page.locator("html");
       await expect(html).not.toHaveClass(/dark/);
 
-      const bodyBg = await page
-        .locator("body")
-        .evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(bodyBg).toBe(LIGHT_BODY_BG);
+      await expect(page.locator("body")).toHaveCSS(
+        "background-color",
+        LIGHT_BODY_BG,
+      );
     });
 
     test("should keep an explicit dark choice under a light OS preference", async ({

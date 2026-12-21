@@ -1,3 +1,4 @@
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { renderHook } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, Mock } from "vitest";
 import { useApi } from "../useApi";
@@ -49,8 +50,6 @@ const mockApiClient = {
 vi.mock("@/lib/api/client", () => ({
   createApiClient: vi.fn(() => mockApiClient),
 }));
-
-import { useQuery, useMutation } from "@tanstack/react-query";
 
 describe("useApi", () => {
   beforeEach(() => {

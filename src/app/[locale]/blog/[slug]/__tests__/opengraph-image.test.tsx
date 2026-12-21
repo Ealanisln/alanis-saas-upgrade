@@ -28,6 +28,10 @@ describe("Blog Post OpenGraph Image", () => {
     vi.clearAllMocks();
     vi.resetModules();
 
+    // The route reads the Sanity project/dataset at module load
+    vi.stubEnv("NEXT_PUBLIC_SANITY_PROJECT_ID", "test-project");
+    vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", "test-dataset");
+
     // Setup Sanity mock
     mockSanityFetch = vi.fn();
     (createClient as Mock).mockReturnValue({
@@ -75,6 +79,55 @@ describe("Blog Post OpenGraph Image", () => {
       expect(imgElement.props.style.objectFit).toBe("cover");
       expect(imgElement.props.style.width).toBe("100%");
       expect(imgElement.props.style.height).toBe("100%");
+    });
+
+    it("downloads the cover from the Sanity CDN and inlines it as a data URL", async () => {
+      mockSanityFetch.mockResolvedValue({
+        title: [{ _key: "en", value: "Test Blog Post" }],
+        mainImage: {
+          asset: {
+            // Asset ids may contain dashes: only the last two parts are
+            // dimensions and format
+            _ref: "image-abc-123-1200x630-jpg",
+            _type: "reference",
+          },
+        },
+      });
+      mockFetch.mockResolvedValue({
+        ok: true,
+        headers: new Headers({ "content-type": "image/webp" }),
+        arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+      });
+
+      const { default: Image } = await import("../opengraph-image");
+
+      const result = await Image({
+        params: Promise.resolve({ slug: "test-post", locale: "en" }),
+      });
+
+      expect(mockFetch).toHaveBeenCalledWith(
+        "https://cdn.sanity.io/images/test-project/test-dataset/abc-123-1200x630.jpg?w=1200&h=630&fit=crop&auto=format",
+      );
+      // Node.js runtime path: Buffer base64 of the downloaded bytes
+      expect(result.element.props.children.props.src).toBe(
+        "data:image/webp;base64,AQID",
+      );
+    });
+
+    it("falls back to the title card when the asset reference is malformed", async () => {
+      mockSanityFetch.mockResolvedValue({
+        title: [{ _key: "en", value: "Broken Ref" }],
+        mainImage: { asset: { _ref: "image-abc", _type: "reference" } },
+      });
+
+      const { default: Image } = await import("../opengraph-image");
+
+      const result = await Image({
+        params: Promise.resolve({ slug: "test-post", locale: "en" }),
+      });
+
+      expect(mockFetch).not.toHaveBeenCalled();
+      expect(result.element.props.children.props.children).toBe("Broken Ref");
     });
 
     it("fetches post data with correct GROQ query", async () => {
@@ -161,6 +214,9 @@ describe("Blog Post OpenGraph Image", () => {
 
       // The fallback shows title, which should be Spanish
       expect(result._type).toBe("ImageResponse");
+      expect(result.element.props.children.props.children).toBe(
+        "Titulo en Espanol",
+      );
     });
 
     it("falls back to English when requested locale not found", async () => {
@@ -176,6 +232,7 @@ describe("Blog Post OpenGraph Image", () => {
       });
 
       expect(result._type).toBe("ImageResponse");
+      expect(result.element.props.children.props.children).toBe("English Only");
     });
   });
 
@@ -230,7 +287,6 @@ describe("Blog Post OpenGraph Image", () => {
       expect(ogImageModule.size).toEqual({ width: 1200, height: 630 });
       expect(ogImageModule.contentType).toBe("image/png");
       expect(ogImageModule.alt).toBe("Alanis Dev Blog");
-      expect(ogImageModule.runtime).toBe("edge");
     });
   });
 });

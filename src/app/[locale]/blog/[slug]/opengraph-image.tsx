@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 import { createClient } from "next-sanity";
 
-// Route segment config
-export const runtime = "edge";
+// Route segment config. No `runtime` export: the route runs on the default
+// Node.js runtime (the Edge Runtime is deprecated since Next 16.4).
 export const revalidate = 3600;
 
 // Image metadata
@@ -17,7 +17,7 @@ export const contentType = "image/png";
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "";
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
-// Create a minimal Sanity client for Edge runtime
+// Minimal Sanity client: only the title and cover image are needed here
 const client = createClient({
   projectId,
   dataset,
@@ -45,7 +45,7 @@ interface OGPostData {
   };
 }
 
-// Helper to build Sanity image URL (Edge-compatible)
+// Helper to build Sanity image URL
 function buildImageUrl(asset: SanityImageAsset | undefined): string | null {
   if (!asset?._ref) return null;
 
@@ -67,7 +67,7 @@ function buildImageUrl(asset: SanityImageAsset | undefined): string | null {
   return `https://cdn.sanity.io/images/${projectId}/${dataset}/${id}-${dimensions}.${format}?w=1200&h=630&fit=crop&auto=format`;
 }
 
-// Helper to fetch image and convert to base64 data URL for Edge runtime
+// Helper to fetch the remote cover image and convert it to a base64 data URL
 async function fetchImageAsDataUrl(url: string): Promise<string | null> {
   try {
     const response = await fetch(url);
@@ -86,7 +86,7 @@ async function fetchImageAsDataUrl(url: string): Promise<string | null> {
   }
 }
 
-// Inline helper to extract localized value (Edge-compatible)
+// Inline helper to extract localized value
 function extractLocalizedValue(
   field: I18nField[] | string | undefined,
   locale: string,
@@ -130,7 +130,7 @@ export default async function Image({
     // Extract localized title for fallback (when no cover image)
     const title = post ? extractLocalizedValue(post.title, locale) : "Blog";
 
-    // Build the Sanity image URL and fetch it as a data URL for Edge runtime
+    // Build the Sanity image URL and fetch it as a data URL
     const sanityImageUrl = buildImageUrl(post?.mainImage?.asset);
     const imageDataUrl = sanityImageUrl
       ? await fetchImageAsDataUrl(sanityImageUrl)
@@ -139,26 +139,24 @@ export default async function Image({
     // If we have a cover image, show it directly without any overlay
     if (imageDataUrl) {
       return new ImageResponse(
-        (
-          <div
+        <div
+          style={{
+            display: "flex",
+            width: "100%",
+            height: "100%",
+            position: "relative",
+          }}
+        >
+          <img
+            src={imageDataUrl}
+            alt=""
             style={{
-              display: "flex",
               width: "100%",
               height: "100%",
-              position: "relative",
+              objectFit: "cover",
             }}
-          >
-            <img
-              src={imageDataUrl}
-              alt=""
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
-          </div>
-        ),
+          />
+        </div>,
         {
           ...size,
         },
@@ -167,27 +165,25 @@ export default async function Image({
 
     // Fallback when no cover image is available
     return new ImageResponse(
-      (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-            height: "100%",
-            background:
-              "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
-            color: "white",
-            fontSize: "48px",
-            fontWeight: "bold",
-            textAlign: "center",
-            padding: "40px",
-          }}
-        >
-          <div>{title}</div>
-        </div>
-      ),
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          height: "100%",
+          background:
+            "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
+          color: "white",
+          fontSize: "48px",
+          fontWeight: "bold",
+          textAlign: "center",
+          padding: "40px",
+        }}
+      >
+        <div>{title}</div>
+      </div>,
       {
         ...size,
       },
@@ -197,30 +193,28 @@ export default async function Image({
 
     // In case of error, return a simple fallback
     return new ImageResponse(
-      (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-            height: "100%",
-            background:
-              "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
-            color: "white",
-            fontSize: "48px",
-            fontWeight: "bold",
-            textAlign: "center",
-            padding: "40px",
-          }}
-        >
-          <div>Alanis Dev Blog</div>
-          <p style={{ fontSize: "32px", marginTop: "20px" }}>
-            Desarrollo web y tecnología
-          </p>
-        </div>
-      ),
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          height: "100%",
+          background:
+            "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
+          color: "white",
+          fontSize: "48px",
+          fontWeight: "bold",
+          textAlign: "center",
+          padding: "40px",
+        }}
+      >
+        <div>Alanis Dev Blog</div>
+        <p style={{ fontSize: "32px", marginTop: "20px" }}>
+          Desarrollo web y tecnología
+        </p>
+      </div>,
       {
         ...size,
       },
