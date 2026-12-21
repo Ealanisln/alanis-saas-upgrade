@@ -51,7 +51,7 @@ const Projects = async () => {
             <span className="rounded-full bg-accent px-[11px] py-[5px] text-[11.5px] font-semibold tracking-[0.06em] text-white uppercase md:px-3 md:text-xs">
               {t("flagship")}
             </span>
-            <span className="rounded-full bg-[rgba(22,163,74,0.09)] px-[11px] py-[5px] text-[11.5px] font-semibold text-[#15803D] md:px-3 md:text-xs">
+            <span className="rounded-full bg-[rgba(22,163,74,0.09)] px-[11px] py-[5px] text-[11.5px] font-semibold text-[#15803D] md:px-3 md:text-xs dark:text-[#34D399]">
               {t("regulated")}
             </span>
           </div>
