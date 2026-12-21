@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { siteConfig } from "@/config/i18n";
+import { PORTFOLIO_CONTACT } from "@/config/contact";
 
 const FOOTER_LINKS = [
-  { label: "GitHub", href: siteConfig.social.github, external: true },
-  { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
+  { label: "GitHub", href: PORTFOLIO_CONTACT.github, external: true },
+  { label: "LinkedIn", href: PORTFOLIO_CONTACT.linkedin, external: true },
   {
-    label: siteConfig.contact.email,
-    href: `mailto:${siteConfig.contact.email}`,
+    label: PORTFOLIO_CONTACT.email,
+    href: `mailto:${PORTFOLIO_CONTACT.email}`,
     external: false,
   },
 ];

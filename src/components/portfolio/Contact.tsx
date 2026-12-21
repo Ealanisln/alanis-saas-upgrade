@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { siteConfig } from "@/config/i18n";
+import { PORTFOLIO_CONTACT } from "@/config/contact";
 import ContactForm from "./ContactForm";
 import { Eyebrow, SECTION_CONTAINER, SectionTitle } from "./Eyebrow";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
@@ -10,20 +10,20 @@ const displayUrl = (url: string) =>
 
 const CONTACT_LINKS = [
   {
-    label: siteConfig.contact.email,
-    href: `mailto:${siteConfig.contact.email}`,
+    label: PORTFOLIO_CONTACT.email,
+    href: `mailto:${PORTFOLIO_CONTACT.email}`,
     Icon: MailIcon,
     external: false,
   },
   {
-    label: displayUrl(siteConfig.social.linkedin),
-    href: siteConfig.social.linkedin,
+    label: displayUrl(PORTFOLIO_CONTACT.linkedin),
+    href: PORTFOLIO_CONTACT.linkedin,
     Icon: LinkedInIcon,
     external: true,
   },
   {
-    label: displayUrl(siteConfig.social.github),
-    href: siteConfig.social.github,
+    label: displayUrl(PORTFOLIO_CONTACT.github),
+    href: PORTFOLIO_CONTACT.github,
     Icon: GitHubIcon,
     external: true,
   },
