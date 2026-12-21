@@ -70,7 +70,13 @@ Turnstile single-use tokens are the throttle on the public contact action; witho
 ### Deferred redesign sub-items
 
 **Priority:** P2
-Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/analytics` 2 upgrades; dead shadcn `hsl()` token cleanup in `src/styles/index.css` and `src/components/ui/*` (the `--radius`-undefined latent parity still stands for ui/* primitives used by blog pages).
+Deferred from the v0.5.0 redesign ship. The `@portabletext/react` 6 and `@vercel/analytics` 2 upgrades landed (unreleased, 2026-12-21); what remains is the dead shadcn token cleanup in the second `@theme` block of `src/styles/index.css` (`src/components/ui/*` is already clean — only `PageNotFound.tsx` is left and it uses none of these tokens):
+
+- `--color-input` through `--color-card-foreground` (14 `hsl(var(--…))` tokens) and `--radius-sm` have no consumer and are not emitted in the compiled CSS: delete them, no visual change.
+- `--color-border` is still emitted, but only through a class-name collision: `border-t-border` (meant as "border colour `t-border`") also compiles to `border-top-color: var(--color-border)`, which is invalid and falls back to `currentColor`. Deleting the token fixes the top edge of the blog cards (`src/components/Blog/Posts.tsx`) and the blog loading skeleton (`src/app/[locale]/blog/loading.tsx`), so it is a small visible change.
+- `--radius-lg` and `--radius-md` are live: `--radius` is undefined, so every `rounded-lg` / `rounded-md` (Nav, ContactForm inputs, error pages, CodeBlock, loading skeletons, blog cards) currently renders with 0 radius. Deleting the overrides restores Tailwind's 8px / 6px. DESIGN.md specs 8px for inputs and small buttons, so this is likely the intended look, but it needs a visual check in both themes before shipping.
+
+`@radix-ui/react-slot`, `class-variance-authority`, `tw-animate-css` (its `@import` in `index.css`) and `components.json` have no remaining consumer in `src/` and can go in the same pass.
 
 ### CSP hardening: drop 'unsafe-inline' from script-src
 
