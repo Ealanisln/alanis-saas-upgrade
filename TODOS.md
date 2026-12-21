@@ -15,7 +15,7 @@ The `/studio` CSP allows `https://sanity-cdn.com` (apex) in `script-src`/`connec
 ### End-to-end coverage for the preview flow
 
 **Priority:** P2
-The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, but nothing exercises the real handshake. Also worth an e2e assertion that the public site ships no `sanity-visual-editing` overlay. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
+The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, and `e2e/visual-editing.spec.ts` asserts the public site ships no overlay, but nothing exercises the real handshake. That e2e needs a real Sanity project with an authenticated Studio session and a Viewer `SANITY_API_READ_TOKEN`. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
 
 ### Deduplicate the post-detail Sanity fetch
 
@@ -37,14 +37,14 @@ Now that authors render (fixed in v0.7.0), the index cards show "date · Author"
 ### Run the Sanity Studio e2e spec in CI
 
 **Priority:** P1
-`e2e/sanity-studio.spec.ts` self-skips when `NEXT_PUBLIC_SANITY_PROJECT_ID` is the `ci-placeholder` value CI sets without secrets, so the riskiest surface (embedded Studio) is never exercised by the pipeline. Set the real `NEXT_PUBLIC_SANITY_*` repo secrets (read-only; no write token needed) so the 7 studio tests run in CI. Noticed on `chore/stack-prep-redesign`.
+`e2e/sanity-studio.spec.ts` self-skips when `NEXT_PUBLIC_SANITY_PROJECT_ID` is the `ci-placeholder` fallback, so the riskiest surface (embedded Studio) is still not exercised by the pipeline. The workflow side is done: `.github/workflows/ci.yml` now reads `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` from repository variables (then same-named secrets, then the placeholders). Remaining: the repo owner sets those three under Settings → Secrets and variables → Actions → Variables (no write token needed), then confirms the 7 studio tests run and pass on the next CI run.
 
 ## Proxy / Routing
 
-### Conditional x-locale Set-Cookie for CDN cacheability
+### Measure the CDN effect of the conditional x-locale cookie
 
-**Priority:** P2
-`src/proxy.ts` sets the `x-locale` cookie on every matched response even when the value is unchanged; unconditional `Set-Cookie` headers can hinder CDN caching of ISR pages. Only set the cookie when `request.cookies.get("x-locale")?.value !== locale`. Measure Vercel cache-hit behavior before/after. Deferred from the v0.4.0 stack-prep ship (behavior-neutral branch).
+**Priority:** P3
+`src/proxy.ts` now only sets `x-locale` when its value changes, but the Vercel cache-hit behavior was never measured before or after. Compare `x-vercel-cache` HIT/MISS ratios on ISR pages (home, blog) for returning visitors once the change is deployed.
 
 ## Content / Assets
 
@@ -82,17 +82,24 @@ Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/ana
 **Priority:** P3
 (1) `contact.ts` builds the mail subject as `t("mailSubject") + name` — the trailing space in the translation is load-bearing and locales can't reorder; switch to an ICU placeholder `{name}`. (2) The hero Terminal typing loop ignores `prefers-reduced-motion` while the CSS animations respect it — render the finished script for reduced-motion visitors. (3) The green "AML/KYC · in production" badge keeps its light-mode pair in dark mode (~3:1 contrast); add a dark remap (e.g. `dark:text-[#34D399]`) and record it in DESIGN.md. (4) Contact email/social literals are duplicated across Contact/Footer/ContactForm/email.ts — import from `siteConfig`. (5) The theme-color hexes are hand-synced across Nav.tsx/layout.tsx/index.css — centralize.
 
-### Pin the e2e env contract in playwright.config
-
-**Priority:** P3
-`e2e/contact.spec.ts` assumes no `RESEND_API_KEY`/Turnstile keys in the server env — a dev running `pnpm test:e2e` with real keys in `.env.local` would send an actual email and fail the assertion. Pin `webServer.env` (empty contact vars) in `playwright.config.ts`, and consider moving the duplicated timeout bumps from contact/dark-mode specs into the config. Also: the ES validation e2e only asserts `body` is visible — mirror the EN assertions. From the v0.6.0 release review.
-
 ### Trim the home-page data payloads
 
 **Priority:** P3
 (1) The home GROQ query ships full post bodies (`pt::text`) just to count words server-side — compute the count in GROQ instead. (2) `NextIntlClientProvider` receives the full message bag; pass only the client-consumed namespaces (nav/hero/contact). From the v0.6.0 release review.
 
 ## Completed
+
+### Conditional x-locale Set-Cookie for CDN cacheability
+
+**Priority:** P2
+`src/proxy.ts` set the `x-locale` cookie on every matched response even when the value was unchanged; unconditional `Set-Cookie` headers can hinder CDN caching of ISR pages. The cookie is now only set when `request.cookies.get("x-locale")?.value !== locale`, covered by `src/__tests__/proxy.test.ts`. The Vercel cache-hit measurement was not done; it is tracked in "Measure the CDN effect of the conditional x-locale cookie" above.
+**Completed:** unreleased (2026-12-21)
+
+### Pin the e2e env contract in playwright.config
+
+**Priority:** P3
+`e2e/contact.spec.ts` assumed no `RESEND_API_KEY`/Turnstile keys in the server env — a dev running `pnpm test:e2e` with real keys in `.env.local` would have sent an actual email. `playwright.config.ts` now pins the three contact vars to empty in `webServer.env` (process env beats dotenv files in Next.js, and empty counts as set), the duplicated timeout bumps from the contact/dark-mode specs moved into the config, and the ES validation e2e mirrors the EN assertions. Caveat: the pin does not reach a server that was already running and got reused.
+**Completed:** unreleased (2026-12-21)
 
 ### Delete the unused shadcn ui primitives and their deps
 
