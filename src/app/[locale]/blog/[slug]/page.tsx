@@ -136,7 +136,19 @@ export default async function BlogPostPage({
   const cleanTitle = stegaClean(title);
   const cleanDescription = stegaClean(description);
 
+  // Structured data falls back to the site-level author on purpose: every
+  // post on this single-author site is published by "Alanis Dev" (the same
+  // default the blog index JSON-LD and the root layout metadata use), so a
+  // post without an author reference still gets a truthful schema.org author.
   const authorName = resolveAuthorName(post.author, "Alanis Dev");
+
+  // Byline shown in the header, matching the index cards ("date · Author").
+  // Unlike the JSON-LD value this is rendered as editable text, so it keeps
+  // its stega payload; the clean twin only decides whether there is a name
+  // to show at all. No fallback here: without an author the date stands alone.
+  const rawAuthor =
+    typeof post.author === "string" ? post.author : post.author?.name;
+  const bylineAuthor = resolveAuthorName(post.author, "") ? rawAuthor : "";
 
   // Ensure body is properly extracted (it should be an array of blocks, not an i18n object)
   // If it's still an i18n object structure, try to extract the value
@@ -231,10 +243,23 @@ export default async function BlogPostPage({
                 </span>
               </h1>
 
-              {/* Add publication date */}
-              {formattedDate && (
-                <div className="mt-2 mb-6 text-base text-body-color dark:text-body-color-dark">
-                  {t("publishedOn")} {formattedDate}
+              {/* Byline: publication date, then the author when there is one */}
+              {(formattedDate || bylineAuthor) && (
+                <div
+                  data-testid="post-byline"
+                  className="mt-2 mb-6 text-base text-body-color dark:text-body-color-dark"
+                >
+                  {formattedDate && (
+                    <>
+                      {t("publishedOn")} {formattedDate}
+                    </>
+                  )}
+                  {bylineAuthor && (
+                    <span>
+                      {formattedDate && <> &middot; </>}
+                      {bylineAuthor}
+                    </span>
+                  )}
                 </div>
               )}
 
