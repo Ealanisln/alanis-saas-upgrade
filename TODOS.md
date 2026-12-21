@@ -30,11 +30,6 @@ The project cards (Consumer Lending 4:3, Ready Set + Destino SF 16:10) and the b
 
 ## Contact form
 
-### Lazy-mount the Turnstile widget
-
-**Priority:** P3
-The Turnstile widget initializes on page load even though the contact form is the last section of the single-page portfolio. Defer initialization until the form nears the viewport (IntersectionObserver) or use Turnstile's interaction-only appearance. Deferred from the v0.5.1 review.
-
 ### Consider per-IP rate limiting on submitContact
 
 **Priority:** P3
@@ -51,11 +46,6 @@ Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/ana
 
 **Priority:** P3
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
-
-### Small copy/i18n/a11y follow-ups from the v0.6.0 review
-
-**Priority:** P3
-(1) `contact.ts` builds the mail subject as `t("mailSubject") + name` — the trailing space in the translation is load-bearing and locales can't reorder; switch to an ICU placeholder `{name}`. (2) The hero Terminal typing loop ignores `prefers-reduced-motion` while the CSS animations respect it — render the finished script for reduced-motion visitors. (3) The green "AML/KYC · in production" badge keeps its light-mode pair in dark mode (~3:1 contrast); add a dark remap (e.g. `dark:text-[#34D399]`) and record it in DESIGN.md. (4) Contact email/social literals are duplicated across Contact/Footer/ContactForm/email.ts — import from `siteConfig`. (5) The theme-color hexes are hand-synced across Nav.tsx/layout.tsx/index.css — centralize.
 
 ### Pin the e2e env contract in playwright.config
 
@@ -112,6 +102,18 @@ The `/studio` CSP allowed `https://sanity-cdn.com` (apex) in `script-src`, grant
 
 **Priority:** P3
 `frame-ancestors 'self'` + `X-Frame-Options: SAMEORIGIN` are now sent only on what Presentation loads in its iframe — `/`, `/es`, `/blog/**`, `/es/blog/**` and `/api/draft-mode/enable` (`framableSources` in `next.config.js`); every other route, `/studio` included, gets `'none'`/`DENY`. Same change moved the baseline rule from `/:path*` to `/(.*)`: Next compiles sources in strict mode, where `/:path*` does not match the bare root, so the home page was not receiving the security headers.
+**Completed:** unreleased (2026-12-21)
+
+### Small copy/i18n/a11y follow-ups from the v0.6.0 review
+
+**Priority:** P3
+(1) `contact.ts` builds the mail subject as `t("mailSubject") + name` — the trailing space in the translation is load-bearing and locales can't reorder; switch to an ICU placeholder `{name}`. (2) The hero Terminal typing loop ignores `prefers-reduced-motion` while the CSS animations respect it — render the finished script for reduced-motion visitors. (3) The green "AML/KYC · in production" badge keeps its light-mode pair in dark mode (~3:1 contrast); add a dark remap (e.g. `dark:text-[#34D399]`) and record it in DESIGN.md. (4) Contact email/social literals are duplicated across Contact/Footer/ContactForm/email.ts — import from `siteConfig`. (5) The theme-color hexes are hand-synced across Nav.tsx/layout.tsx/index.css — centralize.
+**Completed:** unreleased (2026-12-21)
+
+### Lazy-mount the Turnstile widget
+
+**Priority:** P3
+The Turnstile widget initializes on page load even though the contact form is the last section of the single-page portfolio. Defer initialization until the form nears the viewport (IntersectionObserver) or use Turnstile's interaction-only appearance. Deferred from the v0.5.1 review.
 **Completed:** unreleased (2026-12-21)
 
 ### Delete the unused shadcn ui primitives and their deps

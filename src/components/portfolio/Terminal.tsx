@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 type TermItem = { cmd: string } | { out: string[]; status?: boolean };
@@ -14,6 +14,24 @@ interface TermState {
   done: boolean;
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+const subscribeReducedMotion = (onChange: () => void) => {
+  if (typeof window.matchMedia !== "function") return () => {};
+  const media = window.matchMedia(REDUCED_MOTION_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+};
+
+const getReducedMotion = () =>
+  typeof window.matchMedia === "function" &&
+  window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+// The server cannot know the preference: it renders the pre-typing frame for
+// everyone, and useSyncExternalStore swaps in the client value right after
+// hydration, so the markup never mismatches.
+const getReducedMotionOnServer = () => false;
+
 const Cursor = ({ blinking }: { blinking: boolean }) => (
   <span
     className={`ml-0.5 inline-block h-3.5 w-[7px] bg-[#5B8AF5] align-text-bottom md:h-[15px] md:w-2 ${
@@ -25,12 +43,19 @@ const Cursor = ({ blinking }: { blinking: boolean }) => (
 /**
  * Hero terminal card — replays the reference typing script:
  * whoami → stack.txt → ./status --production, 52ms/char, staggered output.
+ * Visitors who ask for reduced motion get the finished script at once, with
+ * no typing loop (the cursor blink is already switched off in index.css).
  */
 const Terminal = () => {
   const t = useTranslations("portfolio.hero");
   const locale = useLocale();
   const [st, setSt] = useState<TermState>({ i: 0, chars: 0, done: false });
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    getReducedMotionOnServer,
+  );
 
   const script: TermItem[] = [
     { cmd: COMMANDS[0] },
@@ -43,6 +68,9 @@ const Terminal = () => {
   const scriptLength = script.length;
 
   useEffect(() => {
+    // Nothing to animate: the finished script is derived during render
+    if (reducedMotion) return;
+
     // Item shapes/lengths are static across locales, so the advance loop only
     // depends on scriptLength; the rendered text swaps live via translations.
     // Commands sit at even indexes; output items type nothing.
@@ -79,15 +107,20 @@ const Terminal = () => {
       timer.current = setTimeout(() => advance(initial), 600);
     }, 0);
     return () => clearTimeout(timer.current);
-  }, [scriptLength, locale]);
+  }, [scriptLength, locale, reducedMotion]);
+
+  // Reduced motion skips the replay state entirely and shows the end frame
+  const view: TermState = reducedMotion
+    ? { i: scriptLength, chars: 0, done: true }
+    : st;
 
   const rows: React.ReactNode[] = [];
   for (let k = 0; k < script.length; k++) {
     const item = script[k];
     if ("cmd" in item) {
-      if (k > st.i) break;
-      const active = k === st.i && !st.done;
-      const text = active ? item.cmd.slice(0, st.chars) : item.cmd;
+      if (k > view.i) break;
+      const active = k === view.i && !view.done;
+      const text = active ? item.cmd.slice(0, view.chars) : item.cmd;
       rows.push(
         <div key={k}>
           <span className="text-[#5B8AF5]">$ </span>
@@ -96,7 +129,7 @@ const Terminal = () => {
         </div>,
       );
     } else {
-      if (k >= st.i) break;
+      if (k >= view.i) break;
       item.out.forEach((line, j) => {
         rows.push(
           <div key={`${k}-${j}`}>
@@ -109,7 +142,7 @@ const Terminal = () => {
       });
     }
   }
-  if (st.done) {
+  if (view.done) {
     rows.push(
       <div key="end">
         <span className="text-[#5B8AF5]">$ </span>

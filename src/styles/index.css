@@ -18,6 +18,8 @@
  */
 
 :root {
+  /* --bg (here and in .dark) doubles as the browser theme-color: keep it in
+     step with THEME_COLOR in src/config/theme.ts (a test pins the pair) */
   --bg: #f7f8fa;
   --bg-card: #ffffff;
   --bg-soft: #f1f3f7;

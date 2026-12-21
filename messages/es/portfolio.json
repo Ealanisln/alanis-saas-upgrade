@@ -216,7 +216,7 @@
     "phMessage": "¿Para qué puesto estás contratando?",
     "fSend": "Enviar mensaje",
     "fNote": "Protegido con Cloudflare Turnstile — tu mensaje llega directo a mi bandeja.",
-    "mailSubject": "Oportunidad para Emmanuel — de ",
+    "mailSubject": "Oportunidad para Emmanuel — de {name}",
     "fSending": "Enviando…",
     "fSuccess": "Mensaje enviado — te responderé en un día hábil.",
     "errVerify": "Completa la verificación anti-bots e inténtalo de nuevo.",

@@ -1,16 +1,13 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { siteConfig } from "@/config/i18n";
 
 const FOOTER_LINKS = [
-  { label: "GitHub", href: "https://github.com/Ealanisln", external: true },
+  { label: "GitHub", href: siteConfig.social.github, external: true },
+  { label: "LinkedIn", href: siteConfig.social.linkedin, external: true },
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ealanis/",
-    external: true,
-  },
-  {
-    label: "emmanuel@alanis.dev",
-    href: "mailto:emmanuel@alanis.dev",
+    label: siteConfig.contact.email,
+    href: `mailto:${siteConfig.contact.email}`,
     external: false,
   },
 ];

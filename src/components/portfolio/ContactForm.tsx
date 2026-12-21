@@ -1,13 +1,24 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { submitContact } from "@/app/actions/contact";
+import { siteConfig } from "@/config/i18n";
 import { CONTACT_LIMITS } from "@/lib/contact-limits";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+// The form is the last section of the page: start loading the challenge
+// about one screen before it scrolls into view, not on page load
+const TURNSTILE_ROOT_MARGIN = "600px 0px";
+
+const subscribeNever = () => () => {};
+const hasIntersectionObserver = () => "IntersectionObserver" in window;
+// Assume support on the server so the widget is never in the SSR markup; a
+// browser without it re-renders right after hydration and mounts at once
+const assumeIntersectionObserver = () => true;
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -15,6 +26,11 @@ type Status = "idle" | "sending" | "success" | "error";
  * Submits through the `submitContact` server action (Turnstile check +
  * Resend delivery). The Turnstile widget only renders when the site key is
  * configured; without it the action degrades to plain validation + send.
+ *
+ * The widget (and Cloudflare's script with it) mounts lazily: when the form
+ * nears the viewport, when a field takes focus, or on a submit attempt —
+ * whichever comes first. Laziness never relaxes the gate: with a site key
+ * set, a submit without a token is still refused client-side with errVerify.
  */
 const ContactForm = () => {
   const t = useTranslations("portfolio.contact");
@@ -24,6 +40,35 @@ const ContactForm = () => {
   const [errorKey, setErrorKey] = useState<"errVerify" | "errSend">("errSend");
   const [token, setToken] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const [widgetRequested, setWidgetRequested] = useState(false);
+  const observerSupported = useSyncExternalStore(
+    subscribeNever,
+    hasIntersectionObserver,
+    assumeIntersectionObserver,
+  );
+  // Once mounted it stays mounted: unmounting would discard a solved token
+  const mountWidget =
+    Boolean(TURNSTILE_SITE_KEY) && (widgetRequested || !observerSupported);
+
+  useEffect(() => {
+    const form = formRef.current;
+    if (!TURNSTILE_SITE_KEY || widgetRequested || !observerSupported || !form) {
+      return;
+    }
+    // observe() reports the current state straight away, so a visitor who
+    // lands directly on #contact gets the widget without scrolling
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setWidgetRequested(true);
+        }
+      },
+      { rootMargin: TURNSTILE_ROOT_MARGIN },
+    );
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, [widgetRequested, observerSupported]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -32,6 +77,9 @@ const ContactForm = () => {
     const fd = new FormData(form);
 
     if (TURNSTILE_SITE_KEY && !token) {
+      // Covers a submit that beat the lazy mount: still refused, and the
+      // challenge comes up so the retry the copy asks for can succeed
+      setWidgetRequested(true);
       setErrorKey("errVerify");
       setStatus("error");
       return;
@@ -69,7 +117,10 @@ const ContactForm = () => {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
+      // Focus bubbles from the fields: typing must never outrun the widget
+      onFocus={() => setWidgetRequested(true)}
       className="mt-7 flex flex-col gap-4 rounded-[14px] border border-line bg-card p-[22px] shadow-card md:mt-0 md:p-[clamp(24px,3vw,32px)]"
     >
       <div className="flex flex-col gap-1.5">
@@ -117,7 +168,7 @@ const ContactForm = () => {
       {/* Wait for the resolved theme so the widget initializes once with the
           right palette; afterwards the key remounts it on user toggles (its
           own "auto" only tracks the OS preference, not the class theme) */}
-      {TURNSTILE_SITE_KEY && resolvedTheme && (
+      {TURNSTILE_SITE_KEY && mountWidget && resolvedTheme && (
         <Turnstile
           ref={turnstileRef}
           key={resolvedTheme}
@@ -146,7 +197,7 @@ const ContactForm = () => {
             {t.rich(errorKey, {
               mail: (chunks) => (
                 <a
-                  href="mailto:emmanuel@alanis.dev"
+                  href={`mailto:${siteConfig.contact.email}`}
                   className="underline underline-offset-2"
                 >
                   {chunks}
