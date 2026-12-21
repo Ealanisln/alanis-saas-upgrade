@@ -1,24 +1,29 @@
 import { getTranslations } from "next-intl/server";
+import { siteConfig } from "@/config/i18n";
 import ContactForm from "./ContactForm";
 import { Eyebrow, SECTION_CONTAINER, SectionTitle } from "./Eyebrow";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 
+// "https://www.linkedin.com/in/ealanis/" → "linkedin.com/in/ealanis"
+const displayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 const CONTACT_LINKS = [
   {
-    label: "emmanuel@alanis.dev",
-    href: "mailto:emmanuel@alanis.dev",
+    label: siteConfig.contact.email,
+    href: `mailto:${siteConfig.contact.email}`,
     Icon: MailIcon,
     external: false,
   },
   {
-    label: "linkedin.com/in/ealanis",
-    href: "https://www.linkedin.com/in/ealanis/",
+    label: displayUrl(siteConfig.social.linkedin),
+    href: siteConfig.social.linkedin,
     Icon: LinkedInIcon,
     external: true,
   },
   {
-    label: "github.com/Ealanisln",
-    href: "https://github.com/Ealanisln",
+    label: displayUrl(siteConfig.social.github),
+    href: siteConfig.social.github,
     Icon: GitHubIcon,
     external: true,
   },
