@@ -55,6 +55,15 @@
       "b2": "Application security: JWT hardening, MFA and OTP flows, CSP, credential externalization; led a formal security audit with a multi-wave remediation plan.",
       "b3": "Led a zero-downtime production migration to AWS; built internal tooling from scratch — storage console, health dashboard, backup browser."
     },
+    "vetify": {
+      "title": "Founder & Lead Developer",
+      "dates": "Jan 2025 — Present",
+      "org": "Vetify — B2B SaaS for veterinary clinics",
+      "desc": "Founder and sole developer of a multi-tenant SaaS product in production, built and operated part-time alongside full-time engineering work. I own the whole system: product decisions, architecture, frontend, backend, payments, infrastructure, and support.",
+      "b1": "Designed tenant isolation with PostgreSQL Row-Level Security, RBAC, trials, and feature gating.",
+      "b2": "Built Stripe subscription billing with webhook idempotency, structured logging, error classification, and health checks.",
+      "b3": "Ship continuously via GitHub Actions, with an offline-capable PWA and 7,000+ automated test cases across 300+ test files."
+    },
     "job2": {
       "title": "Full Stack Engineer (Contractor)",
       "dates": "Jun 2024 — Present",
@@ -78,6 +87,15 @@
       "b1": "Facial liveness detection and INE document verification",
       "b2": "JWT / MFA / OTP security hardening",
       "b3": "Zero-downtime AWS migration"
+    },
+    "vetify": {
+      "badge": "Founder-built B2B SaaS · in production",
+      "title": "Vetify — Multi-tenant SaaS for Veterinary Clinics",
+      "desc": "A subscription platform I founded and built end-to-end for small veterinary clinics — appointments, medical records, inventory, reminders, and billing in one system, replacing spreadsheets and scattered WhatsApp threads.",
+      "b1": "Multi-tenant isolation with PostgreSQL Row-Level Security and role-based access control",
+      "b2": "Stripe subscriptions with idempotent webhooks, trials, and feature gating",
+      "b3": "Offline-capable PWA, continuous deployment, and 7,000+ automated test cases",
+      "cta": "Visit Vetify"
     },
     "p2": {
       "title": "Ready Set — Logistics & Delivery Platform",
