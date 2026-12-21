@@ -5,7 +5,7 @@ import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { submitContact } from "@/app/actions/contact";
-import { siteConfig } from "@/config/i18n";
+import { PORTFOLIO_CONTACT } from "@/config/contact";
 import { CONTACT_LIMITS } from "@/lib/contact-limits";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -197,7 +197,7 @@ const ContactForm = () => {
             {t.rich(errorKey, {
               mail: (chunks) => (
                 <a
-                  href={`mailto:${siteConfig.contact.email}`}
+                  href={`mailto:${PORTFOLIO_CONTACT.email}`}
                   className="underline underline-offset-2"
                 >
                   {chunks}

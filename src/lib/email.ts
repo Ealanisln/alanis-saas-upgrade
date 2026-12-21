@@ -4,10 +4,10 @@
  */
 
 import { Resend } from "resend";
-import { siteConfig } from "@/config/i18n";
+import { PORTFOLIO_CONTACT } from "@/config/contact";
 
 const EMAIL_FROM = process.env.EMAIL_FROM || "Alanis Dev <noreply@alanis.dev>";
-const EMAIL_TO = process.env.EMAIL_TO || siteConfig.contact.email;
+const EMAIL_TO = process.env.EMAIL_TO || PORTFOLIO_CONTACT.email;
 
 export interface ContactEmailData {
   name: string;

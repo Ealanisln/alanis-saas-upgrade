@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import Contact from "../Contact";
 import Footer from "../Footer";
 
-// The link targets come from siteConfig; these pin the rendered values so the
+// The link targets come from PORTFOLIO_CONTACT; these pin the rendered values so the
 // config stays the single source without the visible output drifting.
 
 vi.mock("next-intl/server", () => ({
