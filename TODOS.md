@@ -53,6 +53,11 @@ Deferred from the v0.5.0 redesign ship. The `@portabletext/react` 6 and `@vercel
 **Priority:** P3
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
+### Move the blog OG image route off the Edge Runtime
+
+**Priority:** P3
+Next.js 16.4 logs "The Edge Runtime is deprecated" at build time for the route that sets `runtime = "edge"` (the blog `opengraph-image`). Switch it to the `nodejs` runtime and confirm the generated image is unchanged. Noticed during the 16.4.6 security bump (2026-12-21).
+
 ## Completed
 
 ### Deduplicate the post-detail Sanity fetch
