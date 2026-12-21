@@ -20,11 +20,6 @@ const LIGHT_BODY_BG = "rgb(247, 248, 250)"; // #F7F8FA
 const DARK_BODY_BG = "rgb(15, 17, 21)"; // #0F1115
 
 test.describe("Dark Mode", () => {
-  // The dev server compiles routes on demand and may be shared with parallel
-  // suites; allow generous navigation time so cold compiles don't flake.
-  test.use({ navigationTimeout: 60_000 });
-  test.describe.configure({ timeout: 90_000 });
-
   // Skip all dark mode tests on WebKit - next-themes hydration is unreliable
   // in Playwright's WebKit. Functionality is verified by Chromium and Firefox.
   test.skip(

@@ -278,16 +278,52 @@ test.describe("Error Scenarios - Spanish", () => {
     await page.goto(localePath("/"));
     await page.waitForLoadState("load");
 
-    const submitButton = page
-      .getByRole("button", { name: /enviar|send/i })
-      .first();
+    // The form is rendered with the real Spanish copy (messages/es/portfolio.json)
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await expect(page.locator('label[for="cf-name"]')).toHaveText("Nombre");
+    await expect(page.locator('label[for="cf-email"]')).toHaveText("Email");
+    await expect(page.locator('label[for="cf-message"]')).toHaveText("Mensaje");
 
+    const submitButton = page.getByRole("button", { name: "Enviar mensaje" });
     await expect(submitButton).toBeVisible();
-    await submitButton.click();
-    await page.waitForTimeout(500);
 
-    // Page should still be functional
-    const body = page.locator("body");
-    await expect(body).toBeVisible();
+    // All three fields use native required validation, as in the EN form
+    const requiredFields = page.locator(
+      "#cf-name[required], #cf-email[required], #cf-message[required]",
+    );
+    await expect(requiredFields).toHaveCount(3);
+
+    // Native required-field validation prevents submission
+    await submitButton.click();
+
+    const invalid = page.locator(
+      "#cf-name:invalid, #cf-email:invalid, #cf-message:invalid",
+    );
+    await expect(invalid).toHaveCount(3);
+
+    const nameInvalid = await page
+      .locator('input[name="name"]')
+      .evaluate((el) => (el as HTMLInputElement).validity.valueMissing);
+    expect(nameInvalid).toBe(true);
+
+    // Still on the Spanish home page: the server action never ran, so
+    // neither the sending state nor a result message is shown
+    await expect(page).toHaveURL(new RegExp(`${localePath("/")}(#.*)?$`));
+    await expect(page.locator("#contact")).toBeVisible();
+    await expect(submitButton).toBeVisible();
+    await expect(page.getByText("Algo salió mal")).toHaveCount(0);
+    await expect(page.getByText("Mensaje enviado")).toHaveCount(0);
+
+    // A malformed email is flagged by type="email", as in the EN form
+    await page.fill("#cf-name", "Usuario de Prueba");
+    await page.fill("#cf-email", "no-es-un-correo");
+    await page.fill("#cf-message", "Hola");
+    await submitButton.click();
+
+    await expect(page.locator("#cf-email:invalid")).toHaveCount(1);
+    const typeMismatch = await page
+      .locator("#cf-email")
+      .evaluate((el: HTMLInputElement) => el.validity.typeMismatch);
+    expect(typeMismatch).toBe(true);
   });
 });
