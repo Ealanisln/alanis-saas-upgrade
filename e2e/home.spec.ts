@@ -119,9 +119,7 @@ test.describe("Home Page", () => {
         "blog",
         "contact",
       ]) {
-        expect(await nav.locator(`a[href="#${id}"]`).count()).toBeGreaterThan(
-          0,
-        );
+        await expect(nav.locator(`a[href="#${id}"]`)).not.toHaveCount(0);
       }
     });
 
@@ -134,19 +132,29 @@ test.describe("Home Page", () => {
       // The portfolio home no longer uses .container, so run this on /blog,
       // which still does.
       await page.goto("/blog");
-      const container = page.locator(".container").first();
+
+      // /blog streams: the first HTML carries a loading skeleton that has its
+      // own .container, and React swaps the real page in from an animation
+      // frame that can land after the load event. `.container` `.first()`
+      // could therefore resolve to a skeleton node that is removed moments
+      // later, and a detached element reports "" for every computed style.
+      // Anchor on the container holding the page <h1> instead: no skeleton
+      // renders a heading, so this only ever matches the real page.
+      const container = page
+        .locator(".container")
+        .filter({ has: page.getByRole("heading", { level: 1 }) });
+      await expect(container).toBeVisible();
+
+      // toHaveCSS re-resolves the locator and re-reads the computed style
+      // until it matches, so it also absorbs the relayout after each resize.
 
       // 1000px viewport → custom 992px step (v4 default would be 768px)
       await page.setViewportSize({ width: 1000, height: 800 });
-      expect(
-        await container.evaluate((el) => getComputedStyle(el).maxWidth),
-      ).toBe("992px");
+      await expect(container).toHaveCSS("max-width", "992px");
 
       // 1250px viewport → custom 1200px step (v4 default would be 1024px)
       await page.setViewportSize({ width: 1250, height: 800 });
-      expect(
-        await container.evaluate((el) => getComputedStyle(el).maxWidth),
-      ).toBe("1200px");
+      await expect(container).toHaveCSS("max-width", "1200px");
     });
   });
 
