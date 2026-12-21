@@ -10,6 +10,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
+  // The web server may be a reused dev server that compiles routes on demand
+  // and is shared with parallel suites; generous limits keep cold compiles
+  // from flaking (see use.navigationTimeout below).
+  timeout: 90_000,
   reporter: [
     ["html", { outputFolder: "playwright-report" }],
     ["list"],
@@ -17,6 +21,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: "http://localhost:3000",
+    navigationTimeout: 60_000,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
@@ -35,8 +40,8 @@ export default defineConfig({
       use: {
         ...devices["Desktop Safari"],
         // WebKit has slower JS execution in Playwright, need longer timeouts
+        // (navigation already gets the generous global navigationTimeout)
         actionTimeout: 15000,
-        navigationTimeout: 45000,
       },
     },
     {
@@ -49,5 +54,22 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
+    // The e2e env contract. These are merged over process.env, and Next.js
+    // never lets a dotenv file override a variable that is already defined —
+    // an empty string counts as defined — so real keys in a developer's
+    // .env.local cannot leak into the run. The app reads all three with
+    // truthiness checks, so "" behaves exactly like unset: no Turnstile
+    // widget, verification skipped, and no email is ever sent
+    // (e2e/contact.spec.ts asserts the resulting send-failure fallback).
+    // EMAIL_FROM / EMAIL_TO are left alone: they are only read once
+    // RESEND_API_KEY is truthy.
+    // Caveat: this only applies to a server Playwright starts itself. With
+    // reuseExistingServer, a server already listening on :3000 keeps its own
+    // env.
+    env: {
+      RESEND_API_KEY: "",
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
+      TURNSTILE_SECRET_KEY: "",
+    },
   },
 });
