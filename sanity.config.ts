@@ -36,6 +36,10 @@ function pickLocaleTitle(title: unknown): string | undefined {
   );
 }
 
+// Studio version pinning: there is no `autoUpdates` key here on purpose. It is
+// a CLI option (`deployment.autoUpdates` in sanity.cli.ts), not a workspace
+// option. This Studio is embedded through next-sanity and bundled by Next, so
+// it always runs the `sanity` version in pnpm-lock.yaml.
 export default defineConfig({
   basePath: STUDIO_BASE_PATH,
   projectId,
@@ -48,6 +52,10 @@ export default defineConfig({
     // `previewUrl.origin` is intentionally omitted so the Studio previews
     // whatever origin it is served from — localhost in dev, alanis.dev in prod,
     // and the correct URL on every Vercel preview deployment.
+    //
+    // Every URL previewed here must be listed in `framableSources` in
+    // next.config.js, or the iframe is refused (frame-ancestors 'none'). With
+    // no `previewUrl.initial`, Presentation opens on "/".
     presentationTool({
       previewUrl: {
         // `enable` is the only route key worth wiring: PreviewUrlPreviewMode
