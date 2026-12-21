@@ -2,16 +2,6 @@
 
 ## Visual editing / Presentation
 
-### Pin the Studio to the lockfile instead of the auto-update CDN
-
-**Priority:** P2
-The `/studio` CSP allows `https://sanity-cdn.com` (apex) in `script-src`/`connect-src` because Studio 6.9 fetches its auto-update modules from `MODULES_HOST`. That grants a remote CDN permission to execute JavaScript in the alanis.dev origin — code that never passes through `pnpm-lock.yaml`. Setting `autoUpdates: false` in `sanity.config.ts` would let the apex host be dropped, keeping only `core.sanity-cdn.com` for the Presentation bridge. Raised by the security specialist during v0.7.0 ship review.
-
-### Scope frame-ancestors to the routes Presentation actually previews
-
-**Priority:** P3
-`frame-ancestors 'self'` + `X-Frame-Options: SAMEORIGIN` are applied site-wide via `source: "/:path*"`, though only blog routes are ever framed by the Studio. A narrower rule on the blog paths (leaving the rest at `'none'`/`DENY`) would shrink the surface. Low real-world exposure — same-origin framing needs an attacker to already have content on the origin.
-
 ### End-to-end coverage for the preview flow
 
 **Priority:** P2
@@ -75,7 +65,7 @@ Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/ana
 ### CSP hardening: drop 'unsafe-inline' from script-src
 
 **Priority:** P3
-`script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review.
+`script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
 ### Small copy/i18n/a11y follow-ups from the v0.6.0 review
 
@@ -93,6 +83,18 @@ Deferred from the v0.5.0 redesign ship: `@portabletext/react` 6 and `@vercel/ana
 (1) The home GROQ query ships full post bodies (`pt::text`) just to count words server-side — compute the count in GROQ instead. (2) `NextIntlClientProvider` receives the full message bag; pass only the client-consumed namespaces (nav/hero/contact). From the v0.6.0 release review.
 
 ## Completed
+
+### Pin the Studio to the lockfile instead of the auto-update CDN
+
+**Priority:** P2
+The `/studio` CSP allowed `https://sanity-cdn.com` (apex) in `script-src`, granting a remote CDN permission to execute JavaScript in the alanis.dev origin that never passes through `pnpm-lock.yaml`. The apex is gone from `script-src`; only `core.sanity-cdn.com` (the Presentation bridge) remains. Two corrections to the original entry: (1) `autoUpdates` is a CLI option, not a `sanity.config.ts` key — the embedded Studio is bundled by Next and was already pinned; `deployment.autoUpdates: false` now sits in `sanity.cli.ts` to guard `sanity build`/`deploy`. (2) The apex stays in `connect-src`: Studio 6.9 polls it for the "new version available" JSON on load and every 15 minutes regardless of auto-updates, and blocking it only produces recurring console errors.
+**Completed:** unreleased (2026-12-21)
+
+### Scope frame-ancestors to the routes Presentation actually previews
+
+**Priority:** P3
+`frame-ancestors 'self'` + `X-Frame-Options: SAMEORIGIN` are now sent only on what Presentation loads in its iframe — `/`, `/es`, `/blog/**`, `/es/blog/**` and `/api/draft-mode/enable` (`framableSources` in `next.config.js`); every other route, `/studio` included, gets `'none'`/`DENY`. Same change moved the baseline rule from `/:path*` to `/(.*)`: Next compiles sources in strict mode, where `/:path*` does not match the bare root, so the home page was not receiving the security headers.
+**Completed:** unreleased (2026-12-21)
 
 ### Delete the unused shadcn ui primitives and their deps
 
