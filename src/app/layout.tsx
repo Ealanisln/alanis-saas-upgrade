@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { fontVariables, geist } from "@/config/fonts";
+import { THEME_COLOR } from "@/config/theme";
 import "../styles/index.css";
 import { Providers } from "./providers";
 
@@ -43,7 +44,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         {/* Kept in sync with the active next-themes class by Nav — the theme
             is class-based (system detection off), so an OS-preference media
             query here would mismatch the rendered page */}
-        <meta name="theme-color" content="#F7F8FA" />
+        <meta name="theme-color" content={THEME_COLOR.light} />
       </head>
       <body className={`${geist.className} overflow-x-hidden antialiased`}>
         <Script

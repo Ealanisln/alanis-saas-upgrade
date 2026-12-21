@@ -1,33 +1,16 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { groq, stegaClean } from "next-sanity";
+import { stegaClean } from "next-sanity";
 import { Link } from "@/lib/navigation";
 import { isSanityConfigured } from "@/sanity/env";
 import { getSanityClient, urlFor } from "@/sanity/lib/client";
+import { portfolioPostsQuery } from "@/sanity/lib/queries";
 import {
   type CardPost,
   type PortfolioPost,
   localizePortfolioPost,
 } from "./blog-utils";
 import { Eyebrow, SECTION_CONTAINER } from "./Eyebrow";
-
-// Featured (latest) + 4 recent posts for the home blog section
-const portfolioPostsQuery = groq`*[_type == "post" && defined(slug.current)]
-  | order(coalesce(publishedAt, _createdAt) desc)[0...5]{
-    _id,
-    _createdAt,
-    title,
-    slug,
-    smallDescription,
-    mainImage,
-    publishedAt,
-    "categories": categories[]->title,
-    "bodyText": pt::text(coalesce(
-      body[_key == $locale][0].value,
-      body[_key == "en"][0].value,
-      body[0].value
-    ))
-  }`;
 
 const recentRow =
   "flex flex-col gap-[7px] border-b border-line px-0.5 py-[18px] text-inherit no-underline md:gap-2 md:px-1 md:py-5";

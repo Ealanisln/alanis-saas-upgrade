@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { sendContactEmail } from "@/lib/email";
 import { verifyTurnstileToken } from "@/lib/turnstile";
+import enPortfolio from "../../../../messages/en/portfolio.json";
+import esPortfolio from "../../../../messages/es/portfolio.json";
 import { submitContact, type ContactSubmission } from "../contact";
 
 vi.mock("@/lib/email", () => ({ sendContactEmail: vi.fn() }));
@@ -36,9 +38,10 @@ describe("submitContact", () => {
     mockHeaderGet.mockReturnValue(null);
     mockVerify.mockResolvedValue("ok");
     mockSend.mockResolvedValue(true);
-    // Echo translator: t("mailSubject") → "mailSubject:"
+    // Echo translator: t("mailSubject", { name }) → "mailSubject[<name>]"
     mockGetTranslations.mockResolvedValue(
-      ((key: string) => `${key}:`) as unknown as Awaited<
+      ((key: string, values?: { name?: string }) =>
+        `${key}[${values?.name ?? ""}]`) as unknown as Awaited<
         ReturnType<typeof getTranslations>
       >,
     );
@@ -128,7 +131,80 @@ describe("submitContact", () => {
         name: "Jane Doe",
         email: "jane@example.com",
         message: "I'd like to hire you.",
-        subject: "mailSubject:Jane Doe",
+        subject: "mailSubject[Jane Doe]",
+      });
+    });
+
+    // The subject is an ICU message with a {name} argument. These run the
+    // real next-intl formatter over the shipped catalogs: argument values
+    // must be inserted verbatim, never parsed as ICU syntax or rich tags.
+    describe("subject formatting with the real catalogs", () => {
+      const catalogs = {
+        en: {
+          messages: enPortfolio,
+          prefix: "Opportunity for Emmanuel — from ",
+        },
+        es: {
+          messages: esPortfolio,
+          prefix: "Oportunidad para Emmanuel — de ",
+        },
+      } as const;
+
+      async function useRealTranslator(locale: "en" | "es") {
+        // "next-intl" is mocked globally in vitest.setup.ts
+        const { createTranslator } =
+          await vi.importActual<typeof import("next-intl")>("next-intl");
+        mockGetTranslations.mockResolvedValue(
+          createTranslator({
+            locale,
+            messages: { portfolio: catalogs[locale].messages },
+            namespace: "portfolio.contact",
+            onError: (error) => {
+              throw error;
+            },
+          }) as unknown as Awaited<ReturnType<typeof getTranslations>>,
+        );
+      }
+
+      it.each(["en", "es"] as const)(
+        "ships the %s subject as a self-contained {name} message",
+        (locale) => {
+          const { mailSubject } = catalogs[locale].messages.contact;
+          expect(mailSubject).toBe(`${catalogs[locale].prefix}{name}`);
+        },
+      );
+
+      it.each(["en", "es"] as const)(
+        "keeps the %s subject text identical to the pre-ICU concatenation",
+        async (locale) => {
+          await useRealTranslator(locale);
+
+          await submitContact(makeInput({ locale, name: "Jane Doe" }));
+
+          expect(mockSend.mock.calls[0][0].subject).toBe(
+            `${catalogs[locale].prefix}Jane Doe`,
+          );
+        },
+      );
+
+      it.each([
+        ["an ICU argument", "{name}"],
+        ["an unbalanced brace", "Jane {Doe"],
+        ["a plural/select construct", "{count, plural, one {x} other {y}}"],
+        ["an apostrophe", "Conan O'Brien"],
+        ["ICU quote escapes", "'{name}' ''quoted''"],
+        ["a rich-text tag", "<mail>Jane</mail> <b>Doe</b>"],
+        ["a lone angle bracket", "Jane < Doe > Co"],
+        ["a hash (plural number token)", "Agent #7"],
+      ])("inserts a name containing %s verbatim", async (_label, name) => {
+        await useRealTranslator("en");
+
+        const result = await submitContact(makeInput({ name }));
+
+        expect(result).toEqual({ ok: true });
+        expect(mockSend.mock.calls[0][0].subject).toBe(
+          `${catalogs.en.prefix}${name}`,
+        );
       });
     });
 

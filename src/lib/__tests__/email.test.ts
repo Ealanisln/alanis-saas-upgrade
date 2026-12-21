@@ -47,6 +47,8 @@ describe("sendContactEmail", () => {
 
     expect(mockSend).toHaveBeenCalledTimes(1);
     const payload = mockSend.mock.calls[0][0];
+    // No EMAIL_TO override in the test env: falls back to the site config
+    expect(payload.to).toBe("emmanuel@alanis.dev");
     expect(payload.replyTo).toBe("jane@example.com");
     expect(payload.subject).toBe("Opportunity for Emmanuel — from Jane Doe");
     expect(payload.html).toContain("Jane Doe");

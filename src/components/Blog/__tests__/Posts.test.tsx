@@ -1,7 +1,34 @@
 import { render, screen } from "@testing-library/react";
+import { stegaClean } from "next-sanity";
 import { describe, it, expect, vi } from "vitest";
 import { SimpleBlogCard } from "@/types/simple-blog-card";
 import Posts from "../Posts";
+
+// Real stegaClean behind a spy, so the tests can count how often it runs
+vi.mock("next-sanity", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next-sanity")>();
+  return { ...actual, stegaClean: vi.fn(actual.stegaClean) };
+});
+
+/**
+ * Minimal reimplementation of `vercelStegaEncode` (see @vercel/stega dist),
+ * which is how the draft-mode Sanity client tags every returned string.
+ */
+const STEGA_CHARS = ["\u200b", "\u200c", "\u200d", "\ufeff"];
+function stegaEncode(value: string): string {
+  const bytes = new TextEncoder().encode(
+    JSON.stringify({ origin: "sanity.io", href: "/studio" }),
+  );
+  let payload = STEGA_CHARS[0].repeat(4);
+  for (const byte of bytes) {
+    payload +=
+      STEGA_CHARS[(byte >> 6) & 3] +
+      STEGA_CHARS[(byte >> 4) & 3] +
+      STEGA_CHARS[(byte >> 2) & 3] +
+      STEGA_CHARS[byte & 3];
+  }
+  return `${value}${payload}`;
+}
 
 // Mock next/font/google
 vi.mock("next/font/google", () => ({
@@ -231,6 +258,74 @@ describe("Posts", () => {
       const postTitles = screen.getAllByRole("heading", { level: 3 });
       expect(postTitles[0]).toHaveTextContent("New Post");
       expect(postTitles[1]).toHaveTextContent("Old Post");
+    });
+  });
+
+  describe("stega cleaning", () => {
+    it("cleans each value once per post, not once per sort comparison", () => {
+      // Shuffled so the comparator runs well over n times
+      const days = [5, 12, 1, 9, 3, 11, 7, 2, 10, 4, 8, 6];
+      const posts = days.map((day) =>
+        createMockPost({
+          title: `Post ${day}`,
+          slug: { current: `post-${day}` },
+          _updatedAt: `2024-03-${String(day).padStart(2, "0")}T00:00:00.000Z`,
+        }),
+      );
+      vi.mocked(stegaClean).mockClear();
+
+      render(<Posts data={posts} locale="en" />);
+
+      // _updatedAt, slug and title: three values per post, each cleaned once
+      expect(stegaClean).toHaveBeenCalledTimes(posts.length * 3);
+      const titles = screen
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent);
+      expect(titles).toEqual(
+        [...days].sort((a, b) => b - a).map((day) => `Post ${day}`),
+      );
+    });
+
+    it("does not clean posts that are filtered out for lacking a slug", () => {
+      const posts = [
+        createMockPost({ title: "Kept", slug: { current: "kept" } }),
+        createMockPost({ title: "Dropped", slug: undefined }),
+      ];
+      vi.mocked(stegaClean).mockClear();
+
+      render(<Posts data={posts} locale="en" />);
+
+      expect(stegaClean).toHaveBeenCalledTimes(3);
+    });
+
+    it("sorts, links and labels correctly when every string is stega-tagged", () => {
+      const posts = [
+        createMockPost({
+          title: stegaEncode("Older"),
+          slug: { current: stegaEncode("older") },
+          _updatedAt: stegaEncode("2024-01-01T00:00:00.000Z"),
+        }),
+        createMockPost({
+          title: stegaEncode("Newer"),
+          slug: { current: stegaEncode("newer") },
+          _updatedAt: stegaEncode("2024-06-15T12:00:00.000Z"),
+        }),
+      ];
+
+      render(<Posts data={posts} locale="en" />);
+
+      const links = screen.getAllByRole("link");
+      expect(links.map((link) => link.getAttribute("href"))).toEqual([
+        "/en/blog/newer",
+        "/en/blog/older",
+      ]);
+      expect(screen.getByAltText("Newer")).toBeInTheDocument();
+      expect(screen.getByText(/Jun.*15.*2024/i)).toBeInTheDocument();
+      // Rendered title keeps its payload: that is what makes it clickable
+      // in the Presentation tool
+      expect(screen.getAllByRole("heading", { level: 3 })[0].textContent).toBe(
+        posts[1].title,
+      );
     });
   });
 

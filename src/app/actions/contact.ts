@@ -72,7 +72,7 @@ export async function submitContact(
     name,
     email,
     message,
-    subject: t("mailSubject") + name,
+    subject: t("mailSubject", { name }),
   });
   return sent ? { ok: true } : { ok: false, code: "send" };
 }
