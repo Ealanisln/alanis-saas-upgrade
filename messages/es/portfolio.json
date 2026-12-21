@@ -55,6 +55,15 @@
       "b2": "Seguridad de aplicaciones: hardening de JWT, flujos de MFA y OTP, CSP, externalización de credenciales; lideré una auditoría formal de seguridad con un plan de remediación en varias fases.",
       "b3": "Lideré una migración a AWS sin downtime; construí herramientas internas desde cero — consola de almacenamiento, dashboard de salud, navegador de respaldos."
     },
+    "vetify": {
+      "title": "Fundador y Desarrollador Líder",
+      "dates": "Ene 2025 — Actual",
+      "org": "Vetify — SaaS B2B para clínicas veterinarias",
+      "desc": "Fundador y único desarrollador de un producto SaaS multi-tenant en producción, construido y operado a tiempo parcial junto con mi trabajo de ingeniería de tiempo completo. Soy dueño del sistema completo: decisiones de producto, arquitectura, frontend, backend, pagos, infraestructura y soporte.",
+      "b1": "Diseñé el aislamiento entre tenants con Row-Level Security de PostgreSQL, RBAC, periodos de prueba y feature gating.",
+      "b2": "Construí la facturación de suscripciones con Stripe, con idempotencia de webhooks, logging estructurado, clasificación de errores y health checks.",
+      "b3": "Entrego de forma continua con GitHub Actions, con una PWA que funciona sin conexión y más de 7,000 casos de prueba automatizados en más de 300 archivos de prueba."
+    },
     "job2": {
       "title": "Ingeniero Full Stack (Contratista)",
       "dates": "Jun 2024 — Actual",
@@ -78,6 +87,15 @@
       "b1": "Detección facial de vida y verificación de documentos INE",
       "b2": "Hardening de seguridad JWT / MFA / OTP",
       "b3": "Migración a AWS sin downtime"
+    },
+    "vetify": {
+      "badge": "SaaS B2B fundado y construido por mí · en producción",
+      "title": "Vetify — SaaS Multi-tenant para Clínicas Veterinarias",
+      "desc": "Una plataforma por suscripción que fundé y construí de punta a punta para clínicas veterinarias pequeñas — citas, expedientes médicos, inventario, recordatorios y facturación en un solo sistema, en lugar de hojas de cálculo y conversaciones dispersas de WhatsApp.",
+      "b1": "Aislamiento multi-tenant con Row-Level Security de PostgreSQL y control de acceso basado en roles",
+      "b2": "Suscripciones con Stripe: webhooks idempotentes, periodos de prueba y feature gating",
+      "b3": "PWA que funciona sin conexión, despliegue continuo y más de 7,000 casos de prueba automatizados",
+      "cta": "Visitar Vetify"
     },
     "p2": {
       "title": "Ready Set — Plataforma de Logística y Entregas",

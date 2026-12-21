@@ -20,6 +20,17 @@ const DESTINO_CHIPS = [
   "Shippo",
 ];
 
+const VETIFY_CHIPS = [
+  "Next.js 15",
+  "TypeScript",
+  "PostgreSQL",
+  "Stripe",
+  "Kinde Auth",
+  "GitHub Actions",
+];
+
+const VETIFY_URL = "https://vetify.pro";
+
 const TechChips = ({ chips }: { chips: string[] }) => (
   <div className="mt-auto flex flex-wrap gap-1.5 md:gap-[7px]">
     {chips.map((chip) => (
@@ -70,6 +81,35 @@ const Projects = async () => {
             {t("caseStudy")}
           </span>
         </div>
+      </div>
+
+      {/* Founder-built product card */}
+      <div className="mt-[18px] flex flex-col gap-3.5 rounded-2xl border border-line bg-card p-5 md:mt-5 md:gap-4 md:p-[clamp(24px,4vw,40px)]">
+        <div className="flex flex-wrap items-center gap-2 md:gap-2.5">
+          <span className="rounded-full bg-soft px-[11px] py-[5px] text-[11.5px] font-semibold text-ink-2 md:px-3 md:text-xs">
+            {t("vetify.badge")}
+          </span>
+        </div>
+        <h3 className="text-xl leading-[1.25] font-bold tracking-[-0.015em] md:text-[clamp(22px,2.6vw,27px)]">
+          {t("vetify.title")}
+        </h3>
+        <p className="text-[15px] leading-[1.65] [text-wrap:pretty] text-ink-2 md:text-base md:leading-[1.7]">
+          {t("vetify.desc")}
+        </p>
+        <ul className="flex list-disc flex-col gap-[7px] pl-[18px] text-sm leading-[1.6] text-ink-2 md:pl-5 md:text-[15px]">
+          <li>{t("vetify.b1")}</li>
+          <li>{t("vetify.b2")}</li>
+          <li>{t("vetify.b3")}</li>
+        </ul>
+        <TechChips chips={VETIFY_CHIPS} />
+        <a
+          href={VETIFY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="self-start text-[13.5px] font-semibold text-accent underline-offset-4 hover:underline md:text-sm"
+        >
+          {t("vetify.cta")} <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
       {/* Secondary cards */}
