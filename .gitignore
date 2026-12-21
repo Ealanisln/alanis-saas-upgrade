@@ -40,3 +40,6 @@ yarn-error.log*
 /blob-report/
 /playwright/.cache/
 .gstack/
+
+# gentle-ai / agent tooling local state
+.atl/
