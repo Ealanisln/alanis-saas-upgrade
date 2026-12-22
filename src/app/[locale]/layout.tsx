@@ -9,9 +9,10 @@ import {
 import { VisualEditing } from "next-sanity/visual-editing";
 import Footer from "@/components/portfolio/Footer";
 import Nav from "@/components/portfolio/Nav";
+import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
 import { pickClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
-import { generateAlternates } from "@/lib/seo";
+import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -37,7 +38,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "home" });
 
   return {
-    metadataBase: new URL("https://alanis.dev"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("meta.title"),
       template: `%s | Alanis Dev`,
@@ -55,7 +56,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: locale === "en" ? "en_US" : "es_ES",
-      url: `https://alanis.dev${locale === "en" ? "" : `/${locale}`}`,
+      url: generateLocalizedUrl(locale, "/"),
       siteName: "Alanis Dev",
       title: t("meta.title"),
       description: t("meta.description"),
@@ -73,7 +74,7 @@ export async function generateMetadata({
       title: t("meta.title"),
       description: t("meta.description"),
       images: ["/og-alanis-web-dev.jpg"],
-      creator: "@ealanisln",
+      creator: TWITTER_HANDLE,
     },
     robots: {
       index: true,

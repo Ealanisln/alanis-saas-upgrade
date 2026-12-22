@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { siteConfig, isValidLocale, type Locale } from "@/config/i18n";
+import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
 
 interface SEOConfig {
   title: string;
@@ -16,10 +17,11 @@ interface SEOConfig {
 
 const defaultConfig = {
   siteName: siteConfig.name,
-  siteUrl: siteConfig.url,
+  siteUrl: SITE_URL,
   defaultTitle: "Alanis - Web Developer",
-  defaultDescription: "Desarrollador full-stack especializado en crear aplicaciones web robustas, escalables y fáciles de usar.",
-  twitterHandle: "@ealanisln",
+  defaultDescription:
+    "Desarrollador full-stack especializado en crear aplicaciones web robustas, escalables y fáciles de usar.",
+  twitterHandle: TWITTER_HANDLE,
   locale: "es_ES",
 };
 
@@ -40,11 +42,11 @@ export function generateMetadata(config: SEOConfig): Metadata {
     section,
   } = config;
 
-  const fullTitle = title.includes(defaultConfig.siteName) 
-    ? title 
+  const fullTitle = title.includes(defaultConfig.siteName)
+    ? title
     : `${title} | ${defaultConfig.siteName}`;
 
-  const canonicalUrl = canonical 
+  const canonicalUrl = canonical
     ? `${defaultConfig.siteUrl}${canonical}`
     : undefined;
 
@@ -91,8 +93,8 @@ export function generateMetadata(config: SEOConfig): Metadata {
       googleBot: {
         index: true,
         follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
       },
     },
   };
@@ -107,26 +109,27 @@ export function generatePersonStructuredData() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": siteConfig.author,
-    "alternateName": siteConfig.name,
-    "description": "Desarrollador web mexicano especializado en React, Next.js y TypeScript",
-    "url": `${siteConfig.url}/about`,
-    "image": `${siteConfig.url}/about/opengraph-image`,
-    "sameAs": [
+    name: siteConfig.author,
+    alternateName: siteConfig.name,
+    description:
+      "Desarrollador web mexicano especializado en React, Next.js y TypeScript",
+    url: `${siteConfig.url}/about`,
+    image: `${siteConfig.url}/about/opengraph-image`,
+    sameAs: [
       siteConfig.social.github,
       siteConfig.social.linkedin,
-      siteConfig.social.twitter
+      siteConfig.social.twitter,
     ],
-    "jobTitle": "Full-Stack Developer",
-    "worksFor": {
+    jobTitle: "Full-Stack Developer",
+    worksFor: {
       "@type": "Organization",
-      "name": "Freelance"
+      name: "Freelance",
     },
-    "nationality": {
+    nationality: {
       "@type": "Country",
-      "name": "Mexico"
+      name: "Mexico",
     },
-    "knowsAbout": [
+    knowsAbout: [
       "JavaScript",
       "TypeScript",
       "React",
@@ -134,8 +137,8 @@ export function generatePersonStructuredData() {
       "Node.js",
       "PostgreSQL",
       "Web Development",
-      "Full-Stack Development"
-    ]
+      "Full-Stack Development",
+    ],
   };
 }
 
@@ -146,63 +149,63 @@ export function generateWebsiteStructuredData() {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Alanis Dev - Desarrollo Web",
-    "description": defaultConfig.defaultDescription,
-    "url": siteConfig.url,
-    "logo": `${siteConfig.url}${siteConfig.images.logo}`,
-    "image": `${siteConfig.url}${siteConfig.images.ogImage}`,
-    "email": siteConfig.contact.email,
-    "address": {
+    name: "Alanis Dev - Desarrollo Web",
+    description: defaultConfig.defaultDescription,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}${siteConfig.images.logo}`,
+    image: `${siteConfig.url}${siteConfig.images.ogImage}`,
+    email: siteConfig.contact.email,
+    address: {
       "@type": "PostalAddress",
-      "addressCountry": "MX",
-      "addressLocality": "Mexico"
+      addressCountry: "MX",
+      addressLocality: "Mexico",
     },
-    "founder": {
+    founder: {
       "@type": "Person",
-      "name": siteConfig.author,
-      "jobTitle": "Full-Stack Developer",
-      "url": `${siteConfig.url}/about`
+      name: siteConfig.author,
+      jobTitle: "Full-Stack Developer",
+      url: `${siteConfig.url}/about`,
     },
-    "serviceType": "Web Development",
-    "areaServed": {
+    serviceType: "Web Development",
+    areaServed: {
       "@type": "Country",
-      "name": "Mexico"
+      name: "Mexico",
     },
-    "hasOfferCatalog": {
+    hasOfferCatalog: {
       "@type": "OfferCatalog",
-      "name": "Servicios de Desarrollo Web",
-      "itemListElement": [
+      name: "Servicios de Desarrollo Web",
+      itemListElement: [
         {
           "@type": "Offer",
-          "itemOffered": {
+          itemOffered: {
             "@type": "Service",
-            "name": "Desarrollo de Aplicaciones Web",
-            "description": "Aplicaciones web modernas con Next.js y React"
-          }
+            name: "Desarrollo de Aplicaciones Web",
+            description: "Aplicaciones web modernas con Next.js y React",
+          },
         },
         {
           "@type": "Offer",
-          "itemOffered": {
+          itemOffered: {
             "@type": "Service",
-            "name": "E-commerce",
-            "description": "Tiendas en línea completas y funcionales"
-          }
+            name: "E-commerce",
+            description: "Tiendas en línea completas y funcionales",
+          },
         },
         {
           "@type": "Offer",
-          "itemOffered": {
+          itemOffered: {
             "@type": "Service",
-            "name": "Landing Pages",
-            "description": "Páginas de aterrizaje optimizadas para conversión"
-          }
-        }
-      ]
+            name: "Landing Pages",
+            description: "Páginas de aterrizaje optimizadas para conversión",
+          },
+        },
+      ],
     },
-    "sameAs": [
+    sameAs: [
       siteConfig.social.github,
       siteConfig.social.linkedin,
-      siteConfig.social.twitter
-    ]
+      siteConfig.social.twitter,
+    ],
   };
 }
 
@@ -222,28 +225,42 @@ export function generateArticleStructuredData(article: {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": article.title,
-    "description": article.description,
-    "url": article.url,
-    "datePublished": article.publishedTime,
-    "dateModified": article.modifiedTime || article.publishedTime,
-    "author": {
+    headline: article.title,
+    description: article.description,
+    url: article.url,
+    datePublished: article.publishedTime,
+    dateModified: article.modifiedTime || article.publishedTime,
+    author: {
       "@type": "Person",
-      "name": article.author || siteConfig.author,
-      "url": `${siteConfig.url}/about`
+      name: article.author || siteConfig.author,
+      url: `${siteConfig.url}/about`,
     },
-    "publisher": {
+    publisher: {
       "@type": "Organization",
-      "name": siteConfig.name,
-      "logo": {
+      name: siteConfig.name,
+      logo: {
         "@type": "ImageObject",
-        "url": `${siteConfig.url}${siteConfig.images.logo}`
-      }
+        url: `${siteConfig.url}${siteConfig.images.logo}`,
+      },
     },
-    "image": article.image || `${siteConfig.url}/blog/opengraph-image`,
-    "articleSection": article.section || "Web Development",
-    "inLanguage": "es-ES"
+    image: article.image || `${siteConfig.url}/blog/opengraph-image`,
+    articleSection: article.section || "Web Development",
+    inLanguage: "es-ES",
   };
+}
+
+/**
+ * Builds the absolute URL that actually answers 200 for a locale and path:
+ * English at the root (never /en), Spanish under /es, and no trailing slash,
+ * so the home pages are the bare origin and `${origin}/es`.
+ */
+function buildLocalizedUrl(locale: Locale, path: string): string {
+  const withLeadingSlash = path.startsWith("/") ? path : `/${path}`;
+  // "/" collapses to "" and "/blog/" to "/blog"
+  const normalizedPath = withLeadingSlash.replace(/\/+$/, "");
+  const localePrefix = locale === "en" ? "" : `/${locale}`;
+
+  return `${SITE_URL}${localePrefix}${normalizedPath}`;
 }
 
 /**
@@ -259,21 +276,13 @@ export function generateAlternates(locale: string, path: string) {
     throw new Error(`Invalid locale: ${locale}. Must be one of: en, es`);
   }
 
-  const baseUrl = siteConfig.url;
-
-  // Ensure path starts with /
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-
-  // For English (default locale), use root path. For Spanish, add /es prefix
-  const localePath = locale === 'en' ? normalizedPath : `/es${normalizedPath}`;
-
   return {
-    canonical: `${baseUrl}${localePath}`,
+    canonical: buildLocalizedUrl(locale, path),
     languages: {
-      'en': `${baseUrl}${normalizedPath}`,
-      'es': `${baseUrl}/es${normalizedPath}`,
-      'x-default': `${baseUrl}${normalizedPath}`, // Default to English
-    }
+      en: buildLocalizedUrl("en", path),
+      es: buildLocalizedUrl("es", path),
+      "x-default": buildLocalizedUrl("en", path), // Default to English
+    },
   };
 }
 
@@ -281,11 +290,11 @@ export function generateAlternates(locale: string, path: string) {
  * Generates a localized URL with proper locale prefix
  * @param locale - Current locale ('en' or 'es')
  * @param path - Path without locale prefix (e.g., '/about', '/blog')
- * @returns Full URL with locale prefix (English at root, Spanish at /es)
+ * @returns Full URL with locale prefix (English at root, Spanish at /es), no trailing slash
  * @throws Error if locale is invalid
  * @example
- * generateLocalizedUrl('en', '/about') // Returns: 'https://alanis.dev/about'
- * generateLocalizedUrl('es', '/about') // Returns: 'https://alanis.dev/es/about'
+ * generateLocalizedUrl('en', '/about') // Returns: 'https://www.alanis.dev/about'
+ * generateLocalizedUrl('es', '/about') // Returns: 'https://www.alanis.dev/es/about'
  */
 export function generateLocalizedUrl(locale: string, path: string): string {
   // Validate locale
@@ -293,15 +302,7 @@ export function generateLocalizedUrl(locale: string, path: string): string {
     throw new Error(`Invalid locale: ${locale}. Must be one of: en, es`);
   }
 
-  const baseUrl = siteConfig.url;
-
-  // Ensure path starts with /
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-
-  // For English (default locale), use root path. For Spanish, add /es prefix
-  const localePath = locale === 'en' ? normalizedPath : `/es${normalizedPath}`;
-
-  return `${baseUrl}${localePath}`;
+  return buildLocalizedUrl(locale, path);
 }
 
 /**
@@ -320,8 +321,8 @@ export function getLocaleCode(locale: string): string {
   }
 
   const localeMap: Record<Locale, string> = {
-    'en': 'en_US',
-    'es': 'es_ES',
+    en: "en_US",
+    es: "es_ES",
   };
 
   return localeMap[locale as Locale];
@@ -333,28 +334,26 @@ export function getLocaleCode(locale: string): string {
  * This function is kept for backward compatibility but should not be used for new code
  */
 export function generateBreadcrumbs(path: string) {
-  const breadcrumbs = [
-    { name: 'Home', url: siteConfig.url }
-  ];
+  const breadcrumbs = [{ name: "Home", url: siteConfig.url }];
 
-  const pathSegments = path.split('/').filter(Boolean);
+  const pathSegments = path.split("/").filter(Boolean);
 
   const pathMap: Record<string, string> = {
-    'about': 'About',
-    'portfolio': 'Portfolio',
-    'contact': 'Contact',
-    'plans': 'Plans',
-    'blog': 'Blog',
-    'es': 'ES' // Locale prefix
+    about: "About",
+    portfolio: "Portfolio",
+    contact: "Contact",
+    plans: "Plans",
+    blog: "Blog",
+    es: "ES", // Locale prefix
   };
 
-  let currentPath = '';
-  pathSegments.forEach(segment => {
+  let currentPath = "";
+  pathSegments.forEach((segment) => {
     currentPath += `/${segment}`;
     const name = pathMap[segment] || segment;
     breadcrumbs.push({
       name,
-      url: `${siteConfig.url}${currentPath}`
+      url: `${siteConfig.url}${currentPath}`,
     });
   });
 
@@ -371,4 +370,4 @@ const seoUtils = {
   defaultConfig,
 };
 
-export default seoUtils; 
+export default seoUtils;

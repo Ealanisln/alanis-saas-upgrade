@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { SITE_URL } from "@/config/site";
 import BlogPostPage, { generateMetadata } from "../page";
 
 const { getPost } = vi.hoisted(() => ({ getPost: vi.fn() }));
@@ -63,8 +64,28 @@ describe("blog post page data loading", () => {
     expect(getPost).toHaveBeenCalledTimes(2);
     expect(getPost).toHaveBeenNthCalledWith(1, "my-post");
     expect(getPost).toHaveBeenNthCalledWith(2, "my-post");
-    expect(metadata.title).toBe("My post | Alanis Dev Blog");
+    // The locale layout's "%s | Alanis Dev" template adds the only suffix
+    expect(metadata.title).toBe("My post");
     expect(metadata.description).toBe("A short description");
+  });
+
+  it("points the English OG image at the unprefixed URL", async () => {
+    const metadata = await generateMetadata({ params });
+
+    const expected = `${SITE_URL}/blog/my-post/opengraph-image`;
+    expect(metadata.openGraph?.images).toMatchObject([{ url: expected }]);
+    expect(metadata.twitter?.images).toEqual([expected]);
+    expect(metadata.openGraph?.url).toBe(`${SITE_URL}/blog/my-post`);
+  });
+
+  it("points the Spanish OG image at the /es URL", async () => {
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ slug: "my-post", locale: "es" }),
+    });
+
+    const expected = `${SITE_URL}/es/blog/my-post/opengraph-image`;
+    expect(metadata.openGraph?.images).toMatchObject([{ url: expected }]);
+    expect(metadata.twitter?.images).toEqual([expected]);
   });
 
   it("returns not-found metadata when the post does not exist", async () => {
