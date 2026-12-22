@@ -88,8 +88,7 @@ SANITY_API_TOKEN=your_token
 SANITY_API_READ_TOKEN=your_viewer_token
 SANITY_REVALIDATE_SECRET=your_webhook_secret
 
-# External API & site
-NEXT_PUBLIC_API_BASE_URL=https://api.alanis.dev
+# Site
 NEXT_PUBLIC_SITE_URL=https://www.alanis.dev
 
 # Contact form (Cloudflare Turnstile + Resend)
