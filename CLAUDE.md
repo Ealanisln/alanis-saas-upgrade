@@ -45,11 +45,9 @@ src/
 ├── sanity/                 # CMS schemas and GROQ queries
 │   └── lib/queries.ts      # All Sanity queries
 ├── lib/
-│   ├── api/client.ts       # Singleton Axios client with interceptors
 │   ├── seo.ts              # SEO metadata generation
 │   └── utils/              # Helper functions with tests
 ├── store/ui/               # Zustand store (minimal UI state)
-├── hooks/                  # Custom hooks (useApi)
 └── types/                  # TypeScript definitions
 ```
 
@@ -65,12 +63,6 @@ src/
 
 - 5 minute stale time, 3 retries
 - Query key pattern: `['resourceName', options]`
-
-**API Client**: Singleton Axios instance at `/src/lib/api/client.ts`
-
-- Adds Bearer token from localStorage
-- Handles 401 errors automatically
-- Type-safe methods: `apiClient.get()`, `apiClient.post()`, etc.
 
 ### Form Handling
 
@@ -118,7 +110,7 @@ Required:
 - `SANITY_API_TOKEN`
 - `SANITY_API_READ_TOKEN` — **Viewer**-role token, required for the Studio's Presentation preview. Without it draft mode silently no-ops: `/api/draft-mode/enable` returns 401 and `getSanityClient()` always returns the published client. Must never be `NEXT_PUBLIC_`
 - `SANITY_REVALIDATE_SECRET` (the `/api/revalidate` webhook rejects all requests without it)
-- `NEXT_PUBLIC_API_BASE_URL`, `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_SITE_URL`
 
 Contact form (optional but required in production — see `.env.example`):
 

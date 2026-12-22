@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.1] - 2026-12-22
+
+### Changed
+
+- A social preview image is only served for blog posts that exist. A made-up post address used to get a generic image; it now gets a 404, in English and in Spanish
+- Responses no longer name the framework that serves the site, and the outdated `X-XSS-Protection` header is gone. Current browsers ignore that header
+- Two critical security advisories in production dependencies are patched
+- Every pull request is checked for critical advisories in production dependencies, and dependency and workflow updates arrive as weekly pull requests
+- The CI workflows run with read-only access to the repository and use actions pinned to an exact commit
+- Git ignores every local environment file, not only the `.local` ones. `.env.example` stays tracked
+
+### Removed
+
+- The API client, its `useApi` hook and the `NEXT_PUBLIC_API_BASE_URL` setting. No page used them, and the client read a sign-in token from browser storage
+- The `axios` and `vercel` dependencies, which nothing used
+
 ## [0.9.0] - 2026-12-21
 
 ### Added

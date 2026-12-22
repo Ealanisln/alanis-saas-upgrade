@@ -36,7 +36,6 @@ A single-page, bilingual (English/Spanish) developer portfolio built with Next.j
 ### Backend & CMS
 
 - **CMS**: Sanity 6.4 (next-sanity 13)
-- **API Client**: Axios 1.18 (with security fixes)
 - **Content**: Portable Text for rich content
 
 ### Development
@@ -88,8 +87,7 @@ SANITY_API_TOKEN=your_token
 SANITY_API_READ_TOKEN=your_viewer_token
 SANITY_REVALIDATE_SECRET=your_webhook_secret
 
-# External API & site
-NEXT_PUBLIC_API_BASE_URL=https://api.alanis.dev
+# Site
 NEXT_PUBLIC_SITE_URL=https://www.alanis.dev
 
 # Contact form (Cloudflare Turnstile + Resend)
@@ -151,13 +149,11 @@ alanis-saas-upgrade/
 │   │   ├── Common/        # Breadcrumb + JSON-LD helpers
 │   │   └── ui/            # Reusable UI components
 │   ├── lib/               # Utility functions
-│   │   └── api/           # API client
 │   ├── sanity/            # Sanity CMS configuration
 │   │   ├── lib/           # Sanity utilities
 │   │   └── schemas/       # Content schemas
 │   ├── store/             # Zustand store (UI state)
-│   ├── types/             # TypeScript types
-│   └── hooks/             # Custom React hooks
+│   └── types/             # TypeScript types
 ├── design_handoff_portfolio/ # Design handoff (source of truth for the redesign)
 ├── messages/              # i18n translation files
 │   ├── en/               # English translations
@@ -274,7 +270,6 @@ Ensure all variables from `.env.example` are configured in your deployment platf
 
 Additional documentation available in `/docs`:
 
-- API Client Guide
 - Backend Migration Guide
 - i18n Fallback Strategy
 - Invoice Ninja Integration
