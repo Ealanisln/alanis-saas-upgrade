@@ -31,9 +31,14 @@ test.describe("Error Scenarios", () => {
         localePath("/blog/this-post-does-not-exist-xyz"),
       );
 
-      const status = response?.status();
-      // Accept 404 or 200 (soft 404)
-      expect([200, 404]).toContain(status);
+      // A real 404 status, not a 200 with a not-found body (soft 404):
+      // generateMetadata calls notFound() before the response starts
+      expect(response?.status()).toBe(404);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex/,
+      );
     });
   });
 

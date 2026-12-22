@@ -216,6 +216,20 @@ const nextConfig = {
     ];
   },
 
+  // Resolve generateMetadata before the response starts, for every user agent.
+  // By default Next streams the metadata of dynamic routes into <body> and only
+  // blocks for a short built-in list (Bingbot, Twitterbot, Slackbot, ...); AI
+  // crawlers and anything else that reads the raw HTML without running
+  // JavaScript (GPTBot, ClaudeBot, PerplexityBot, CCBot, unknown bots) then
+  // find no <title>, canonical, hreflang or Open Graph tags in <head>. This
+  // option replaces that list, and a catch-all is the only pattern that also
+  // covers crawlers nobody has listed yet.
+  // Cost: on dynamic routes the first byte waits for generateMetadata instead
+  // of a loading.tsx skeleton being flushed first; client-side navigations are
+  // unaffected. A request with no User-Agent header at all is never matched by
+  // Next and keeps streaming.
+  htmlLimitedBots: /.*/,
+
   // Do not advertise the framework in an X-Powered-By response header
   poweredByHeader: false,
 
