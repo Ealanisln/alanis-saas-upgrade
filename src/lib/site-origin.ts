@@ -1,13 +1,14 @@
 import { defaultLocale, type Locale } from "@/config/i18n";
+import { DEFAULT_SITE_URL } from "@/config/site";
 
 /**
- * Canonical origin of the site. The apex (alanis.dev) redirects here.
+ * Canonical origin for llms.txt, the RSS feeds and the manifest.
  *
- * A literal on purpose: llms.txt, the RSS feed and the manifest are read by
- * machines that keep what they are given, so a preview deployment must not
- * leak its own host into them through an environment variable.
+ * The production origin on purpose, not the env-overridable SITE_URL: these
+ * files are read by machines that keep what they are given, so a preview
+ * deployment must not leak its own host into them.
  */
-export const SITE_URL = "https://www.alanis.dev";
+export const SITE_URL = DEFAULT_SITE_URL;
 
 /**
  * Absolute canonical URL for a path in a locale. English lives at the root
