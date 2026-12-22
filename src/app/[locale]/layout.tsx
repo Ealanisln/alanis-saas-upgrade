@@ -12,6 +12,7 @@ import Nav from "@/components/portfolio/Nav";
 import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
 import { pickClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
+import { getProfileCardAlt, profileCardPath } from "@/lib/og/profile-card";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 
 interface LocaleLayoutProps {
@@ -62,10 +63,10 @@ export async function generateMetadata({
       description: t("meta.description"),
       images: [
         {
-          url: "/og-alanis-web-dev.jpg",
+          url: profileCardPath(locale),
           width: 1200,
           height: 630,
-          alt: t("meta.title"),
+          alt: getProfileCardAlt(locale),
         },
       ],
     },
@@ -73,7 +74,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("meta.title"),
       description: t("meta.description"),
-      images: ["/og-alanis-web-dev.jpg"],
+      images: [profileCardPath(locale)],
       creator: TWITTER_HANDLE,
     },
     robots: {

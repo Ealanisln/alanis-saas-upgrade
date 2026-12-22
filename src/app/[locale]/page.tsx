@@ -11,6 +11,7 @@ import Skills from "@/components/portfolio/Skills";
 import Stats from "@/components/portfolio/Stats";
 import { isValidLocale } from "@/config/i18n";
 import { TWITTER_HANDLE } from "@/config/site";
+import { getProfileCardAlt, profileCardPath } from "@/lib/og/profile-card";
 import {
   generateLocalizedUrl,
   getLocaleCode,
@@ -45,10 +46,10 @@ export async function generateMetadata({
       url: generateLocalizedUrl(locale, "/"),
       images: [
         {
-          url: "/og-alanis-web-dev.jpg",
+          url: profileCardPath(locale),
           width: 1200,
           height: 630,
-          alt: t("meta.title"),
+          alt: getProfileCardAlt(locale),
         },
       ],
     },
@@ -56,7 +57,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("meta.title"),
       description: t("meta.description"),
-      images: ["/og-alanis-web-dev.jpg"],
+      images: [profileCardPath(locale)],
       creator: TWITTER_HANDLE,
     },
     alternates: generateAlternates(locale, "/"),
