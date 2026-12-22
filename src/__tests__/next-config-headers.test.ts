@@ -65,6 +65,37 @@ describe("security headers", () => {
     expect(csp).toContain("'unsafe-eval'");
   });
 
+  describe("upgrade-insecure-requests", () => {
+    const FLAG = "E2E_ALLOW_HTTP_ASSETS";
+    const originalFlag = process.env[FLAG];
+
+    afterEach(() => {
+      if (originalFlag === undefined) delete process.env[FLAG];
+      else process.env[FLAG] = originalFlag;
+    });
+
+    it("is sent by default", async () => {
+      delete process.env[FLAG];
+      for (const path of ["/", "/blog", "/es"]) {
+        const csp = (await resolveHeaders(path))["Content-Security-Policy"];
+        expect(csp, path).toContain("upgrade-insecure-requests");
+      }
+    });
+
+    it("is dropped only when the e2e flag is exactly '1'", async () => {
+      process.env[FLAG] = "1";
+      for (const path of ["/", "/blog", "/es"]) {
+        const csp = (await resolveHeaders(path))["Content-Security-Policy"];
+        expect(csp, path).not.toContain("upgrade-insecure-requests");
+      }
+
+      process.env[FLAG] = "true";
+      expect((await resolveHeaders("/"))["Content-Security-Policy"]).toContain(
+        "upgrade-insecure-requests",
+      );
+    });
+  });
+
   it("covers the bare root, which a '/:path*' source would miss", async () => {
     const headers = await resolveHeaders("/");
 

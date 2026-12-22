@@ -53,14 +53,7 @@ test.describe("Blog Page", () => {
 
     test("should navigate to individual blog post if posts exist", async ({
       page,
-      browserName,
     }) => {
-      // Skip on WebKit - click interception issues prevent navigation
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
       await page.goto("/blog");
       await page.waitForLoadState("load");
 
@@ -106,13 +99,7 @@ test.describe("Blog Page", () => {
 
     test("view-all link should navigate to the blog listing", async ({
       page,
-      browserName,
     }) => {
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
       await page.goto("/");
       await page.waitForLoadState("load");
 

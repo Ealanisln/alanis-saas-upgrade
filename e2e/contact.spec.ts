@@ -84,14 +84,7 @@ test.describe("Contact Section", () => {
 
     test("should block empty submit via native validation", async ({
       page,
-      browserName,
     }) => {
-      // Skip on WebKit - validation timing issues
-      test.skip(
-        browserName === "webkit",
-        "WebKit has validation timing issues",
-      );
-
       await page.goto("/");
       await page.waitForLoadState("load");
 
@@ -109,13 +102,7 @@ test.describe("Contact Section", () => {
 
     test("should flag a malformed email via native validation", async ({
       page,
-      browserName,
     }) => {
-      test.skip(
-        browserName === "webkit",
-        "WebKit has validation timing issues",
-      );
-
       await page.goto("/");
       await page.waitForLoadState("load");
 

@@ -92,6 +92,14 @@ const nextConfig = {
     // The whole policy is one header, so a route that needs a different
     // frame-ancestors has to be sent the complete policy again — hence a
     // builder rather than a constant.
+    // Local e2e only (set by playwright.config.ts). The suite serves the
+    // production build over http://localhost, and WebKit applies
+    // upgrade-insecure-requests to localhost too: every stylesheet, script and
+    // image is then requested over https and fails, so the page renders
+    // unstyled and unhydrated. Chromium and Firefox exempt localhost. Never
+    // set this on a deployed environment.
+    const allowHttpAssets = process.env.E2E_ALLOW_HTTP_ASSETS === "1";
+
     const buildCsp = (frameAncestors) =>
       [
         "default-src 'self'",
@@ -105,7 +113,7 @@ const nextConfig = {
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
-        "upgrade-insecure-requests",
+        ...(allowHttpAssets ? [] : ["upgrade-insecure-requests"]),
       ].join("; ");
 
     // Routes the Sanity Presentation tool (/studio/presentation) loads in its
