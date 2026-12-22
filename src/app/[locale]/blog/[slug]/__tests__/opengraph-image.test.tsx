@@ -10,11 +10,11 @@ vi.mock(
 
 // Mock next/og ImageResponse
 vi.mock("next/og", () => ({
-  ImageResponse: vi.fn().mockImplementation((element, options) => ({
-    _type: "ImageResponse",
-    element,
-    options,
-  })),
+  // A regular function: the route calls it with `new`, and an arrow function
+  // cannot be constructed.
+  ImageResponse: vi.fn(function (element, options) {
+    return { _type: "ImageResponse", element, options };
+  }),
 }));
 
 // Mock next-sanity client
