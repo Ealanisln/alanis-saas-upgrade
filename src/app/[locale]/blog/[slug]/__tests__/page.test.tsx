@@ -3,6 +3,7 @@ import path from "node:path";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SITE_URL } from "@/config/site";
+import { PERSON_ID } from "@/lib/structured-data";
 import BlogPostPage, { generateMetadata } from "../page";
 
 const { getPost } = vi.hoisted(() => ({ getPost: vi.fn() }));
@@ -48,6 +49,7 @@ const rawPost = {
   smallDescription: [{ _key: "en", value: "A short description" }],
   body: [{ _key: "en", value: [] }],
   publishedAt: "2026-06-28T12:00:00Z",
+  _updatedAt: "2026-07-02T08:30:00Z",
   author: "Emmanuel Alanis",
 };
 
@@ -136,9 +138,12 @@ function stegaEncode(value: string): string {
   return `${value}${payload}`;
 }
 
-async function renderPage(post: Record<string, unknown> | null) {
+async function renderPage(
+  post: Record<string, unknown> | null,
+  pageParams = params,
+) {
   getPost.mockResolvedValue(post);
-  const { container } = render(await BlogPostPage({ params }));
+  const { container } = render(await BlogPostPage({ params: pageParams }));
   const jsonLd = [
     ...container.querySelectorAll('script[type="application/ld+json"]'),
   ]
@@ -153,24 +158,20 @@ describe("blog post byline", () => {
   });
 
   it("shows 'date · Author' in the article header, like the index cards", async () => {
-    const { jsonLd } = await renderPage(rawPost);
+    await renderPage(rawPost);
 
     const byline = screen.getByTestId("post-byline");
     expect(byline).toHaveTextContent(
       "publishedOn June 28, 2026 · Emmanuel Alanis",
     );
-    // The author structured data asserts is the one the reader sees
-    expect(jsonLd.author.name).toBe("Emmanuel Alanis");
   });
 
   it("shows the date alone when the post has no author", async () => {
-    const { jsonLd } = await renderPage({ ...rawPost, author: undefined });
+    await renderPage({ ...rawPost, author: undefined });
 
     const byline = screen.getByTestId("post-byline");
     expect(byline).toHaveTextContent("publishedOn June 28, 2026");
     expect(byline.textContent).not.toContain("·");
-    // Deliberate site-level fallback (resolveAuthorName), not a per-post claim
-    expect(jsonLd.author.name).toBe("Alanis Dev");
   });
 
   it("treats an empty author name as no author", async () => {
@@ -194,12 +195,125 @@ describe("blog post byline", () => {
     expect(screen.queryByTestId("post-byline")).not.toBeInTheDocument();
   });
 
-  it("keeps the stega payload on the rendered name but not in JSON-LD", async () => {
+  it("keeps the stega payload on the rendered name", async () => {
     const tagged = stegaEncode("Emmanuel Alanis");
-    const { jsonLd } = await renderPage({ ...rawPost, author: tagged });
+    await renderPage({ ...rawPost, author: tagged });
 
     // Payload intact on screen: that is what makes the name click-to-edit
     expect(screen.getByTestId("post-byline").textContent).toContain(tagged);
-    expect(jsonLd.author.name).toBe("Emmanuel Alanis");
+  });
+});
+
+describe("blog post structured data", () => {
+  const person = {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: "Emmanuel Alanis",
+    url: SITE_URL,
+  };
+
+  beforeEach(() => {
+    getPost.mockReset();
+  });
+
+  it("emits a BlogPosting tied to the site's Person", async () => {
+    const { jsonLd } = await renderPage(rawPost);
+    const url = `${SITE_URL}/blog/my-post`;
+
+    expect(jsonLd).toEqual({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: "My post",
+      description: "A short description",
+      image: `${url}/opengraph-image`,
+      url,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      datePublished: "2026-06-28T12:00:00.000Z",
+      dateModified: "2026-07-02T08:30:00.000Z",
+      inLanguage: "en",
+      author: person,
+      publisher: person,
+    });
+  });
+
+  it("keeps the Person as author whatever the CMS author field says", async () => {
+    for (const author of [undefined, "", "Alanis Dev"]) {
+      const { jsonLd } = await renderPage({ ...rawPost, author });
+
+      expect(jsonLd.author).toEqual(person);
+    }
+  });
+
+  it("uses the cover image when the post has one", async () => {
+    const { jsonLd } = await renderPage({
+      ...rawPost,
+      mainImage: { _type: "image", asset: { _ref: "image-1", _type: "ref" } },
+    });
+
+    expect(jsonLd.image).toBe("/mock-image.jpg");
+  });
+
+  it("claims no dates for a post without a publish date", async () => {
+    const { jsonLd } = await renderPage({ ...rawPost, publishedAt: undefined });
+
+    expect(jsonLd).not.toHaveProperty("datePublished");
+    expect(jsonLd).not.toHaveProperty("dateModified");
+  });
+
+  it("uses the /es URLs and language on the Spanish route", async () => {
+    const { jsonLd } = await renderPage(
+      {
+        ...rawPost,
+        title: [...rawPost.title, { _key: "es", value: "Mi post" }],
+        body: [...rawPost.body, { _key: "es", value: [] }],
+      },
+      Promise.resolve({ slug: "my-post", locale: "es" }),
+    );
+    const url = `${SITE_URL}/es/blog/my-post`;
+
+    expect(jsonLd).toMatchObject({
+      headline: "Mi post",
+      url,
+      image: `${url}/opengraph-image`,
+      mainEntityOfPage: { "@id": url },
+      inLanguage: "es",
+      author: person,
+    });
+  });
+
+  it("does not label an untranslated post with the route language", async () => {
+    const { jsonLd } = await renderPage(
+      rawPost,
+      Promise.resolve({ slug: "my-post", locale: "es" }),
+    );
+
+    expect(jsonLd.headline).toBe("My post");
+    expect(jsonLd).not.toHaveProperty("inLanguage");
+  });
+
+  it("strips the stega payload from every CMS value", async () => {
+    const { jsonLd } = await renderPage({
+      ...rawPost,
+      title: [{ _key: "en", value: stegaEncode("My post") }],
+      smallDescription: [{ _key: "en", value: stegaEncode("A description") }],
+      publishedAt: stegaEncode("2026-06-28T12:00:00Z"),
+    });
+
+    expect(jsonLd.headline).toBe("My post");
+    expect(jsonLd.description).toBe("A description");
+    expect(jsonLd.datePublished).toBe("2026-06-28T12:00:00.000Z");
+  });
+
+  it("emits breadcrumbs with the canonical URLs", async () => {
+    const { container } = await renderPage(rawPost);
+    const breadcrumbs = [
+      ...container.querySelectorAll('script[type="application/ld+json"]'),
+    ]
+      .map((script) => JSON.parse(script.textContent ?? "{}"))
+      .find((data) => data["@type"] === "BreadcrumbList");
+
+    expect(
+      breadcrumbs.itemListElement.map((entry: { item: string }) => entry.item),
+    ).toEqual([SITE_URL, `${SITE_URL}/blog`, `${SITE_URL}/blog/my-post`]);
   });
 });
