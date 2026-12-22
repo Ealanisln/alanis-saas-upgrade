@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.4] - 2026-12-22
+
+Search engine and AI assistant visibility.
+
+### Added
+
+- `/llms.txt` and `/es/llms.txt`: a short profile for AI assistants, built from the site's own copy
+- RSS feeds for the blog at `/feed.xml` and `/es/feed.xml`
+- A web app manifest
+- The home page describes the site, the profile page and the person as structured data, with skills, current employers and city
+
+### Changed
+
+- The site declares `www.alanis.dev`, the address it is served from, in canonical tags, language alternates, the sitemap and `robots.txt`. They used to declare `alanis.dev`, which redirects
+- `robots.txt` names the search and AI crawlers it allows, and keeps the Studio and the API out of them
+- Blog post titles read "<post> | Alanis Dev"; the site name appeared twice
+- The sitemap lists a default-language alternate for every page, and static pages no longer report the time of the request as their last change
+- Blog structured data uses each post's real publish and update dates
+
+### Fixed
+
+- Crawlers that do not run JavaScript get the title, description and canonical tag of a blog post in the page head. Most received them in the body
+- A blog post that does not exist answers 404. It used to answer 200
+- Code blocks are part of the page HTML. They used to appear only after JavaScript ran
+- Images inside a post body are shown. They were being dropped
+- Post links on the blog listing no longer go through `/en/blog/...` and a redirect
+
+### Removed
+
+- The loading skeleton on the home page and on blog posts. It was what made a missing post answer 200
+
 ## [0.9.3] - 2026-12-22
 
 Maintenance release. Nothing a visitor sees changes.
