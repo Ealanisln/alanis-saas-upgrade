@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import BlogPostPage, { generateMetadata } from "../page";
@@ -5,6 +7,14 @@ import BlogPostPage, { generateMetadata } from "../page";
 const { getPost } = vi.hoisted(() => ({ getPost: vi.fn() }));
 
 vi.mock("../get-post", () => ({ getPost }));
+
+// vitest.setup.ts mocks next/navigation without notFound; mirror the real one,
+// which throws
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("NEXT_HTTP_ERROR_FALLBACK;404");
+  },
+}));
 
 vi.mock("next-intl/server", () => ({
   getTranslations: async () => (key: string) => key,
@@ -63,6 +73,25 @@ describe("blog post page data loading", () => {
     await expect(generateMetadata({ params })).resolves.toMatchObject({
       title: "Post not found",
     });
+  });
+
+  // This route must stay free of loading.tsx (its own and its ancestors'): a
+  // Suspense boundary above the page lets Next commit a 200 before notFound()
+  // runs, and the missing post becomes a soft 404
+  it("the page body answers a missing post with notFound()", async () => {
+    getPost.mockResolvedValue(null);
+
+    await expect(BlogPostPage({ params })).rejects.toThrow(
+      "NEXT_HTTP_ERROR_FALLBACK;404",
+    );
+  });
+
+  it.each([
+    "src/app/[locale]/loading.tsx",
+    "src/app/[locale]/blog/loading.tsx",
+    "src/app/[locale]/blog/[slug]/loading.tsx",
+  ])("has no Suspense boundary above the page from %s", (file) => {
+    expect(existsSync(path.join(process.cwd(), file))).toBe(false);
   });
 });
 
