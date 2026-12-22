@@ -66,15 +66,17 @@ const Nav = () => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Keep mobile browser chrome in sync with the class-based theme (the static
-  // meta in the root layout only knows the light default)
+  // Keep mobile browser chrome in sync with the class-based theme. The root
+  // layout renders one theme-color meta per device colour scheme; once the
+  // theme is resolved both take its colour, so an explicit choice wins over
+  // the device setting.
   useEffect(() => {
+    if (!resolvedTheme) return;
+    const color =
+      resolvedTheme === "dark" ? THEME_COLOR.dark : THEME_COLOR.light;
     document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute(
-        "content",
-        resolvedTheme === "dark" ? THEME_COLOR.dark : THEME_COLOR.light,
-      );
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute("content", color));
   }, [resolvedTheme]);
 
   // The site follows the device setting until the visitor picks the other

@@ -70,6 +70,9 @@ export default defineConfig({
       RESEND_API_KEY: "",
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
       TURNSTILE_SECRET_KEY: "",
+      // Drops upgrade-insecure-requests from the CSP so WebKit can load
+      // assets from http://localhost (see next.config.js)
+      E2E_ALLOW_HTTP_ASSETS: "1",
     },
   },
 });

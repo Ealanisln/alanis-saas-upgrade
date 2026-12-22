@@ -2,7 +2,7 @@
 // next.config.js loads next-intl/plugin, which resolves paths against the
 // real filesystem and cannot run under the jsdom document URL
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import nextConfig from "../../next.config.js";
 
 type HeaderRule = {
@@ -63,6 +63,56 @@ describe("security headers", () => {
     const csp = (await resolveHeaders("/"))["Content-Security-Policy"];
 
     expect(csp).toContain("'unsafe-eval'");
+  });
+
+  describe("upgrade-insecure-requests", () => {
+    const FLAG = "E2E_ALLOW_HTTP_ASSETS";
+    const DEPLOYED = "VERCEL";
+    const original = {
+      [FLAG]: process.env[FLAG],
+      [DEPLOYED]: process.env[DEPLOYED],
+    };
+
+    beforeEach(() => {
+      delete process.env[DEPLOYED];
+    });
+
+    afterEach(() => {
+      for (const [name, value] of Object.entries(original)) {
+        if (value === undefined) delete process.env[name];
+        else process.env[name] = value;
+      }
+    });
+
+    it("is sent by default", async () => {
+      delete process.env[FLAG];
+      for (const path of ["/", "/blog", "/es"]) {
+        const csp = (await resolveHeaders(path))["Content-Security-Policy"];
+        expect(csp, path).toContain("upgrade-insecure-requests");
+      }
+    });
+
+    it("is dropped only when the e2e flag is exactly '1'", async () => {
+      process.env[FLAG] = "1";
+      for (const path of ["/", "/blog", "/es"]) {
+        const csp = (await resolveHeaders(path))["Content-Security-Policy"];
+        expect(csp, path).not.toContain("upgrade-insecure-requests");
+      }
+
+      process.env[FLAG] = "true";
+      expect((await resolveHeaders("/"))["Content-Security-Policy"]).toContain(
+        "upgrade-insecure-requests",
+      );
+    });
+
+    it("is still sent on a Vercel build even with the e2e flag set", async () => {
+      process.env[FLAG] = "1";
+      process.env[DEPLOYED] = "1";
+      for (const path of ["/", "/blog", "/es"]) {
+        const csp = (await resolveHeaders(path))["Content-Security-Policy"];
+        expect(csp, path).toContain("upgrade-insecure-requests");
+      }
+    });
   });
 
   it("covers the bare root, which a '/:path*' source would miss", async () => {
