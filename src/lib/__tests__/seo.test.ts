@@ -10,7 +10,11 @@ import {
   generateBreadcrumbs,
 } from "../seo";
 
-// Mock the i18n config
+// Mock the site origin and the i18n config
+vi.mock("@/config/site", () => ({
+  SITE_URL: "https://test.alanis.dev",
+  TWITTER_HANDLE: "@ealanisln",
+}));
 vi.mock("@/config/i18n", () => ({
   siteConfig: {
     url: "https://test.alanis.dev",
@@ -362,6 +366,41 @@ describe("seo utilities", () => {
       });
     });
 
+    it("emits the Spanish home without a trailing slash", () => {
+      // /es/ redirects to /es, so a canonical with the slash points at a 308
+      const result = generateAlternates("es", "/");
+
+      expect(result.canonical).toBe("https://test.alanis.dev/es");
+      expect(result.languages).toEqual({
+        en: "https://test.alanis.dev",
+        es: "https://test.alanis.dev/es",
+        "x-default": "https://test.alanis.dev",
+      });
+    });
+
+    it("emits the English home as the bare origin", () => {
+      const result = generateAlternates("en", "/");
+
+      expect(result.canonical).toBe("https://test.alanis.dev");
+    });
+
+    it("strips a trailing slash from nested paths", () => {
+      const result = generateAlternates("es", "/blog/");
+
+      expect(result.canonical).toBe("https://test.alanis.dev/es/blog");
+      expect(result.languages.en).toBe("https://test.alanis.dev/blog");
+    });
+
+    it("includes en, es and x-default for every path", () => {
+      for (const path of ["/", "/blog", "/blog/my-post"]) {
+        expect(Object.keys(generateAlternates("en", path).languages)).toEqual([
+          "en",
+          "es",
+          "x-default",
+        ]);
+      }
+    });
+
     it("throws error on invalid locale", () => {
       expect(() => generateAlternates("fr", "/about")).toThrow(
         "Invalid locale: fr",
@@ -386,6 +425,13 @@ describe("seo utilities", () => {
       const url = generateLocalizedUrl("es", "/about");
 
       expect(url).toBe("https://test.alanis.dev/es/about");
+    });
+
+    it("returns the home URL without a trailing slash", () => {
+      expect(generateLocalizedUrl("en", "/")).toBe("https://test.alanis.dev");
+      expect(generateLocalizedUrl("es", "/")).toBe(
+        "https://test.alanis.dev/es",
+      );
     });
 
     it("throws error on invalid locale", () => {
