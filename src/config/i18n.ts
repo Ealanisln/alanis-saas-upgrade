@@ -1,3 +1,5 @@
+import { SITE_URL } from "./site";
+
 export const defaultLocale = "en" as const;
 export const locales = ["en", "es"] as const;
 
@@ -27,7 +29,7 @@ export const localeConfig = {
 
 // Site configuration pulled from environment variables
 export const siteConfig = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.alanis.dev",
+  url: SITE_URL,
   name: "Alanis Dev",
   author: "Emmanuel Alanis",
   contact: {
