@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.6] - 2026-12-22
+
+### Changed
+
+- The image shown when the home page or the blog index is shared carries the name and the role, in the language of the page. It is drawn as the site's hero: availability pill, name, role and the terminal card. The old image said "Alanis WEB DEVELOPER"
+
 ## [0.9.5] - 2026-12-22
 
 ### Fixed
