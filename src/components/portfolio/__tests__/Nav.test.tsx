@@ -1,41 +1,88 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { THEME_COLOR } from "@/config/theme";
 import Nav from "../Nav";
 
-const { theme } = vi.hoisted(() => ({
-  theme: { resolvedTheme: undefined as string | undefined },
+const { theme, setTheme } = vi.hoisted(() => ({
+  theme: {
+    resolvedTheme: undefined as string | undefined,
+    systemTheme: undefined as string | undefined,
+  },
+  setTheme: vi.fn(),
 }));
 
 vi.mock("next-themes", () => ({
-  useTheme: () => ({ resolvedTheme: theme.resolvedTheme, setTheme: vi.fn() }),
+  useTheme: () => ({
+    resolvedTheme: theme.resolvedTheme,
+    systemTheme: theme.systemTheme,
+    setTheme,
+  }),
 }));
 
 describe("Nav theme-color sync", () => {
-  let meta: HTMLMetaElement;
+  let metas: HTMLMetaElement[];
 
   beforeEach(() => {
-    // Mirrors the static tag the root layout renders
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    meta.content = THEME_COLOR.light;
-    document.head.appendChild(meta);
+    // Mirrors the two static tags the root layout renders, one per device
+    // colour scheme
+    metas = (["light", "dark"] as const).map((scheme) => {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.media = `(prefers-color-scheme: ${scheme})`;
+      meta.content = THEME_COLOR[scheme];
+      document.head.appendChild(meta);
+      return meta;
+    });
   });
 
   afterEach(() => {
-    meta.remove();
+    metas.forEach((meta) => meta.remove());
   });
 
-  it("switches the browser chrome to the dark canvas in dark mode", () => {
+  const contents = () => metas.map((meta) => meta.content);
+
+  it("switches the browser chrome to the dark canvas in dark mode, whatever the device setting", () => {
     theme.resolvedTheme = "dark";
     render(<Nav />);
-    expect(meta.content).toBe(THEME_COLOR.dark);
+    expect(contents()).toEqual([THEME_COLOR.dark, THEME_COLOR.dark]);
   });
 
-  it("keeps the light canvas in light mode", () => {
+  it("uses the light canvas in light mode, whatever the device setting", () => {
     theme.resolvedTheme = "light";
-    meta.content = THEME_COLOR.dark;
     render(<Nav />);
-    expect(meta.content).toBe(THEME_COLOR.light);
+    expect(contents()).toEqual([THEME_COLOR.light, THEME_COLOR.light]);
+  });
+});
+
+describe("Nav theme toggle", () => {
+  const clickToggle = () =>
+    fireEvent.click(screen.getAllByRole("button", { name: /themeAria/ })[0]);
+
+  beforeEach(() => {
+    setTheme.mockClear();
+  });
+
+  it("stores an explicit choice when it differs from the device setting", () => {
+    theme.resolvedTheme = "light";
+    theme.systemTheme = "light";
+    render(<Nav />);
+    clickToggle();
+    expect(setTheme).toHaveBeenCalledWith("dark");
+  });
+
+  it("goes back to following the device when the toggle lands on its setting", () => {
+    theme.resolvedTheme = "dark";
+    theme.systemTheme = "light";
+    render(<Nav />);
+    clickToggle();
+    expect(setTheme).toHaveBeenCalledWith("system");
+  });
+
+  it("overrides a dark device setting with an explicit light choice", () => {
+    theme.resolvedTheme = "dark";
+    theme.systemTheme = "dark";
+    render(<Nav />);
+    clickToggle();
+    expect(setTheme).toHaveBeenCalledWith("light");
   });
 });

@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0] - 2026-12-21
+
+### Added
+
+- The site follows your device's light or dark setting. A first visit opens in whichever one the device uses, and switching the device while the page is open switches the site with it. The toggle in the nav still overrides the device; toggling back onto the device's own setting hands control back to it. On phones the browser toolbar takes the matching colour from the first paint
+
+### Changed
+
+- Corners are rounded again where the design calls for it. Contact form fields, nav buttons, code blocks, article cover images and the error-page buttons were rendering square; they now use the 8px and 6px radii from the design system. Blog cards on the index use the 16px card radius, the same as the project cards on the home page
+- Social preview images for blog posts are generated on the standard Node.js runtime instead of the Edge Runtime, which Next.js has deprecated. The images look the same
+- The end-to-end tests run on WebKit, Safari's engine, on a developer machine. They were skipped there because the local test server asked the browser to load every asset over https
+
+### Fixed
+
+- Safari's Adaptive Dark Mode (Safari 27.3) no longer repaints the light theme. With that setting on, the page background turned dark while the name, role and logo in the hero kept their dark colour, so they could not be read
+
+### Removed
+
+- Leftover styling tokens and three unused packages from a component kit the site stopped using. Nothing changes on screen beyond the corners above
+
 ## [0.8.0] - 2026-12-21
 
 ### Added

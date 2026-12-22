@@ -34,7 +34,7 @@ const Posts = ({ data, locale }: PostsProps) => {
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {sortedPosts.map(({ post, updatedAt, slug, alt }) => (
         <Link key={post._id} href={`/${locale}/blog/${slug}`} className="group">
-          <article className="relative overflow-hidden rounded-md border border-t-border shadow-card transition-shadow duration-150 hover:shadow-card-hover">
+          <article className="relative overflow-hidden rounded-2xl border border-t-border shadow-card transition-shadow duration-150 hover:shadow-card-hover">
             <div className="relative h-48 overflow-hidden">
               <Image
                 src={

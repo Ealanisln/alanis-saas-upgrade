@@ -41,10 +41,20 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <link rel="dns-prefetch" href="https://cdn.sanity.io" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        {/* Kept in sync with the active next-themes class by Nav — the theme
-            is class-based (system detection off), so an OS-preference media
-            query here would mismatch the rendered page */}
-        <meta name="theme-color" content={THEME_COLOR.light} />
+        {/* One tag per device colour scheme, so the browser chrome matches
+            the first paint on light and dark devices alike. A visitor can
+            override the device setting: Nav then rewrites both tags to the
+            active theme's colour. */}
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content={THEME_COLOR.light}
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content={THEME_COLOR.dark}
+        />
       </head>
       <body className={`${geist.className} overflow-x-hidden antialiased`}>
         <Script

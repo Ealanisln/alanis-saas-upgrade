@@ -7,7 +7,6 @@ import { defineConfig } from "sanity";
 import { defineLocations, presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import { internationalizedArray } from "sanity-plugin-internationalized-array";
-
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { STUDIO_BASE_PATH } from "@/sanity/constants";
 import { apiVersion, dataset, projectId } from "@/sanity/env";

@@ -92,6 +92,16 @@ const nextConfig = {
     // The whole policy is one header, so a route that needs a different
     // frame-ancestors has to be sent the complete policy again — hence a
     // builder rather than a constant.
+    // Local e2e only (set by playwright.config.ts). The suite serves the
+    // production build over http://localhost, and WebKit applies
+    // upgrade-insecure-requests to localhost too: every stylesheet, script and
+    // image is then requested over https and fails, so the page renders
+    // unstyled and unhydrated. Chromium and Firefox exempt localhost. The flag
+    // is ignored on Vercel (VERCEL is set on every build and deployment
+    // there), so it cannot weaken the policy of a deployed site.
+    const allowHttpAssets =
+      process.env.E2E_ALLOW_HTTP_ASSETS === "1" && !process.env.VERCEL;
+
     const buildCsp = (frameAncestors) =>
       [
         "default-src 'self'",
@@ -105,7 +115,7 @@ const nextConfig = {
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
-        "upgrade-insecure-requests",
+        ...(allowHttpAssets ? [] : ["upgrade-insecure-requests"]),
       ].join("; ");
 
     // Routes the Sanity Presentation tool (/studio/presentation) loads in its

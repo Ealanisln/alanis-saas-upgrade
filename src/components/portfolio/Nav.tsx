@@ -48,7 +48,7 @@ const Nav = () => {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, systemTheme, setTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isHome = pathname === "/";
@@ -66,19 +66,26 @@ const Nav = () => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Keep mobile browser chrome in sync with the class-based theme (the static
-  // meta in the root layout only knows the light default)
+  // Keep mobile browser chrome in sync with the class-based theme. The root
+  // layout renders one theme-color meta per device colour scheme; once the
+  // theme is resolved both take its colour, so an explicit choice wins over
+  // the device setting.
   useEffect(() => {
+    if (!resolvedTheme) return;
+    const color =
+      resolvedTheme === "dark" ? THEME_COLOR.dark : THEME_COLOR.light;
     document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute(
-        "content",
-        resolvedTheme === "dark" ? THEME_COLOR.dark : THEME_COLOR.light,
-      );
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute("content", color));
   }, [resolvedTheme]);
 
-  const toggleTheme = () =>
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  // The site follows the device setting until the visitor picks the other
+  // theme. Toggling back onto the device's own setting stores "system" again
+  // instead of pinning it, so later device changes keep applying.
+  const toggleTheme = () => {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    setTheme(next === systemTheme ? "system" : next);
+  };
 
   const toggleLocale = () =>
     // Keep the section hash so switching language doesn't dump the reader
