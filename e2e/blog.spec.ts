@@ -103,8 +103,12 @@ test.describe("Blog Page", () => {
       await page.goto("/");
       await page.waitForLoadState("load");
 
-      // Desktop "View all posts" link points at the blog index
-      const viewAll = page.locator('section#blog a[href$="/blog"]').first();
+      // The section renders two "View all posts" links, one for desktop and
+      // one for mobile, each hidden at the other breakpoint: take whichever
+      // is visible at this viewport
+      const viewAll = page
+        .locator('section#blog a[href$="/blog"]:visible')
+        .first();
       await expect(viewAll).toBeVisible();
 
       await Promise.all([page.waitForURL(/\/blog$/), viewAll.click()]);
