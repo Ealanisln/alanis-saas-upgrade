@@ -71,6 +71,22 @@ test.describe("Blog Page", () => {
       await expect(card).toHaveCSS("border-radius", "16px");
     });
 
+    test("post links carry no /en prefix", async ({ page }) => {
+      await page.goto("/blog");
+      await page.waitForLoadState("load");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+      const postLinks = page.locator('a[href*="/blog/"]:has(article)');
+      test.skip((await postLinks.count()) === 0, "No posts in this dataset");
+
+      const hrefs = await postLinks.evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href")),
+      );
+      for (const href of hrefs) {
+        expect(href).toMatch(/^\/blog\/[^/]+$/);
+      }
+    });
+
     test("should navigate to individual blog post if posts exist", async ({
       page,
     }) => {
@@ -142,6 +158,22 @@ test.describe("Blog Page", () => {
       await page.waitForLoadState("load");
 
       await expect(page).toHaveTitle(/Blog|Alanis/i, { timeout: 10000 });
+    });
+
+    test("post links keep the /es prefix", async ({ page }) => {
+      await page.goto("/es/blog");
+      await page.waitForLoadState("load");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+      const postLinks = page.locator('a[href*="/blog/"]:has(article)');
+      test.skip((await postLinks.count()) === 0, "No posts in this dataset");
+
+      const hrefs = await postLinks.evaluateAll((links) =>
+        links.map((link) => link.getAttribute("href")),
+      );
+      for (const href of hrefs) {
+        expect(href).toMatch(/^\/es\/blog\/[^/]+$/);
+      }
     });
 
     test("should display Spanish content", async ({ page }) => {

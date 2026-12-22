@@ -55,10 +55,14 @@ vi.mock("next-intl/navigation", () => ({
   }),
 }));
 
-// Mock @/lib/navigation
+// Mock @/lib/navigation. The real Link adds the locale prefix (none for the
+// default locale, "/es" for Spanish); the marker lets the tests tell it apart
+// from plain next/link
 vi.mock("@/lib/navigation", () => ({
   Link: ({ children, href }: { children: React.ReactNode; href: string }) => (
-    <a href={href}>{children}</a>
+    <a href={href} data-locale-aware-link="true">
+      {children}
+    </a>
   ),
   redirect: vi.fn(),
   usePathname: () => "/",
@@ -316,8 +320,8 @@ describe("Posts", () => {
 
       const links = screen.getAllByRole("link");
       expect(links.map((link) => link.getAttribute("href"))).toEqual([
-        "/en/blog/newer",
-        "/en/blog/older",
+        "/blog/newer",
+        "/blog/older",
       ]);
       expect(screen.getByAltText("Newer")).toBeInTheDocument();
       expect(screen.getByText(/Jun.*15.*2024/i)).toBeInTheDocument();
@@ -330,7 +334,7 @@ describe("Posts", () => {
   });
 
   describe("links", () => {
-    it("generates correct locale-prefixed links", () => {
+    it("links to the post without a hand-written locale prefix", () => {
       const posts = [
         createMockPost({
           title: "Test Post",
@@ -341,10 +345,10 @@ describe("Posts", () => {
       render(<Posts data={posts} locale="en" />);
 
       const link = screen.getByRole("link");
-      expect(link).toHaveAttribute("href", "/en/blog/test-slug");
+      expect(link).toHaveAttribute("href", "/blog/test-slug");
     });
 
-    it("generates correct Spanish locale links", () => {
+    it("leaves the locale prefix to the locale-aware Link", () => {
       const posts = [
         createMockPost({
           title: "Test Post",
@@ -355,7 +359,8 @@ describe("Posts", () => {
       render(<Posts data={posts} locale="es" />);
 
       const link = screen.getByRole("link");
-      expect(link).toHaveAttribute("href", "/es/blog/test-slug");
+      expect(link).toHaveAttribute("href", "/blog/test-slug");
+      expect(link).toHaveAttribute("data-locale-aware-link", "true");
     });
   });
 
