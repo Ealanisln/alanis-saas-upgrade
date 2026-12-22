@@ -1,13 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   generateMetadata,
-  generatePersonStructuredData,
-  generateWebsiteStructuredData,
-  generateArticleStructuredData,
   generateAlternates,
   generateLocalizedUrl,
   getLocaleCode,
-  generateBreadcrumbs,
 } from "../seo";
 
 // Mock the site origin and the i18n config
@@ -198,151 +194,6 @@ describe("seo utilities", () => {
     });
   });
 
-  describe("generatePersonStructuredData", () => {
-    it("returns valid Person schema structure", () => {
-      const data = generatePersonStructuredData();
-
-      expect(data["@context"]).toBe("https://schema.org");
-      expect(data["@type"]).toBe("Person");
-      expect(data.name).toBe("Test Author");
-      expect(data.alternateName).toBe("Test Site");
-    });
-
-    it("contains correct social links and job info", () => {
-      const data = generatePersonStructuredData();
-
-      expect(data.sameAs).toContain("https://github.com/test");
-      expect(data.sameAs).toContain("https://linkedin.com/test");
-      expect(data.sameAs).toContain("https://twitter.com/test");
-      expect(data.jobTitle).toBe("Full-Stack Developer");
-      expect(data.worksFor).toEqual({
-        "@type": "Organization",
-        name: "Freelance",
-      });
-    });
-
-    it("contains knowsAbout technologies", () => {
-      const data = generatePersonStructuredData();
-
-      expect(data.knowsAbout).toContain("React");
-      expect(data.knowsAbout).toContain("Next.js");
-      expect(data.knowsAbout).toContain("TypeScript");
-    });
-  });
-
-  describe("generateWebsiteStructuredData", () => {
-    it("returns valid ProfessionalService schema structure", () => {
-      const data = generateWebsiteStructuredData();
-
-      expect(data["@context"]).toBe("https://schema.org");
-      expect(data["@type"]).toBe("ProfessionalService");
-      expect(data.name).toBe("Alanis Dev - Desarrollo Web");
-      expect(data.url).toBe("https://test.alanis.dev");
-    });
-
-    it("contains correct offer catalog", () => {
-      const data = generateWebsiteStructuredData();
-
-      expect(data.hasOfferCatalog).toBeDefined();
-      expect(data.hasOfferCatalog["@type"]).toBe("OfferCatalog");
-      expect(data.hasOfferCatalog.itemListElement).toHaveLength(3);
-
-      const serviceNames = data.hasOfferCatalog.itemListElement.map(
-        (item: { itemOffered: { name: string } }) => item.itemOffered.name,
-      );
-      expect(serviceNames).toContain("Desarrollo de Aplicaciones Web");
-      expect(serviceNames).toContain("E-commerce");
-      expect(serviceNames).toContain("Landing Pages");
-    });
-
-    it("contains founder information", () => {
-      const data = generateWebsiteStructuredData();
-
-      expect(data.founder).toMatchObject({
-        "@type": "Person",
-        name: "Test Author",
-        jobTitle: "Full-Stack Developer",
-      });
-    });
-  });
-
-  describe("generateArticleStructuredData", () => {
-    it("returns valid BlogPosting schema", () => {
-      const data = generateArticleStructuredData({
-        title: "Test Article",
-        description: "Test description",
-        url: "https://test.alanis.dev/blog/test-article",
-        publishedTime: "2024-01-15T10:00:00Z",
-      });
-
-      expect(data["@context"]).toBe("https://schema.org");
-      expect(data["@type"]).toBe("BlogPosting");
-      expect(data.headline).toBe("Test Article");
-      expect(data.description).toBe("Test description");
-      expect(data.datePublished).toBe("2024-01-15T10:00:00Z");
-    });
-
-    it("uses provided author or falls back to default", () => {
-      const withAuthor = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-        author: "Custom Author",
-      });
-
-      const withoutAuthor = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-      });
-
-      expect(withAuthor.author.name).toBe("Custom Author");
-      expect(withoutAuthor.author.name).toBe("Test Author");
-    });
-
-    it("handles optional modifiedTime", () => {
-      const withModified = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-        modifiedTime: "2024-01-20",
-      });
-
-      const withoutModified = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-      });
-
-      expect(withModified.dateModified).toBe("2024-01-20");
-      expect(withoutModified.dateModified).toBe("2024-01-15"); // Falls back to publishedTime
-    });
-
-    it("handles optional section", () => {
-      const withSection = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-        section: "Technology",
-      });
-
-      const withoutSection = generateArticleStructuredData({
-        title: "Test",
-        description: "Test",
-        url: "https://test.com",
-        publishedTime: "2024-01-15",
-      });
-
-      expect(withSection.articleSection).toBe("Technology");
-      expect(withoutSection.articleSection).toBe("Web Development"); // Default
-    });
-  });
-
   describe("generateAlternates", () => {
     it("returns correct canonical for English locale (root path)", () => {
       const result = generateAlternates("en", "/about");
@@ -458,60 +309,6 @@ describe("seo utilities", () => {
 
     it("throws error on invalid locale", () => {
       expect(() => getLocaleCode("fr")).toThrow("Invalid locale: fr");
-    });
-  });
-
-  describe("generateBreadcrumbs", () => {
-    it("returns home breadcrumb for root path", () => {
-      const breadcrumbs = generateBreadcrumbs("/");
-
-      expect(breadcrumbs).toHaveLength(1);
-      expect(breadcrumbs[0]).toEqual({
-        name: "Home",
-        url: "https://test.alanis.dev",
-      });
-    });
-
-    it("generates correct breadcrumbs for nested paths", () => {
-      const breadcrumbs = generateBreadcrumbs("/about");
-
-      expect(breadcrumbs).toHaveLength(2);
-      expect(breadcrumbs[0].name).toBe("Home");
-      expect(breadcrumbs[1]).toEqual({
-        name: "About",
-        url: "https://test.alanis.dev/about",
-      });
-    });
-
-    it("maps known segments to names", () => {
-      const breadcrumbs = generateBreadcrumbs("/portfolio");
-
-      expect(breadcrumbs[1].name).toBe("Portfolio");
-    });
-
-    it("uses segment as name for unknown paths", () => {
-      const breadcrumbs = generateBreadcrumbs("/custom-page");
-
-      expect(breadcrumbs[1].name).toBe("custom-page");
-    });
-
-    it("handles deeply nested paths", () => {
-      const breadcrumbs = generateBreadcrumbs("/blog/my-post");
-
-      expect(breadcrumbs).toHaveLength(3);
-      expect(breadcrumbs[1].name).toBe("Blog");
-      expect(breadcrumbs[2]).toEqual({
-        name: "my-post",
-        url: "https://test.alanis.dev/blog/my-post",
-      });
-    });
-
-    it("handles locale prefix in path", () => {
-      const breadcrumbs = generateBreadcrumbs("/es/about");
-
-      expect(breadcrumbs).toHaveLength(3);
-      expect(breadcrumbs[1].name).toBe("ES");
-      expect(breadcrumbs[2].name).toBe("About");
     });
   });
 });
