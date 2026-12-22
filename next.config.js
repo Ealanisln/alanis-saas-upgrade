@@ -162,10 +162,6 @@ const nextConfig = {
             value: "nosniff",
           },
           {
-            key: "X-XSS-Protection",
-            value: "1; mode=block",
-          },
-          {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
@@ -219,6 +215,9 @@ const nextConfig = {
       },
     ];
   },
+
+  // Do not advertise the framework in an X-Powered-By response header
+  poweredByHeader: false,
 
   // Performance optimizations
   compress: true,
