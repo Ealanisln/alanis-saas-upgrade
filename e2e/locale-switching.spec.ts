@@ -11,6 +11,13 @@ const navToggle = (page: import("@playwright/test").Page) =>
     .locator("nav")
     .getByRole("button", { name: /cambiar a español|switch to english/i });
 
+// Below 768px the nav links live in a collapsed menu: open it so they can be
+// asserted. A no-op on desktop, where the menu button is not rendered visibly.
+const openMenuIfCollapsed = async (page: import("@playwright/test").Page) => {
+  const menuButton = page.locator('nav button[aria-expanded="false"]');
+  if (await menuButton.isVisible()) await menuButton.click();
+};
+
 test.describe("Locale Switching", () => {
   test.describe("Nav Language Toggle", () => {
     test("should display the language toggle in the nav", async ({ page }) => {
@@ -37,14 +44,7 @@ test.describe("Locale Switching", () => {
 
     test("should switch to Spanish when clicking the toggle", async ({
       page,
-      browserName,
     }) => {
-      // Skip on WebKit - click interception issues prevent navigation
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
       await page.goto("/");
       await page.waitForLoadState("load");
 
@@ -59,6 +59,7 @@ test.describe("Locale Switching", () => {
       await expect(
         page.locator("nav").getByRole("button", { name: "Switch to English" }),
       ).toBeVisible({ timeout: 10000 });
+      await openMenuIfCollapsed(page);
       await expect(
         page
           .locator("nav")
@@ -69,14 +70,7 @@ test.describe("Locale Switching", () => {
 
     test("should switch to English when clicking the toggle on a Spanish page", async ({
       page,
-      browserName,
     }) => {
-      // Skip on WebKit - click interception issues prevent navigation
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
       await page.goto("/es");
       await page.waitForLoadState("load");
 
@@ -92,6 +86,7 @@ test.describe("Locale Switching", () => {
       await expect(
         page.locator("nav").getByRole("button", { name: "Cambiar a español" }),
       ).toBeVisible({ timeout: 10000 });
+      await openMenuIfCollapsed(page);
       await expect(
         page
           .locator("nav")
@@ -102,14 +97,7 @@ test.describe("Locale Switching", () => {
 
     test("should preserve current path when switching language", async ({
       page,
-      browserName,
     }) => {
-      // Skip on WebKit - click interception issues prevent navigation
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
       // Start on the English blog page
       await page.goto("/blog");
       await page.waitForLoadState("load");
@@ -128,16 +116,7 @@ test.describe("Locale Switching", () => {
       await expect(page).not.toHaveURL(/\/es\//);
     });
 
-    test("toggle should update after switching locale", async ({
-      page,
-      browserName,
-    }) => {
-      // Skip on WebKit - click interception issues prevent navigation
-      test.skip(
-        browserName === "webkit",
-        "WebKit has click interception issues",
-      );
-
+    test("toggle should update after switching locale", async ({ page }) => {
       await page.goto("/");
       await page.waitForLoadState("load");
 
