@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.5] - 2026-12-22
+
+### Fixed
+
+- The home page's structured data carries the person inside the profile page entry. It used to point at a separate entry, which Google's documentation does not confirm it reads
+
 ## [0.9.4] - 2026-12-22
 
 Search engine and AI assistant visibility.
