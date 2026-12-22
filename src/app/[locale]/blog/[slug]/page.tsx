@@ -7,11 +7,19 @@ import { getTranslations } from "next-intl/server";
 import { createDataAttribute, stegaClean } from "next-sanity";
 import { portableTextComponents } from "@/components/Blog/PortableText";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
-import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
+import JsonLd from "@/components/Common/JsonLd";
+import { isValidLocale } from "@/config/i18n";
+import { TWITTER_HANDLE } from "@/config/site";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
+import { buildBlogPosting } from "@/lib/structured-data";
 import { STUDIO_BASE_PATH } from "@/sanity/constants";
 import { urlFor } from "@/sanity/lib/client";
-import { localizePost, resolveAuthorName } from "@/sanity/lib/i18n";
+import {
+  getLocalizedValueWithMetadata,
+  localizePost,
+  resolveAuthorName,
+} from "@/sanity/lib/i18n";
+import type { SanityPost } from "@/sanity/lib/types";
 import { getPost } from "./get-post";
 
 export const revalidate = 300;
@@ -105,6 +113,17 @@ export async function generateMetadata({
   };
 }
 
+// JSON-LD helper: true when both title and body exist in the route's language.
+// A post shown through a fallback translation must not be labelled with it.
+function isInRequestedLanguage(post: SanityPost, locale: string): boolean {
+  return [post.title, post.body].every(
+    (field) =>
+      getLocalizedValueWithMetadata<unknown>(field, locale, {
+        logFallback: false,
+      }).source === "requested",
+  );
+}
+
 // Define the page component
 export default async function BlogPostPage({
   params,
@@ -143,12 +162,6 @@ export default async function BlogPostPage({
   const cleanTitle = stegaClean(title);
   const cleanDescription = stegaClean(description);
 
-  // Structured data falls back to the site-level author on purpose: every
-  // post on this single-author site is published by "Alanis Dev" (the same
-  // default the blog index JSON-LD and the root layout metadata use), so a
-  // post without an author reference still gets a truthful schema.org author.
-  const authorName = resolveAuthorName(post.author, "Alanis Dev");
-
   // Byline shown in the header, matching the index cards ("date · Author").
   // Unlike the JSON-LD value this is rendered as editable text, so it keeps
   // its stega payload; the clean twin only decides whether there is a name
@@ -170,12 +183,9 @@ export default async function BlogPostPage({
   }
   const bodyBlocks = Array.isArray(body) ? body : [];
 
-  // Format date for display and structured data. Must be stega-cleaned first:
+  // Publish date for display and structured data. Must be stega-cleaned first:
   // new Date() on a stega-tagged string yields Invalid Date
   const publishedAt = stegaClean(post.publishedAt);
-  const publishDate = publishedAt
-    ? new Date(publishedAt).toISOString()
-    : new Date().toISOString();
   const formattedDate = publishedAt
     ? new Date(publishedAt).toLocaleDateString(
         locale === "en" ? "en-US" : "es-ES",
@@ -187,36 +197,22 @@ export default async function BlogPostPage({
       )
     : "";
 
-  // Create structured data for Google
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: cleanTitle,
-    image: post.mainImage
-      ? urlFor(post.mainImage).width(1200).height(630).url()
-      : `${SITE_URL}/opengraph-image`,
-    datePublished: publishDate,
-    dateModified: publishDate,
-    inLanguage: locale === "en" ? "en-US" : "es-ES",
-    author: {
-      "@type": "Person",
-      name: authorName,
-      url: generateLocalizedUrl(locale, "/"),
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Alanis Dev",
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/logo.png`,
-      },
-    },
-    description: cleanDescription,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": generateLocalizedUrl(locale, `/blog/${slug}`),
-    },
-  };
+  // Structured data for Google. Every CMS value is stega-cleaned; dates are
+  // omitted by the builder when the post has no publish date
+  const jsonLd = isValidLocale(locale)
+    ? buildBlogPosting({
+        locale,
+        slug,
+        headline: cleanTitle,
+        description: cleanDescription,
+        coverImageUrl: post.mainImage
+          ? urlFor(post.mainImage).width(1200).height(630).url()
+          : undefined,
+        publishedAt,
+        updatedAt: stegaClean(post._updatedAt),
+        inRequestedLanguage: isInRequestedLanguage(rawPost, locale),
+      })
+    : null;
 
   // Breadcrumb items for structured data
   const breadcrumbItems = [
@@ -227,15 +223,8 @@ export default async function BlogPostPage({
 
   return (
     <>
-      {/* Add JSON-LD structured data */}
-      <script
-        type="application/ld+json"
-        // Title/description/author are CMS-sourced; escape < so a value like
-        // "</script>" cannot break out of the inline script block
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      {/* BlogPosting structured data; JsonLd escapes the CMS values */}
+      {jsonLd && <JsonLd data={jsonLd} />}
 
       {/* Add breadcrumb structured data */}
       <BreadcrumbJsonLd items={breadcrumbItems} />
