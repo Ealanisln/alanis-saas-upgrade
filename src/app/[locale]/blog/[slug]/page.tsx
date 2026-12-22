@@ -42,6 +42,9 @@ export async function generateMetadata({
     return {
       title: "Post not found",
       description: "The requested blog post could not be found",
+      // Clears the layout's "index, follow" so the 404 carries only the
+      // noindex tag Next adds by itself, in the HTML and after hydration
+      robots: null,
     };
   }
 
@@ -53,6 +56,9 @@ export async function generateMetadata({
     return {
       title: "Post not found",
       description: "The requested blog post could not be found",
+      // Clears the layout's "index, follow" so the 404 carries only the
+      // noindex tag Next adds by itself, in the HTML and after hydration
+      robots: null,
     };
   }
 
