@@ -25,6 +25,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider
         attribute="class"
         enableSystem={false}
+        // color-scheme comes from index.css (`light only` / `dark only`); the
+        // inline value next-themes would set drops `only` and overrides it
+        enableColorScheme={false}
         defaultTheme="light"
         storageKey="alanis-portfolio-theme"
       >

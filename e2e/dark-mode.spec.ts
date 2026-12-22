@@ -113,7 +113,7 @@ test.describe("Dark Mode", () => {
 
       const html = page.locator("html");
       await expect(html).toHaveClass(/dark/);
-      await expect(html).toHaveCSS("color-scheme", "dark");
+      await expect(html).toHaveCSS("color-scheme", /^(dark only|only dark)$/);
     });
 
     test("should remove the dark class and restore light color-scheme", async ({
@@ -127,7 +127,7 @@ test.describe("Dark Mode", () => {
 
       const html = page.locator("html");
       await expect(html).not.toHaveClass(/dark/);
-      await expect(html).toHaveCSS("color-scheme", "light");
+      await expect(html).toHaveCSS("color-scheme", /^(light only|only light)$/);
     });
 
     test("should swap the body background between palettes", async ({
