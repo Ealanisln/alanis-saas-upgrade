@@ -42,8 +42,9 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* Kept in sync with the active next-themes class by Nav — the theme
-            is class-based (system detection off), so an OS-preference media
-            query here would mismatch the rendered page */}
+            is class-based and a visitor can override the device setting, so
+            an OS-preference media query here could mismatch the rendered
+            page */}
         <meta name="theme-color" content={THEME_COLOR.light} />
       </head>
       <body className={`${geist.className} overflow-x-hidden antialiased`}>

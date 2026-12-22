@@ -24,8 +24,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider
         attribute="class"
-        enableSystem={false}
-        defaultTheme="light"
+        enableSystem
+        // color-scheme comes from index.css (`light only` / `dark only`); the
+        // inline value next-themes would set drops `only` and overrides it
+        enableColorScheme={false}
+        defaultTheme="system"
         storageKey="alanis-portfolio-theme"
       >
         {children}

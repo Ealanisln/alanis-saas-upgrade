@@ -49,6 +49,13 @@
   --t-accent: var(--accent);
   --t-green: #16a34a;
   --t-error: #c0392b;
+
+  /* Safari 27.3 Adaptive Dark Mode repaints any page that does not declare
+     dark support, and plain `light` is not an opt-out. `only` tells it the
+     theme is ours (class-based, toggled in Nav). next-themes must not set an
+     inline color-scheme on top of this: see enableColorScheme in
+     src/app/providers.tsx. */
+  color-scheme: light only;
 }
 
 .dark {
@@ -73,6 +80,8 @@
 
   --t-green: #34d399;
   --t-error: #ff6b5a;
+
+  color-scheme: dark only;
 }
 
 /* Tokens that resolve through the light/dark vars above */

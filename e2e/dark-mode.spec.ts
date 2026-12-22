@@ -7,7 +7,9 @@ import { test, expect } from "./fixtures/test-fixtures";
  * The redesign replaced the old 3-option dropdown (light/dark/system) with a
  * single toggle button in the sticky nav (aria-label "Toggle dark mode"):
  * - next-themes class strategy: <html> gets class "dark"
- * - defaultTheme "light", enableSystem false (system preference is IGNORED)
+ * - defaultTheme "system": the site follows the device setting until the
+ *   visitor picks the other theme; toggling back onto the device's setting
+ *   stores "system" again
  * - persistence via localStorage key "alanis-portfolio-theme" (not "theme")
  * - moon icon shown in light mode, sun icon in dark (swapped via CSS dark:)
  */
@@ -113,7 +115,7 @@ test.describe("Dark Mode", () => {
 
       const html = page.locator("html");
       await expect(html).toHaveClass(/dark/);
-      await expect(html).toHaveCSS("color-scheme", "dark");
+      await expect(html).toHaveCSS("color-scheme", /^(dark only|only dark)$/);
     });
 
     test("should remove the dark class and restore light color-scheme", async ({
@@ -127,7 +129,7 @@ test.describe("Dark Mode", () => {
 
       const html = page.locator("html");
       await expect(html).not.toHaveClass(/dark/);
-      await expect(html).toHaveCSS("color-scheme", "light");
+      await expect(html).toHaveCSS("color-scheme", /^(light only|only light)$/);
     });
 
     test("should swap the body background between palettes", async ({
@@ -206,25 +208,40 @@ test.describe("Dark Mode", () => {
   });
 
   test.describe("System Preference", () => {
-    // enableSystem is false — replaces the old "system option" coverage
-    test("should ignore a dark OS preference and stay light by default", async ({
+    const stored = (page: Page) =>
+      page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+
+    test("should follow a dark device setting by default", async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+
+      await page.goto("/");
+      await page.waitForLoadState("load");
+
+      await expect(page.locator("html")).toHaveClass(/dark/);
+      await expect(page.locator("body")).toHaveCSS(
+        "background-color",
+        DARK_BODY_BG,
+      );
+    });
+
+    test("should follow the device setting when it changes on an open page", async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme: "dark" });
 
       await page.goto("/");
       await page.waitForLoadState("load");
+      await expect(page.locator("html")).toHaveClass(/dark/);
 
-      const html = page.locator("html");
-      await expect(html).not.toHaveClass(/dark/);
-
+      await page.emulateMedia({ colorScheme: "light" });
+      await expect(page.locator("html")).not.toHaveClass(/dark/);
       await expect(page.locator("body")).toHaveCSS(
         "background-color",
         LIGHT_BODY_BG,
       );
     });
 
-    test("should keep an explicit dark choice under a light OS preference", async ({
+    test("should keep an explicit dark choice under a light device setting", async ({
       page,
     }) => {
       await page.emulateMedia({ colorScheme: "light" });
@@ -233,6 +250,27 @@ test.describe("Dark Mode", () => {
       await page.waitForLoadState("load");
 
       await setTheme(page, "dark");
+      await expect(page.locator("html")).toHaveClass(/dark/);
+      expect(await stored(page)).toBe("dark");
+
+      await page.reload();
+      await page.waitForLoadState("load");
+      await expect(page.locator("html")).toHaveClass(/dark/);
+    });
+
+    test("should follow the device again after toggling back onto its setting", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: "light" });
+
+      await page.goto("/");
+      await page.waitForLoadState("load");
+
+      await setTheme(page, "dark");
+      await setTheme(page, "light");
+      expect(await stored(page)).toBe("system");
+
+      await page.emulateMedia({ colorScheme: "dark" });
       await expect(page.locator("html")).toHaveClass(/dark/);
     });
   });
