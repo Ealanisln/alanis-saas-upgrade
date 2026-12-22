@@ -58,7 +58,6 @@ export default defineConfig({
         // Type-only files
         "src/lib/types.ts",
         "src/sanity/lib/types.ts",
-        "src/lib/api/types.ts",
         // Page files (covered by E2E tests)
         "src/app/**/page.tsx",
         "src/app/**/loading.tsx",

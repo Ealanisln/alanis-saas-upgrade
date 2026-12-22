@@ -1,6 +1,13 @@
 import { createClient } from "next-sanity";
 import { describe, it, expect, vi, beforeEach, Mock } from "vitest";
 
+// vitest.setup.ts mocks next/navigation without notFound; this route needs the
+// real one so the 404 path throws Next's actual control-flow error
+vi.mock(
+  "next/navigation",
+  async () => await vi.importActual("next/navigation"),
+);
+
 // Mock next/og ImageResponse
 vi.mock("next/og", () => ({
   ImageResponse: vi.fn().mockImplementation((element, options) => ({
@@ -180,19 +187,20 @@ describe("Blog Post OpenGraph Image", () => {
       expect(element.props.style.background).toContain("linear-gradient");
     });
 
-    it("returns fallback when post not found", async () => {
+    it("answers 404 without rendering an image when the post does not exist", async () => {
       mockSanityFetch.mockResolvedValue(null);
 
+      const { ImageResponse } = await import("next/og");
       const { default: Image } = await import("../opengraph-image");
 
-      const result = await Image({
-        params: Promise.resolve({ slug: "non-existent", locale: "en" }),
-      });
-
-      expect(result._type).toBe("ImageResponse");
-      // Should use "Blog" as default title
-      const element = result.element;
-      expect(element.props.style.background).toContain("linear-gradient");
+      // A made-up slug must not get a rendered (and cached) image: notFound()
+      // throws Next's 404 control-flow error instead
+      await expect(
+        Image({
+          params: Promise.resolve({ slug: "non-existent", locale: "en" }),
+        }),
+      ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+      expect(ImageResponse).not.toHaveBeenCalled();
     });
   });
 
@@ -251,6 +259,37 @@ describe("Blog Post OpenGraph Image", () => {
       expect(result.element.props.style.background).toContain(
         "linear-gradient",
       );
+    });
+
+    // Value: protects=a cover download that rejects (network down) still
+    //   yields the post's title card instead of a failed route;
+    //   fails_when=fetchImageAsDataUrl stops catching its own errors, now
+    //   that the route no longer wraps everything in an outer try/catch;
+    //   why_new=the existing image-failure test only covers a resolved
+    //   response with ok:false, never a rejected fetch; seam=none;
+    //   no_claim=real CDN or ImageResponse rendering (fetch and next/og are
+    //   mocked; unit only)
+    it("shows the title card when the cover download rejects", async () => {
+      mockSanityFetch.mockResolvedValue({
+        title: [{ _key: "en", value: "Network Down" }],
+        mainImage: {
+          asset: { _ref: "image-test-800x600-png", _type: "reference" },
+        },
+      });
+      mockFetch.mockRejectedValue(new Error("ECONNRESET"));
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+
+      const { default: Image } = await import("../opengraph-image");
+
+      const result = await Image({
+        params: Promise.resolve({ slug: "test", locale: "en" }),
+      });
+
+      expect(result._type).toBe("ImageResponse");
+      expect(result.element.props.children.props.children).toBe("Network Down");
+      consoleError.mockRestore();
     });
 
     it("returns fallback when image fetch fails", async () => {

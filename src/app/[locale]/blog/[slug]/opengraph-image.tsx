@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { createClient } from "next-sanity";
 
@@ -107,117 +108,131 @@ function extractLocalizedValue(
   return field[0]?.value || "Untitled";
 }
 
+// Generic card for when Sanity or the renderer fails. Never used for an
+// unknown slug: that case answers 404 instead (see Image below).
+function renderErrorFallback() {
+  return new ImageResponse(
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        background:
+          "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
+        color: "white",
+        fontSize: "48px",
+        fontWeight: "bold",
+        textAlign: "center",
+        padding: "40px",
+      }}
+    >
+      <div>Alanis Dev Blog</div>
+      <p style={{ fontSize: "32px", marginTop: "20px" }}>
+        Desarrollo web y tecnología
+      </p>
+    </div>,
+    {
+      ...size,
+    },
+  );
+}
+
 // Image generation
 export default async function Image({
   params,
 }: {
   params: Promise<{ slug: string; locale: string }>;
 }) {
-  try {
-    // Await params (Next.js 15 requirement)
-    const { slug, locale } = await params;
+  // Await params (Next.js 15 requirement)
+  const { slug, locale } = await params;
 
-    // Fetch post data with proper GROQ query
-    const query = `*[_type == "post" && slug.current == $slug][0]{
+  // Fetch post data with proper GROQ query
+  const query = `*[_type == "post" && slug.current == $slug][0]{
       title,
       mainImage {
         asset
       }
     }`;
 
-    const post = await client.fetch<OGPostData | null>(query, { slug });
-
-    // Extract localized title for fallback (when no cover image)
-    const title = post ? extractLocalizedValue(post.title, locale) : "Blog";
-
-    // Build the Sanity image URL and fetch it as a data URL
-    const sanityImageUrl = buildImageUrl(post?.mainImage?.asset);
-    const imageDataUrl = sanityImageUrl
-      ? await fetchImageAsDataUrl(sanityImageUrl)
-      : null;
-
-    // If we have a cover image, show it directly without any overlay
-    if (imageDataUrl) {
-      return new ImageResponse(
-        <div
-          style={{
-            display: "flex",
-            width: "100%",
-            height: "100%",
-            position: "relative",
-          }}
-        >
-          <img
-            src={imageDataUrl}
-            alt=""
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-            }}
-          />
-        </div>,
-        {
-          ...size,
-        },
-      );
-    }
-
-    // Fallback when no cover image is available
-    return new ImageResponse(
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "100%",
-          height: "100%",
-          background:
-            "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
-          color: "white",
-          fontSize: "48px",
-          fontWeight: "bold",
-          textAlign: "center",
-          padding: "40px",
-        }}
-      >
-        <div>{title}</div>
-      </div>,
-      {
-        ...size,
-      },
-    );
+  let post: OGPostData | null;
+  try {
+    post = await client.fetch<OGPostData | null>(query, { slug });
   } catch (error) {
     console.error("Error generating OG image:", error);
+    return renderErrorFallback();
+  }
 
-    // In case of error, return a simple fallback
+  // This route is public and takes any slug. Rendering a card for a slug that
+  // matches no post would let anyone make the server render and cache an image
+  // per made-up URL, so unknown posts get a 404. It sits outside the try
+  // block because notFound() works by throwing.
+  if (!post) notFound();
+
+  // No try/catch from here on: fetchImageAsDataUrl handles its own failures
+  // and returns null, and ImageResponse renders lazily, so a catch around
+  // this JSX would never see a render error.
+  // Extract localized title for fallback (when no cover image)
+  const title = extractLocalizedValue(post.title, locale);
+
+  // Build the Sanity image URL and fetch it as a data URL
+  const sanityImageUrl = buildImageUrl(post.mainImage?.asset);
+  const imageDataUrl = sanityImageUrl
+    ? await fetchImageAsDataUrl(sanityImageUrl)
+    : null;
+
+  // If we have a cover image, show it directly without any overlay
+  if (imageDataUrl) {
     return new ImageResponse(
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
           width: "100%",
           height: "100%",
-          background:
-            "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
-          color: "white",
-          fontSize: "48px",
-          fontWeight: "bold",
-          textAlign: "center",
-          padding: "40px",
+          position: "relative",
         }}
       >
-        <div>Alanis Dev Blog</div>
-        <p style={{ fontSize: "32px", marginTop: "20px" }}>
-          Desarrollo web y tecnología
-        </p>
+        <img
+          src={imageDataUrl}
+          alt=""
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
       </div>,
       {
         ...size,
       },
     );
   }
+
+  // Fallback when no cover image is available
+  return new ImageResponse(
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: "100%",
+        background:
+          "linear-gradient(135deg, #1E3282 0%, #2D48A8 30%, #3D5FD0 70%, #4F7AFA 100%)",
+        color: "white",
+        fontSize: "48px",
+        fontWeight: "bold",
+        textAlign: "center",
+        padding: "40px",
+      }}
+    >
+      <div>{title}</div>
+    </div>,
+    {
+      ...size,
+    },
+  );
 }

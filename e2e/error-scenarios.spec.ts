@@ -94,6 +94,34 @@ test.describe("Error Scenarios", () => {
       });
     }
 
+    // Value: protects=the social image of a post that does not exist answers
+    //   HTTP 404 in both locales, so made-up URLs get no rendered image;
+    //   fails_when=the notFound() guard moves back inside a try/catch or Next
+    //   stops mapping it to 404 in a metadata image route; why_new=the unit
+    //   test asserts the thrown control-flow error with next/og mocked, never
+    //   the status a crawler receives; seam=none; no_claim=CDN caching of
+    //   the 404 on Vercel (local production server only)
+    for (const path of [
+      "/blog/this-post-does-not-exist-12345/opengraph-image",
+      "/es/blog/this-post-does-not-exist-12345/opengraph-image",
+    ]) {
+      test(`should return 404 for the social image at ${path}`, async ({
+        request,
+      }) => {
+        // Without a reachable Sanity project (forks, Dependabot, an
+        // unconfigured repo) the lookup itself fails and the route answers
+        // with its generic card instead, so there is no 404 to observe.
+        test.skip(
+          !!process.env.CI &&
+            (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ||
+              process.env.NEXT_PUBLIC_SANITY_PROJECT_ID === "ci-placeholder"),
+          "needs a reachable Sanity project",
+        );
+        const response = await request.get(path, { maxRedirects: 0 });
+        expect(response.status()).toBe(404);
+      });
+    }
+
     test("should 301-redirect legacy /en URLs to root paths", async ({
       request,
     }) => {
