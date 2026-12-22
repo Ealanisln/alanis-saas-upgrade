@@ -4,7 +4,11 @@ import { sendContactEmail, type ContactEmailData } from "../email";
 const { mockSend } = vi.hoisted(() => ({ mockSend: vi.fn() }));
 
 vi.mock("resend", () => ({
-  Resend: vi.fn(() => ({ emails: { send: mockSend } })),
+  // A regular function: the code under test calls it with `new`, and an arrow
+  // function cannot be constructed.
+  Resend: vi.fn(function () {
+    return { emails: { send: mockSend } };
+  }),
 }));
 
 function makeData(overrides: Partial<ContactEmailData> = {}): ContactEmailData {

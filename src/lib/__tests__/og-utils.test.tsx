@@ -9,11 +9,11 @@ import {
 
 // Mock next/og ImageResponse
 vi.mock("next/og", () => ({
-  ImageResponse: vi.fn().mockImplementation((element, options) => ({
-    _type: "ImageResponse",
-    element,
-    options,
-  })),
+  // A regular function: the code under test calls it with `new`, and an arrow
+  // function cannot be constructed.
+  ImageResponse: vi.fn(function (element, options) {
+    return { _type: "ImageResponse", element, options };
+  }),
 }));
 
 describe("og-utils", () => {

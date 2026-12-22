@@ -13,6 +13,10 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],
+      // Count every source file, tested or not. Without `include`, vitest
+      // only reports files a test loaded, which inflates the percentages the
+      // thresholds below are checked against.
+      include: ["src/**/*.{ts,tsx}"],
       exclude: [
         // Build artifacts
         "node_modules/",
