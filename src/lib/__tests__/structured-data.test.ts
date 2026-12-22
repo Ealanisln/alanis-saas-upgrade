@@ -269,8 +269,20 @@ describe("buildProfilePage", () => {
       "@id": id,
       url,
       inLanguage: locale,
-      mainEntity: { "@id": PERSON_ID },
       isPartOf: { "@id": WEBSITE_ID },
+    });
+  });
+
+  // Google's ProfilePage docs require mainEntity.name; a bare @id reference
+  // to a sibling node is not documented as accepted, so the Person is inline
+  it.each(LOCALES)("nests the full Person as mainEntity for %s", (locale) => {
+    const page = buildProfilePage(locale);
+
+    expect(page.mainEntity).toEqual(buildPerson(locale));
+    expect(page.mainEntity).toMatchObject({
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: "Emmanuel Alanis",
     });
   });
 
@@ -287,26 +299,34 @@ describe("buildHomeGraph", () => {
     expectCleanJson(buildHomeGraph(locale));
   });
 
-  it.each(LOCALES)("holds WebSite, ProfilePage and Person for %s", (locale) => {
-    const graph = buildHomeGraph(locale);
+  it.each(LOCALES)(
+    "holds WebSite and a ProfilePage that carries the Person for %s",
+    (locale) => {
+      const graph = buildHomeGraph(locale);
 
-    expect(graph["@context"]).toBe("https://schema.org");
-    expect(graph["@graph"]).toEqual([
-      buildWebSite(locale),
-      buildProfilePage(locale),
-      buildPerson(locale),
-    ]);
+      expect(graph["@context"]).toBe("https://schema.org");
+      expect(graph["@graph"]).toEqual([
+        buildWebSite(locale),
+        buildProfilePage(locale),
+      ]);
+    },
+  );
+
+  it.each(LOCALES)("defines the Person exactly once for %s", (locale) => {
+    const json = JSON.stringify(buildHomeGraph(locale));
+
+    expect(json.match(/"@type":"Person"/g)).toHaveLength(1);
   });
 
   it("keeps the entity @ids identical across locales", () => {
-    const ids = (locale: "en" | "es") =>
-      buildHomeGraph(locale)["@graph"].map((node) => [
-        node["@type"],
-        node["@id"],
-      ]);
+    const ids = (locale: "en" | "es") => {
+      const [website, profilePage] = buildHomeGraph(locale)["@graph"];
+      const person = profilePage.mainEntity as { "@id": string };
+      return { WebSite: website["@id"], Person: person["@id"] };
+    };
 
-    const en = Object.fromEntries(ids("en"));
-    const es = Object.fromEntries(ids("es"));
+    const en = ids("en");
+    const es = ids("es");
     expect(en.Person).toBe(es.Person);
     expect(en.WebSite).toBe(es.WebSite);
     expect(en.Person).toBe(PERSON_ID);

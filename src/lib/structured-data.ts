@@ -224,6 +224,11 @@ export function buildWebSite(locale: Locale): JsonLdNode {
 /**
  * The home page as a ProfilePage about the Person. No dateCreated or
  * dateModified: nothing in the repo records when the profile copy changed.
+ *
+ * The Person is nested in mainEntity, not referenced by @id: Google's
+ * ProfilePage docs require mainEntity.name and do not say a bare reference to
+ * a sibling node is accepted. It keeps its @id, so WebSite and the blog posts
+ * still point at the same entity.
  */
 export function buildProfilePage(locale: Locale): JsonLdNode {
   const url = generateLocalizedUrl(locale, "/");
@@ -236,7 +241,7 @@ export function buildProfilePage(locale: Locale): JsonLdNode {
     name: getProfileCopy(locale).home.jsonLd.name,
     inLanguage: locale,
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: { "@id": PERSON_ID },
+    mainEntity: buildPerson(locale),
   };
 }
 
@@ -247,11 +252,7 @@ export function buildHomeGraph(locale: Locale): {
 } {
   return {
     "@context": SCHEMA_CONTEXT,
-    "@graph": [
-      buildWebSite(locale),
-      buildProfilePage(locale),
-      buildPerson(locale),
-    ],
+    "@graph": [buildWebSite(locale), buildProfilePage(locale)],
   };
 }
 
