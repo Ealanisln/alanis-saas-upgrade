@@ -29,13 +29,17 @@ vi.mock("react", async (importOriginal) => {
   };
 });
 
+// `cache()` wraps the loader once, when the module is imported. Mock call
+// history is cleared before every test, so read the count here.
+const cacheCallsAtImport = cacheSpy.mock.calls.length;
+
 describe("getPost", () => {
   beforeEach(() => {
     safeFetchSingle.mockReset();
   });
 
   it("is wrapped in React cache()", () => {
-    expect(cacheSpy).toHaveBeenCalledTimes(1);
+    expect(cacheCallsAtImport).toBe(1);
   });
 
   it("fetches the detail projection by slug", async () => {

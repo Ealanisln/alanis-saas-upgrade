@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.2] - 2026-12-22
+
+Maintenance release. Nothing a visitor sees changes.
+
+### Changed
+
+- 28 dependencies are updated to their latest minor and patch versions. This clears most of the high-severity advisories the audit reported in production dependencies
+- The unit tests run on Vitest 5. The previous version pulled in a package with two critical advisories
+- Coverage counts every source file, tested or not, so the thresholds are checked against the whole codebase
+- The dependency check in CI no longer fails when the npm advisory service is down. A real critical advisory still blocks the pull request
+- End-to-end tests in CI run against the real Sanity project, so the Studio tests and the 404 social image tests are no longer skipped
+- `lint-staged` 17 and `@vitejs/plugin-react` 6, both development tools
+- The GitHub Actions used by CI are updated to their current major versions, still pinned to an exact commit
+
 ## [0.9.1] - 2026-12-22
 
 ### Changed
