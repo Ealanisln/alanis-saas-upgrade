@@ -5,6 +5,14 @@ import { parseBody } from "next-sanity/webhook";
 // Secret to validate requests from Sanity
 const SANITY_REVALIDATE_SECRET = process.env.SANITY_REVALIDATE_SECRET;
 
+// Route handlers that list blog posts outside the blog pages
+const DISCOVERY_PATHS = [
+  "/llms.txt",
+  "/es/llms.txt",
+  "/feed.xml",
+  "/es/feed.xml",
+];
+
 export async function POST(req: NextRequest) {
   try {
     // If no secret is configured, reject all requests
@@ -43,6 +51,12 @@ export async function POST(req: NextRequest) {
       revalidatePath("/en/blog");
       revalidatePath("/es/blog");
       revalidatedPaths.push("/en/blog", "/es/blog");
+
+      // The feeds and llms.txt list the posts, so they change with them
+      for (const path of DISCOVERY_PATHS) {
+        revalidatePath(path);
+      }
+      revalidatedPaths.push(...DISCOVERY_PATHS);
 
       // If we have a slug, also revalidate the specific post page
       if (body.slug?.current) {
