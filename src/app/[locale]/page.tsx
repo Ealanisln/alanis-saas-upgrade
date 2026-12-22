@@ -9,6 +9,7 @@ import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import Stats from "@/components/portfolio/Stats";
 import { siteConfig } from "@/config/i18n";
+import { TWITTER_HANDLE } from "@/config/site";
 import {
   generateLocalizedUrl,
   getLocaleCode,
@@ -39,6 +40,7 @@ export async function generateMetadata({
       type: "website",
       siteName: "Alanis Dev",
       locale: getLocaleCode(locale),
+      url: generateLocalizedUrl(locale, "/"),
       images: [
         {
           url: "/og-alanis-web-dev.jpg",
@@ -53,6 +55,7 @@ export async function generateMetadata({
       title: t("meta.title"),
       description: t("meta.description"),
       images: ["/og-alanis-web-dev.jpg"],
+      creator: TWITTER_HANDLE,
     },
     alternates: generateAlternates(locale, "/"),
   };

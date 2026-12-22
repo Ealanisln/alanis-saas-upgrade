@@ -4,6 +4,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // request it returns stega-encoded strings. The sitemap is a plain route that
 // never opted into that, so it is exercised here with draft-shaped values.
 const mockSafeFetch = vi.fn();
+vi.mock("@/config/site", () => ({
+  SITE_URL: "https://www.alanis.dev",
+  TWITTER_HANDLE: "@ealanisln",
+}));
 vi.mock("@/sanity/lib/client", () => ({
   safeFetch: (query: string) => mockSafeFetch(query),
 }));
@@ -44,6 +48,109 @@ describe("sitemap", () => {
 
     expect(urls.some((url) => url.endsWith("/blog/my-post"))).toBe(true);
     expect(urls.some((url) => url.endsWith("/es/blog/my-post"))).toBe(true);
+  });
+
+  it("serves every URL from the canonical www origin", async () => {
+    mockSafeFetch.mockResolvedValue([
+      { slug: "my-post", _updatedAt: "2026-06-28T12:00:00.000Z" },
+    ]);
+    const sitemap = (await import("../sitemap")).default;
+
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    expect(urls).toEqual([
+      "https://www.alanis.dev",
+      "https://www.alanis.dev/es",
+      "https://www.alanis.dev/blog",
+      "https://www.alanis.dev/es/blog",
+      "https://www.alanis.dev/blog/my-post",
+      "https://www.alanis.dev/es/blog/my-post",
+    ]);
+  });
+
+  it("lists en, es and x-default alternates on every entry", async () => {
+    mockSafeFetch.mockResolvedValue([
+      { slug: "my-post", _updatedAt: "2026-06-28T12:00:00.000Z" },
+    ]);
+    const sitemap = (await import("../sitemap")).default;
+
+    const entries = await sitemap();
+
+    for (const entry of entries) {
+      expect(Object.keys(entry.alternates?.languages ?? {})).toEqual([
+        "en",
+        "es",
+        "x-default",
+      ]);
+    }
+    const esPost = entries.find((entry) =>
+      entry.url.endsWith("/es/blog/my-post"),
+    );
+    expect(esPost?.alternates?.languages).toEqual({
+      en: "https://www.alanis.dev/blog/my-post",
+      es: "https://www.alanis.dev/es/blog/my-post",
+      "x-default": "https://www.alanis.dev/blog/my-post",
+    });
+    const esHome = entries.find(
+      (entry) => entry.url === "https://www.alanis.dev/es",
+    );
+    expect(esHome?.alternates?.languages).toEqual({
+      en: "https://www.alanis.dev",
+      es: "https://www.alanis.dev/es",
+      "x-default": "https://www.alanis.dev",
+    });
+  });
+
+  it("dates the blog index with the newest post and leaves the home undated", async () => {
+    mockSafeFetch.mockResolvedValue([
+      { slug: "older", _updatedAt: "2026-05-01T08:00:00.000Z" },
+      { slug: "newest", _updatedAt: "2026-06-28T12:00:00.000Z" },
+      { slug: "middle", _updatedAt: "2026-06-01T08:00:00.000Z" },
+    ]);
+    const sitemap = (await import("../sitemap")).default;
+
+    const entries = await sitemap();
+    const byUrl = (url: string) => entries.find((entry) => entry.url === url);
+
+    for (const url of [
+      "https://www.alanis.dev/blog",
+      "https://www.alanis.dev/es/blog",
+    ]) {
+      expect((byUrl(url)?.lastModified as Date).toISOString()).toBe(
+        "2026-06-28T12:00:00.000Z",
+      );
+    }
+    // No real source for the home pages: a per-request "now" would be a lie
+    expect(byUrl("https://www.alanis.dev")).not.toHaveProperty("lastModified");
+    expect(byUrl("https://www.alanis.dev/es")).not.toHaveProperty(
+      "lastModified",
+    );
+  });
+
+  it("omits lastModified on the blog index when there are no posts", async () => {
+    mockSafeFetch.mockResolvedValue([]);
+    const sitemap = (await import("../sitemap")).default;
+
+    const entries = await sitemap();
+
+    expect(entries).toHaveLength(4);
+    for (const entry of entries) {
+      expect(entry).not.toHaveProperty("lastModified");
+    }
+  });
+
+  it("only asks Sanity for posts that have a slug, and skips any that slip through", async () => {
+    mockSafeFetch.mockResolvedValue([
+      { slug: null, _updatedAt: "2026-06-28T12:00:00.000Z" },
+      { slug: "my-post", _updatedAt: "2026-06-28T12:00:00.000Z" },
+    ]);
+    const sitemap = (await import("../sitemap")).default;
+
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    expect(mockSafeFetch.mock.calls[0][0]).toContain("defined(slug.current)");
+    expect(urls.some((url) => /null|undefined|\/$/.test(url))).toBe(false);
+    expect(urls).toHaveLength(6);
   });
 
   it("REGRESSION: emits no stega characters in sitemap URLs under draft mode", async () => {

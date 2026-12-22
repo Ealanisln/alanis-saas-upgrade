@@ -4,6 +4,7 @@ import { stegaClean } from "next-sanity";
 import Posts from "@/components/Blog/Posts";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
+import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 import { safeFetch } from "@/sanity/lib/client";
 import { localizePost } from "@/sanity/lib/i18n";
@@ -45,6 +46,7 @@ export async function generateMetadata({
       title: t("meta.title"),
       description: t("meta.description"),
       images: ["/og-alanis-web-dev.jpg"],
+      creator: TWITTER_HANDLE,
     },
     alternates: generateAlternates(locale, "/blog"),
   };
@@ -117,7 +119,7 @@ export default async function Blog({
       name: "Alanis Dev",
       logo: {
         "@type": "ImageObject",
-        url: "https://alanis.dev/images/logo.png",
+        url: `${SITE_URL}/images/logo.png`,
       },
     },
     // Structured data is never rendered as editable text, so every CMS-sourced

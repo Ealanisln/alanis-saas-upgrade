@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import { createDataAttribute, stegaClean } from "next-sanity";
 import { portableTextComponents } from "@/components/Blog/PortableText";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
+import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 import { STUDIO_BASE_PATH } from "@/sanity/constants";
 import { urlFor } from "@/sanity/lib/client";
@@ -63,11 +64,17 @@ export async function generateMetadata({
     typeof post.title === "string" ? stegaClean(post.title) : "Untitled";
 
   const postUrl = generateLocalizedUrl(locale, `/blog/${slug}`);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alanis.dev";
-  const ogImageUrl = `${siteUrl}/${locale}/blog/${slug}/opengraph-image`;
+  // Same prefix rule as the page itself: English unprefixed, Spanish under
+  // /es. A /en/... URL would answer with a redirect
+  const ogImageUrl = generateLocalizedUrl(
+    locale,
+    `/blog/${slug}/opengraph-image`,
+  );
 
   return {
-    title: `${title} | Alanis Dev Blog`,
+    // Bare title: the locale layout's "%s | Alanis Dev" template adds the
+    // only suffix
+    title,
     description,
     alternates: generateAlternates(locale, `/blog/${slug}`),
     openGraph: {
@@ -93,7 +100,7 @@ export async function generateMetadata({
       title,
       description,
       images: [ogImageUrl],
-      creator: "@ealanisln",
+      creator: TWITTER_HANDLE,
     },
   };
 }
@@ -187,7 +194,7 @@ export default async function BlogPostPage({
     headline: cleanTitle,
     image: post.mainImage
       ? urlFor(post.mainImage).width(1200).height(630).url()
-      : "https://alanis.dev/opengraph-image",
+      : `${SITE_URL}/opengraph-image`,
     datePublished: publishDate,
     dateModified: publishDate,
     inLanguage: locale === "en" ? "en-US" : "es-ES",
@@ -201,7 +208,7 @@ export default async function BlogPostPage({
       name: "Alanis Dev",
       logo: {
         "@type": "ImageObject",
-        url: "https://alanis.dev/images/logo.png",
+        url: `${SITE_URL}/images/logo.png`,
       },
     },
     description: cleanDescription,
