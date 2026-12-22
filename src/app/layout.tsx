@@ -2,14 +2,13 @@ import { cookies } from "next/headers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { fontVariables, geist } from "@/config/fonts";
+import { SITE_URL } from "@/config/site";
 import { THEME_COLOR } from "@/config/theme";
 import "../styles/index.css";
 import { Providers } from "./providers";
 
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://alanis.dev",
-  ),
+  metadataBase: new URL(SITE_URL),
 };
 
 export const viewport = {
