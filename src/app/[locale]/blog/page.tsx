@@ -4,10 +4,13 @@ import { stegaClean } from "next-sanity";
 import Posts from "@/components/Blog/Posts";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
-import { SITE_URL, TWITTER_HANDLE } from "@/config/site";
+import JsonLd from "@/components/Common/JsonLd";
+import { isValidLocale } from "@/config/i18n";
+import { TWITTER_HANDLE } from "@/config/site";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
+import { buildBlog } from "@/lib/structured-data";
 import { safeFetch } from "@/sanity/lib/client";
-import { localizePost } from "@/sanity/lib/i18n";
+import { localizePost, type LocalizationMetadata } from "@/sanity/lib/i18n";
 import { SanityPost } from "@/sanity/lib/types";
 import { SimpleBlogCard } from "@/types/simple-blog-card";
 
@@ -64,7 +67,14 @@ export async function generateStaticParams() {
   return posts.map((slug) => ({ slug: stegaClean(slug) }));
 }
 
-async function getData(locale: string): Promise<SimpleBlogCard[]> {
+// A card plus the marker localizePost attaches when a field came from another
+// language. Only the JSON-LD reads it, to avoid labelling such a post with the
+// route's language.
+type BlogListPost = SimpleBlogCard & {
+  _localizationMetadata?: LocalizationMetadata;
+};
+
+async function getData(locale: string): Promise<BlogListPost[]> {
   const query = `
   *[_type == 'post'] | order(publishedAt desc) {
     _id,
@@ -84,8 +94,8 @@ async function getData(locale: string): Promise<SimpleBlogCard[]> {
 
   // Localize all posts and filter out nulls
   const localized = data
-    .map((post) => localizePost(post, locale))
-    .filter((post) => post !== null) as SimpleBlogCard[];
+    .map((post) => localizePost(post, locale, { includeMetadata: true }))
+    .filter((post) => post !== null) as BlogListPost[];
 
   return localized;
 }
@@ -99,49 +109,28 @@ export default async function Blog({
   const t = await getTranslations({ locale, namespace: "blog" });
   const tNav = await getTranslations({ locale, namespace: "navigation" });
 
-  const data: SimpleBlogCard[] = await getData(locale);
+  const data = await getData(locale);
 
-  // Create structured data for the blog listing
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    headline: t("meta.title"),
-    description: t("meta.description"),
-    url: generateLocalizedUrl(locale, "/blog"),
-    inLanguage: locale === "en" ? "en-US" : "es-ES",
-    author: {
-      "@type": "Person",
-      name: "Alanis Dev",
-      url: generateLocalizedUrl(locale, "/"),
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Alanis Dev",
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/logo.png`,
-      },
-    },
-    // Structured data is never rendered as editable text, so every CMS-sourced
-    // value here is stega-cleaned — matching the [slug] route. Skipping this
-    // emits invisible characters into JSON-LD and into schema.org URLs whenever
-    // draft mode is on.
-    blogPosts: data.map((post) => ({
-      "@type": "BlogPosting",
-      headline: stegaClean(post.title),
-      url: generateLocalizedUrl(
+  // Structured data is never rendered as editable text, so every CMS-sourced
+  // value here is stega-cleaned — matching the [slug] route. Skipping this
+  // emits invisible characters into JSON-LD and into schema.org URLs whenever
+  // draft mode is on.
+  const jsonLd = isValidLocale(locale)
+    ? buildBlog({
         locale,
-        `/blog/${stegaClean(post.slug?.current) || ""}`,
-      ),
-      dateModified: stegaClean(post._updatedAt),
-      datePublished: stegaClean(post.publishedAt),
-      inLanguage: locale === "en" ? "en-US" : "es-ES",
-      author: {
-        "@type": "Person",
-        name: stegaClean(post.author?.name) || "Alanis Dev",
-      },
-    })),
-  };
+        name: t("meta.title"),
+        description: t("meta.description"),
+        posts: data.map((post) => ({
+          slug: stegaClean(post.slug?.current),
+          headline: stegaClean(post.title),
+          publishedAt: stegaClean(post.publishedAt),
+          updatedAt: stegaClean(post._updatedAt),
+          inRequestedLanguage: !post._localizationMetadata?.fallbackFields.some(
+            (field) => field === "title" || field === "body",
+          ),
+        })),
+      })
+    : null;
 
   // Breadcrumb items for structured data
   const breadcrumbItems = [
@@ -151,15 +140,8 @@ export default async function Blog({
 
   return (
     <>
-      {/* Add JSON-LD structured data */}
-      <script
-        type="application/ld+json"
-        // Post titles/authors are CMS-sourced; escape < so a value like
-        // "</script>" cannot break out of the inline script block
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      {/* Blog structured data; JsonLd escapes the CMS-sourced values */}
+      {jsonLd && <JsonLd data={jsonLd} />}
 
       {/* Add breadcrumb structured data */}
       <BreadcrumbJsonLd items={breadcrumbItems} />
