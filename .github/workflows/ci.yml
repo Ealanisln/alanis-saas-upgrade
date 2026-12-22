@@ -36,8 +36,10 @@ jobs:
 
       # Blocks on a critical advisory in a package the deployed site depends
       # on. Dev-only tooling and lower severities are left to Dependabot.
+      # --ignore-registry-errors: an outage of the npm advisory service must
+      # not fail unrelated pull requests; a real advisory still does.
       - name: Audit production dependencies
-        run: pnpm audit --prod --audit-level critical
+        run: pnpm audit --prod --audit-level critical --ignore-registry-errors
 
       - name: Run ESLint
         run: pnpm lint
