@@ -37,23 +37,18 @@ Turnstile single-use tokens are the throttle on the public contact action; witho
 
 ## Redesign follow-ups
 
-### Deferred redesign sub-items
-
-**Priority:** P2
-Deferred from the v0.5.0 redesign ship. The `@portabletext/react` 6 and `@vercel/analytics` 2 upgrades landed (unreleased, 2026-12-21); what remains is the dead shadcn token cleanup in the second `@theme` block of `src/styles/index.css` (`src/components/ui/*` is already clean — only `PageNotFound.tsx` is left and it uses none of these tokens):
-
-- `--color-input` through `--color-card-foreground` (14 `hsl(var(--…))` tokens) and `--radius-sm` have no consumer and are not emitted in the compiled CSS: delete them, no visual change.
-- `--color-border` is still emitted, but only through a class-name collision: `border-t-border` (meant as "border colour `t-border`") also compiles to `border-top-color: var(--color-border)`, which is invalid and falls back to `currentColor`. Deleting the token fixes the top edge of the blog cards (`src/components/Blog/Posts.tsx`) and the blog loading skeleton (`src/app/[locale]/blog/loading.tsx`), so it is a small visible change.
-- `--radius-lg` and `--radius-md` are live: `--radius` is undefined, so every `rounded-lg` / `rounded-md` (Nav, ContactForm inputs, error pages, CodeBlock, loading skeletons, blog cards) currently renders with 0 radius. Deleting the overrides restores Tailwind's 8px / 6px. DESIGN.md specs 8px for inputs and small buttons, so this is likely the intended look, but it needs a visual check in both themes before shipping.
-
-`@radix-ui/react-slot`, `class-variance-authority`, `tw-animate-css` (its `@import` in `index.css`) and `components.json` have no remaining consumer in `src/` and can go in the same pass.
-
 ### CSP hardening: drop 'unsafe-inline' from script-src
 
 **Priority:** P3
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
 ## Completed
+
+### Deferred redesign sub-items: dead shadcn token cleanup
+
+**Priority:** P2
+Last piece deferred from the v0.5.0 redesign ship. The second `@theme` block of `src/styles/index.css` no longer carries the 15 `hsl(var(--…))` shadcn colour tokens or the three `--radius-*` overrides, and `@radix-ui/react-slot`, `class-variance-authority`, `tw-animate-css` (with its `@import`) and `components.json` are gone. Two visible effects, checked in both themes on a local production build: `rounded-lg` / `rounded-md` render Tailwind's 8px / 6px instead of 0 (Nav controls, ContactForm inputs, error pages, CodeBlock, skeletons), the blog index cards and their loading skeleton move to `rounded-2xl` (16px, the DESIGN.md radius for blog cards), and the blog cards' top border takes the `t-border` line colour instead of `currentColor`, because `border-t-border` no longer also compiles to `border-top-color: var(--color-border)`.
+**Completed:** unreleased (2026-12-21)
 
 ### Move the blog OG image route off the Edge Runtime
 

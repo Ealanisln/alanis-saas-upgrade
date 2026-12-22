@@ -2,7 +2,7 @@ export default function BlogLoading() {
   return (
     <div className="min-h-screen">
       {/* Breadcrumb Skeleton */}
-      <section className="border-b border-t-border pb-8 pt-28 lg:pb-12 lg:pt-[150px]">
+      <section className="border-b border-t-border pt-28 pb-8 lg:pt-[150px] lg:pb-12">
         <div className="container">
           <div className="mx-auto max-w-3xl animate-pulse">
             {/* Breadcrumb nav */}
@@ -20,13 +20,13 @@ export default function BlogLoading() {
       </section>
 
       {/* Blog Grid Skeleton */}
-      <section className="pb-8 pt-8 md:pb-16 md:pt-16">
+      <section className="pt-8 pb-8 md:pt-16 md:pb-16">
         <div className="container mx-auto">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
-                className="animate-pulse overflow-hidden rounded-lg border border-t-border bg-t-surface"
+                className="animate-pulse overflow-hidden rounded-2xl border border-t-border bg-t-surface"
               >
                 {/* Image */}
                 <div className="h-48 w-full bg-gray-200 dark:bg-gray-700" />
