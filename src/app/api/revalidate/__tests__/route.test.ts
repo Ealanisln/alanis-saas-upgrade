@@ -104,6 +104,15 @@ describe("POST /api/revalidate", () => {
       expect(data.revalidated).toBe(true);
       expect(data.paths).toContain("/en/blog");
       expect(data.paths).toContain("/es/blog");
+      // The feeds and llms.txt list the posts, so a post change refreshes them
+      expect(data.paths).toEqual(
+        expect.arrayContaining([
+          "/llms.txt",
+          "/es/llms.txt",
+          "/feed.xml",
+          "/es/feed.xml",
+        ]),
+      );
       expect(mockRevalidatePath).toHaveBeenCalledWith("/en/blog");
       expect(mockRevalidatePath).toHaveBeenCalledWith("/es/blog");
     });
