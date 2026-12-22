@@ -33,7 +33,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
     title,
     description,
     keywords = [],
-    ogImage = "/opengraph-image",
+    ogImage = siteConfig.images.ogImage,
     canonical,
     type = "website",
     publishedTime,

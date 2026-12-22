@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { defaultLocale, siteConfig } from "@/config/i18n";
 import enPortfolio from "../../../../messages/en/portfolio.json";
 import esPortfolio from "../../../../messages/es/portfolio.json";
 import {
@@ -48,6 +49,12 @@ describe("profileCardPath", () => {
 
   it("falls back to the default locale for an unknown one", () => {
     expect(profileCardPath("fr")).toBe("/og/profile-en.png");
+  });
+});
+
+describe("site default social image", () => {
+  it("is the default locale's card, a path that exists", () => {
+    expect(siteConfig.images.ogImage).toBe(profileCardPath(defaultLocale));
   });
 });
 
