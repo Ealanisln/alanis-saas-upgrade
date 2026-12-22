@@ -96,9 +96,11 @@ const nextConfig = {
     // production build over http://localhost, and WebKit applies
     // upgrade-insecure-requests to localhost too: every stylesheet, script and
     // image is then requested over https and fails, so the page renders
-    // unstyled and unhydrated. Chromium and Firefox exempt localhost. Never
-    // set this on a deployed environment.
-    const allowHttpAssets = process.env.E2E_ALLOW_HTTP_ASSETS === "1";
+    // unstyled and unhydrated. Chromium and Firefox exempt localhost. The flag
+    // is ignored on Vercel (VERCEL is set on every build and deployment
+    // there), so it cannot weaken the policy of a deployed site.
+    const allowHttpAssets =
+      process.env.E2E_ALLOW_HTTP_ASSETS === "1" && !process.env.VERCEL;
 
     const buildCsp = (frameAncestors) =>
       [
