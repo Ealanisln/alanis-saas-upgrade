@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import JsonLd from "@/components/Common/JsonLd";
 import About from "@/components/portfolio/About";
 import BlogSection from "@/components/portfolio/BlogSection";
 import Contact from "@/components/portfolio/Contact";
@@ -8,13 +9,14 @@ import Hero from "@/components/portfolio/Hero";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import Stats from "@/components/portfolio/Stats";
-import { siteConfig } from "@/config/i18n";
+import { isValidLocale } from "@/config/i18n";
 import { TWITTER_HANDLE } from "@/config/site";
 import {
   generateLocalizedUrl,
   getLocaleCode,
   generateAlternates,
 } from "@/lib/seo";
+import { buildHomeGraph } from "@/lib/structured-data";
 
 export const revalidate = 60;
 
@@ -66,36 +68,11 @@ export default async function Home({ params }: HomePageProps) {
   // Pins the request locale so the section components' getTranslations()
   // calls stay correct if this route ever renders statically
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "home" });
-
-  // JSON-LD uses only trusted, developer-controlled translation strings
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.author,
-    description: t("meta.description"),
-    url: generateLocalizedUrl(locale, "/"),
-    image: `${siteConfig.url}/og-alanis-web-dev.jpg`,
-    email: siteConfig.contact.email,
-    jobTitle: t("jsonLd.jobTitle"),
-    sameAs: [
-      siteConfig.social.github,
-      siteConfig.social.linkedin,
-      siteConfig.social.twitter,
-    ],
-  };
 
   return (
     <>
-      {/* JSON-LD structured data - content sourced from trusted translation files only */}
-      <script
-        type="application/ld+json"
-        // Values are developer-controlled translation strings; the <
-        // escaping keeps the pattern safe if a value ever becomes CMS-sourced
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      {/* WebSite + ProfilePage + Person, one graph with locale-stable @ids */}
+      {isValidLocale(locale) && <JsonLd data={buildHomeGraph(locale)} />}
 
       <Hero />
       <Stats />
