@@ -22,6 +22,7 @@ export const postPathsQuery = groq`*[_type == "post" && defined(slug.current)][]
 export const postDetailQuery = groq`*[_type == "post" && slug.current == $slug][0]{
     _id,
     _type,
+    _updatedAt,
     "currentSlug": slug.current,
     title,
     body,

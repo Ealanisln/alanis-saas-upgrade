@@ -31,12 +31,11 @@ const translations = {
   },
 };
 
+// No `robots` here: Next adds <meta name="robots" content="noindex"> to every
+// 404 response by itself, and a second one from this file left the page with
+// two robots tags
 export const metadata = {
   title: "Page Not Found | Alanis Dev",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default async function GlobalNotFound() {

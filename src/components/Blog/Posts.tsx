@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { stegaClean } from "next-sanity";
+import { Link } from "@/lib/navigation";
 import { urlFor } from "@/sanity/lib/client";
 import { SimpleBlogCard } from "@/types/simple-blog-card";
 
@@ -33,7 +33,8 @@ const Posts = ({ data, locale }: PostsProps) => {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {sortedPosts.map(({ post, updatedAt, slug, alt }) => (
-        <Link key={post._id} href={`/${locale}/blog/${slug}`} className="group">
+        // The locale-aware Link adds the prefix: none for English, /es for Spanish
+        <Link key={post._id} href={`/blog/${slug}`} className="group">
           <article className="relative overflow-hidden rounded-2xl border border-t-border shadow-card transition-shadow duration-150 hover:shadow-card-hover">
             <div className="relative h-48 overflow-hidden">
               <Image
