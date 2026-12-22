@@ -7,6 +7,7 @@ import BreadcrumbJsonLd from "@/components/Common/BreadcrumbJsonLd";
 import JsonLd from "@/components/Common/JsonLd";
 import { isValidLocale } from "@/config/i18n";
 import { TWITTER_HANDLE } from "@/config/site";
+import { getProfileCardAlt, profileCardPath } from "@/lib/og/profile-card";
 import { generateAlternates, generateLocalizedUrl } from "@/lib/seo";
 import { buildBlog } from "@/lib/structured-data";
 import { safeFetch } from "@/sanity/lib/client";
@@ -37,10 +38,10 @@ export async function generateMetadata({
       url: generateLocalizedUrl(locale, "/blog"),
       images: [
         {
-          url: "/og-alanis-web-dev.jpg",
+          url: profileCardPath(locale),
           width: 1200,
           height: 630,
-          alt: t("meta.title"),
+          alt: getProfileCardAlt(locale),
         },
       ],
     },
@@ -48,7 +49,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("meta.title"),
       description: t("meta.description"),
-      images: ["/og-alanis-web-dev.jpg"],
+      images: [profileCardPath(locale)],
       creator: TWITTER_HANDLE,
     },
     alternates: generateAlternates(locale, "/blog"),
