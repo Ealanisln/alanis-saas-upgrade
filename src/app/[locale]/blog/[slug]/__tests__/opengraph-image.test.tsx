@@ -261,6 +261,37 @@ describe("Blog Post OpenGraph Image", () => {
       );
     });
 
+    // Value: protects=a cover download that rejects (network down) still
+    //   yields the post's title card instead of a failed route;
+    //   fails_when=fetchImageAsDataUrl stops catching its own errors, now
+    //   that the route no longer wraps everything in an outer try/catch;
+    //   why_new=the existing image-failure test only covers a resolved
+    //   response with ok:false, never a rejected fetch; seam=none;
+    //   no_claim=real CDN or ImageResponse rendering (fetch and next/og are
+    //   mocked; unit only)
+    it("shows the title card when the cover download rejects", async () => {
+      mockSanityFetch.mockResolvedValue({
+        title: [{ _key: "en", value: "Network Down" }],
+        mainImage: {
+          asset: { _ref: "image-test-800x600-png", _type: "reference" },
+        },
+      });
+      mockFetch.mockRejectedValue(new Error("ECONNRESET"));
+      const consoleError = vi
+        .spyOn(console, "error")
+        .mockImplementation(() => {});
+
+      const { default: Image } = await import("../opengraph-image");
+
+      const result = await Image({
+        params: Promise.resolve({ slug: "test", locale: "en" }),
+      });
+
+      expect(result._type).toBe("ImageResponse");
+      expect(result.element.props.children.props.children).toBe("Network Down");
+      consoleError.mockRestore();
+    });
+
     it("returns fallback when image fetch fails", async () => {
       mockSanityFetch.mockResolvedValue({
         title: [{ _key: "en", value: "Test" }],

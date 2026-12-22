@@ -123,6 +123,32 @@ describe("security headers", () => {
     expect(headers["Content-Security-Policy"]).toContain("default-src 'self'");
   });
 
+  // Value: protects=no response advertises the framework (X-Powered-By) or
+  //   carries the deprecated X-XSS-Protection header, on any kind of route;
+  //   fails_when=poweredByHeader is dropped or flipped, the next-intl wrapper
+  //   stops passing it through, or a header rule re-adds X-XSS-Protection;
+  //   why_new=no test read poweredByHeader or asserted a header's absence;
+  //   seam=none; no_claim=the headers a running server or the Vercel edge
+  //   actually sends (config object only; unit)
+  it("neither advertises the framework nor sends the deprecated XSS header", async () => {
+    expect(
+      (nextConfig as unknown as { poweredByHeader?: boolean }).poweredByHeader,
+    ).toBe(false);
+
+    for (const path of [
+      "/",
+      "/es/blog/some-post",
+      "/studio",
+      "/api/revalidate",
+    ]) {
+      const keys = Object.keys(await resolveHeaders(path)).map((key) =>
+        key.toLowerCase(),
+      );
+      expect(keys, path).not.toContain("x-xss-protection");
+      expect(keys, path).not.toContain("x-powered-by");
+    }
+  });
+
   describe("framing", () => {
     // Everything the Studio's Presentation tool loads in its preview iframe:
     // the home page (its default initial URL), the blog in both locales, and
