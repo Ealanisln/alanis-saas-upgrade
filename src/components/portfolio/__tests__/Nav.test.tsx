@@ -20,31 +20,37 @@ vi.mock("next-themes", () => ({
 }));
 
 describe("Nav theme-color sync", () => {
-  let meta: HTMLMetaElement;
+  let metas: HTMLMetaElement[];
 
   beforeEach(() => {
-    // Mirrors the static tag the root layout renders
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    meta.content = THEME_COLOR.light;
-    document.head.appendChild(meta);
+    // Mirrors the two static tags the root layout renders, one per device
+    // colour scheme
+    metas = (["light", "dark"] as const).map((scheme) => {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.media = `(prefers-color-scheme: ${scheme})`;
+      meta.content = THEME_COLOR[scheme];
+      document.head.appendChild(meta);
+      return meta;
+    });
   });
 
   afterEach(() => {
-    meta.remove();
+    metas.forEach((meta) => meta.remove());
   });
 
-  it("switches the browser chrome to the dark canvas in dark mode", () => {
+  const contents = () => metas.map((meta) => meta.content);
+
+  it("switches the browser chrome to the dark canvas in dark mode, whatever the device setting", () => {
     theme.resolvedTheme = "dark";
     render(<Nav />);
-    expect(meta.content).toBe(THEME_COLOR.dark);
+    expect(contents()).toEqual([THEME_COLOR.dark, THEME_COLOR.dark]);
   });
 
-  it("keeps the light canvas in light mode", () => {
+  it("uses the light canvas in light mode, whatever the device setting", () => {
     theme.resolvedTheme = "light";
-    meta.content = THEME_COLOR.dark;
     render(<Nav />);
-    expect(meta.content).toBe(THEME_COLOR.light);
+    expect(contents()).toEqual([THEME_COLOR.light, THEME_COLOR.light]);
   });
 });
 

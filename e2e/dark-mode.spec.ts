@@ -57,11 +57,15 @@ test.describe("Dark Mode", () => {
       await expect(page.locator(`nav ${TOGGLE_SELECTOR}`)).toBeVisible();
     });
 
-    test("should default to light theme", async ({ page }) => {
+    test("should follow a light device setting by default", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: "light" });
+
       await page.goto("/");
       await page.waitForLoadState("load");
 
-      // defaultTheme is "light" — no dark class on a fresh visit
+      // defaultTheme is "system" — a light device gets no dark class
       const html = page.locator("html");
       await expect(html).not.toHaveClass(/dark/);
 
