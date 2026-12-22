@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.3] - 2026-12-22
+
+Maintenance release. Nothing a visitor sees changes.
+
+### Changed
+
+- TypeScript 6. The deprecated `baseUrl` setting is gone from `tsconfig.json`; the `@/` import alias works as before and no source file changed
+- `react-syntax-highlighter` 16, the library that colors code blocks in blog posts
+
+### Removed
+
+- `jsconfig.json`. Next.js ignored it because the project has a `tsconfig.json`, and its `@/` alias pointed at the wrong folder
+
 ## [0.9.2] - 2026-12-22
 
 Maintenance release. Nothing a visitor sees changes.
