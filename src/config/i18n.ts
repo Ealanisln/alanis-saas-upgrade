@@ -46,7 +46,10 @@ export const siteConfig = {
   },
   images: {
     logo: "/images/logo.png",
-    ogImage: "/opengraph-image",
+    // The default locale's social card, served by src/app/og/[name]/route.tsx.
+    // Written out here because @/lib/og/profile-card imports this file; a
+    // test keeps it equal to profileCardPath(defaultLocale).
+    ogImage: `/og/profile-${defaultLocale}.png`,
   },
 } as const;
 

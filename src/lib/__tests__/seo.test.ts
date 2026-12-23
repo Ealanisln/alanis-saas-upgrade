@@ -24,7 +24,7 @@ vi.mock("@/config/i18n", () => ({
     },
     images: {
       logo: "/images/logo.png",
-      ogImage: "/opengraph-image",
+      ogImage: "/og/profile-en.png",
     },
   },
   isValidLocale: (locale: string) => ["en", "es"].includes(locale),
@@ -54,6 +54,18 @@ describe("seo utilities", () => {
       });
 
       expect(metadata.title).toBe("My Page | Test Site");
+    });
+
+    it("falls back to the site's default social image", () => {
+      const metadata = generateMetadata({
+        title: "Test",
+        description: "Test",
+      });
+
+      expect(metadata.openGraph?.images).toEqual([
+        expect.objectContaining({ url: "/og/profile-en.png" }),
+      ]);
+      expect(metadata.twitter?.images).toEqual(["/og/profile-en.png"]);
     });
 
     it("sets description correctly", () => {
