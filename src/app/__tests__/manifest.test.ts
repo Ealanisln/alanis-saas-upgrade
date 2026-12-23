@@ -43,6 +43,18 @@ describe("manifest", () => {
     expect(lightBg?.toLowerCase()).toBe(result.background_color!.toLowerCase());
   });
 
+  it.each(["192x192", "512x512"])(
+    "lists a %s PNG icon, the sizes browsers need to offer installing",
+    (sizes) => {
+      const icon = (manifest().icons ?? []).find(
+        (candidate) => candidate.sizes === sizes,
+      );
+
+      expect(icon?.type).toBe("image/png");
+      expect(icon?.purpose).toBe("any");
+    },
+  );
+
   it("only references icons that exist in public/ with their real sizes", () => {
     const icons = manifest().icons ?? [];
 
