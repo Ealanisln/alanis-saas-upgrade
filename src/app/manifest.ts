@@ -22,6 +22,23 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: THEME_COLOR.light,
     background_color: THEME_COLOR.light,
     icons: [
+      // 192 and 512 are the two sizes Chromium requires before it offers to
+      // install the site. Both are made from apple-icon.png: 192 scaled down,
+      // 512 padded with the icon's own white background (no upscaling).
+      // "any" only: the artwork reaches the edges, so a maskable crop would
+      // cut it.
+      {
+        src: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
       {
         src: "/apple-icon.png",
         sizes: "500x500",
