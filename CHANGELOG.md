@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.8] - 2026-12-22
+
+### Changed
+
+- The blog index title reads "Emmanuel Alanis — Blog | Alanis Dev"; it used to read "Blog - Alanis | Alanis Dev"
+- The blog index description is the blog intro from the home page. Posts without an excerpt use it too
+
 ## [0.9.7] - 2026-12-22
 
 ### Changed

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Blog - Alanis",
-    "description": "Artículos sobre desarrollo web, tecnología y mejores prácticas en programación."
+    "title": "Emmanuel Alanis — Blog",
+    "description": "Escribo sobre desarrollo web, nuevas tecnologías y las prácticas que sí aguantan en sistemas reales en producción."
   },
   "title": "Blog",
   "subtitle": "Artículos y tutoriales",
@@ -15,4 +15,4 @@
     "title": "Mis últimas publicaciones",
     "description": "Descubre cosas nuevas sobre desarrollo web: lee artículos interesantes sobre la creación de sitios web y aplicaciones."
   }
-} 
+}
