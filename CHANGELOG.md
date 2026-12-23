@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.9] - 2026-12-22
+
+### Added
+
+- 192 and 512 px icons in the web app manifest, the two sizes Chrome and Edge need before they offer to install the site
+
 ## [0.9.8] - 2026-12-22
 
 ### Changed
