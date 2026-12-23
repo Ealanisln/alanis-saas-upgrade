@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.7] - 2026-12-22
+
+### Changed
+
+- The home page description is shorter and says "open to remote roles" in its first sentence. Social previews cut the old one before that part
+
+### Fixed
+
+- The site's default social image pointed at a path that does not exist. No page used that default
+
 ## [0.9.6] - 2026-12-22
 
 ### Changed
