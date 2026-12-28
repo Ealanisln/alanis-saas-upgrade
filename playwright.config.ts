@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // Local runs are capped at 2 so parallel suites do not exhaust the machine.
+  workers: process.env.CI ? 1 : 2,
   // The web server may be a reused dev server that compiles routes on demand
   // and is shared with parallel suites; generous limits keep cold compiles
   // from flaking (see use.navigationTimeout below).
