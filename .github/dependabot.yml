@@ -13,6 +13,11 @@ updates:
       # One PR for all compatible bumps; majors arrive one by one
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # The types must match the Node major the project runs on (.nvmrc,
+      # `engines`, NODE_VERSION in ci.yml). Lift this when the runtime moves.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the commit SHAs pinned in .github/workflows up to date
   - package-ecosystem: github-actions
