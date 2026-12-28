@@ -36,25 +36,25 @@ importers:
         version: 4.1.5(@sanity/client@8.18.0(vitest@5.1.2))
       '@sanity/vision':
         specifier: ^6.9.0
-        version: 6.28.2(@babel/runtime@7.29.20)(@codemirror/lint@6.9.7)(@codemirror/theme-one-dark@6.1.2)(codemirror@6.0.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.2)
+        version: 6.28.2(@babel/runtime@7.29.20)(@codemirror/lint@6.9.7)(@codemirror/theme-one-dark@6.1.2)(codemirror@6.0.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.2)
       '@tanstack/react-query':
         specifier: ^5.108.7
         version: 5.109.0(@types/react@19.3.4)(react@19.3.1)
       '@vercel/analytics':
         specifier: ^2.0.1
-        version: 2.0.1(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 2.0.1(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
       next:
         specifier: ^16.4.6
-        version: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-intl:
         specifier: ^4.17.5
-        version: 4.17.5(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        version: 4.17.5(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next-sanity:
         specifier: ^13.3.1
-        version: 13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)
+        version: 13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -72,10 +72,10 @@ importers:
         version: 6.51.2
       sanity:
         specifier: ^6.9.0
-        version: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+        version: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
       sanity-plugin-internationalized-array:
         specifier: ^5.1.17
-        version: 5.3.12(128631648b4764a3e6fe50cc9aa234da)
+        version: 5.3.12(0877be258fd3d6d3772f37bd40594cb4)
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
@@ -111,8 +111,8 @@ importers:
         specifier: ^14.6.1
         version: 14.6.15(@testing-library/dom@10.4.1)
       '@types/node':
-        specifier: ^22.20.1
-        version: 22.20.8
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/react':
         specifier: ^19
         version: 19.3.4
@@ -130,7 +130,7 @@ importers:
         version: 8.79.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+        version: 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -166,7 +166,7 @@ importers:
         version: 17.7.1
       msw:
         specifier: ^2.15.0
-        version: 2.15.0(@types/node@22.20.8)(typescript@6.0.3)
+        version: 2.15.0(@types/node@26.6.12)(typescript@6.0.3)
       postcss:
         specifier: ^8.5.18
         version: 8.5.35
@@ -181,13 +181,13 @@ importers:
         version: 4.3.5
       ts-node:
         specifier: ^10.9.2
-        version: 10.9.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@types/node@22.20.8)(typescript@6.0.3)
+        version: 10.9.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@types/node@26.6.12)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+        version: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
 
 packages:
 
@@ -3496,8 +3496,8 @@ packages:
   '@types/json5@0.0.29':
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
 
-  '@types/node@22.20.8':
-    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/prismjs@1.26.6':
     resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
@@ -7223,8 +7223,8 @@ packages:
     resolution: {integrity: sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw==}
     engines: {node: '>= 0.4'}
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   undici@7.30.1:
     resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
@@ -9343,128 +9343,128 @@ snapshots:
 
   '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/checkbox@4.3.2(@types/node@22.20.8)':
+  '@inquirer/checkbox@4.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/checkbox@5.3.2(@types/node@22.20.8)':
+  '@inquirer/checkbox@5.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/confirm@5.1.21(@types/node@22.20.8)':
+  '@inquirer/confirm@5.1.21(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/confirm@6.1.1(@types/node@22.20.8)':
+  '@inquirer/confirm@6.1.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 11.2.1(@types/node@22.20.8)
-      '@inquirer/type': 4.0.7(@types/node@22.20.8)
+      '@inquirer/core': 11.2.1(@types/node@26.6.12)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/confirm@6.4.2(@types/node@22.20.8)':
+  '@inquirer/confirm@6.4.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/core@10.3.2(@types/node@22.20.8)':
+  '@inquirer/core@10.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/core@11.2.1(@types/node@22.20.8)':
+  '@inquirer/core@11.2.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.0.7
       '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7(@types/node@22.20.8)
+      '@inquirer/type': 4.0.7(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/core@12.1.2(@types/node@22.20.8)':
+  '@inquirer/core@12.1.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/editor@4.2.23(@types/node@22.20.8)':
+  '@inquirer/editor@4.2.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/external-editor': 1.0.3(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/external-editor': 1.0.3(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/editor@5.5.1(@types/node@22.20.8)':
+  '@inquirer/editor@5.5.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/external-editor': 3.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/external-editor': 3.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/expand@4.0.23(@types/node@22.20.8)':
+  '@inquirer/expand@4.0.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/expand@5.2.2(@types/node@22.20.8)':
+  '@inquirer/expand@5.2.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/external-editor@1.0.3(@types/node@22.20.8)':
-    dependencies:
-      chardet: 2.2.1
-      iconv-lite: 0.7.3
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/external-editor@3.1.2(@types/node@22.20.8)':
+  '@inquirer/external-editor@1.0.3(@types/node@26.6.12)':
     dependencies:
       chardet: 2.2.1
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
+
+  '@inquirer/external-editor@3.1.2(@types/node@26.6.12)':
+    dependencies:
+      chardet: 2.2.1
+      iconv-lite: 0.7.3
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/figures@1.0.15': {}
 
@@ -9472,142 +9472,142 @@ snapshots:
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/input@4.3.1(@types/node@22.20.8)':
+  '@inquirer/input@4.3.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/input@5.2.2(@types/node@22.20.8)':
+  '@inquirer/input@5.2.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/number@3.0.23(@types/node@22.20.8)':
+  '@inquirer/number@3.0.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/number@4.3.2(@types/node@22.20.8)':
+  '@inquirer/number@4.3.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/password@4.0.23(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/password@5.3.2(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/prompts@7.10.1(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/checkbox': 4.3.2(@types/node@22.20.8)
-      '@inquirer/confirm': 5.1.21(@types/node@22.20.8)
-      '@inquirer/editor': 4.2.23(@types/node@22.20.8)
-      '@inquirer/expand': 4.0.23(@types/node@22.20.8)
-      '@inquirer/input': 4.3.1(@types/node@22.20.8)
-      '@inquirer/number': 3.0.23(@types/node@22.20.8)
-      '@inquirer/password': 4.0.23(@types/node@22.20.8)
-      '@inquirer/rawlist': 4.1.11(@types/node@22.20.8)
-      '@inquirer/search': 3.2.2(@types/node@22.20.8)
-      '@inquirer/select': 4.4.2(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/prompts@8.8.2(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/checkbox': 5.3.2(@types/node@22.20.8)
-      '@inquirer/confirm': 6.4.2(@types/node@22.20.8)
-      '@inquirer/editor': 5.5.1(@types/node@22.20.8)
-      '@inquirer/expand': 5.2.2(@types/node@22.20.8)
-      '@inquirer/input': 5.2.2(@types/node@22.20.8)
-      '@inquirer/number': 4.3.2(@types/node@22.20.8)
-      '@inquirer/password': 5.3.2(@types/node@22.20.8)
-      '@inquirer/rawlist': 5.4.2(@types/node@22.20.8)
-      '@inquirer/search': 4.4.2(@types/node@22.20.8)
-      '@inquirer/select': 5.3.2(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/rawlist@4.1.11(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/rawlist@5.4.2(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/search@3.2.2(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
-      yoctocolors-cjs: 2.1.3
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/search@4.4.2(@types/node@22.20.8)':
-    dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
-    optionalDependencies:
-      '@types/node': 22.20.8
-
-  '@inquirer/select@4.4.2(@types/node@22.20.8)':
+  '@inquirer/password@4.0.23(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@22.20.8)
-      '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@22.20.8)
-      yoctocolors-cjs: 2.1.3
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/select@5.3.2(@types/node@22.20.8)':
+  '@inquirer/password@5.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/prompts@7.10.1(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/checkbox': 4.3.2(@types/node@26.6.12)
+      '@inquirer/confirm': 5.1.21(@types/node@26.6.12)
+      '@inquirer/editor': 4.2.23(@types/node@26.6.12)
+      '@inquirer/expand': 4.0.23(@types/node@26.6.12)
+      '@inquirer/input': 4.3.1(@types/node@26.6.12)
+      '@inquirer/number': 3.0.23(@types/node@26.6.12)
+      '@inquirer/password': 4.0.23(@types/node@26.6.12)
+      '@inquirer/rawlist': 4.1.11(@types/node@26.6.12)
+      '@inquirer/search': 3.2.2(@types/node@26.6.12)
+      '@inquirer/select': 4.4.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/prompts@8.8.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/checkbox': 5.3.2(@types/node@26.6.12)
+      '@inquirer/confirm': 6.4.2(@types/node@26.6.12)
+      '@inquirer/editor': 5.5.1(@types/node@26.6.12)
+      '@inquirer/expand': 5.2.2(@types/node@26.6.12)
+      '@inquirer/input': 5.2.2(@types/node@26.6.12)
+      '@inquirer/number': 4.3.2(@types/node@26.6.12)
+      '@inquirer/password': 5.3.2(@types/node@26.6.12)
+      '@inquirer/rawlist': 5.4.2(@types/node@26.6.12)
+      '@inquirer/search': 4.4.2(@types/node@26.6.12)
+      '@inquirer/select': 5.3.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/rawlist@4.1.11(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
+      yoctocolors-cjs: 2.1.3
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/rawlist@5.4.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/search@3.2.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
+      yoctocolors-cjs: 2.1.3
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/search@4.4.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@22.20.8)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/type@3.0.10(@types/node@22.20.8)':
+  '@inquirer/select@4.4.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 1.0.2
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/figures': 1.0.15
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
+      yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/type@4.0.7(@types/node@22.20.8)':
+  '@inquirer/select@5.3.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/figures': 2.1.1
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
-  '@inquirer/type@4.3.2(@types/node@22.20.8)':
+  '@inquirer/type@3.0.10(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
+
+  '@inquirer/type@4.0.7(@types/node@26.6.12)':
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/type@4.3.2(@types/node@26.6.12)':
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@isaacs/nonrecursive-glob-match@1.1.13': {}
 
@@ -9712,12 +9712,12 @@ snapshots:
 
   '@module-federation/third-party-dts-extractor@2.9.7': {}
 
-  '@module-federation/vite@1.26.0(typescript@6.0.3)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
+  '@module-federation/vite@1.26.0(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
     dependencies:
       '@module-federation/dts-plugin': 2.9.7(typescript@6.0.3)
       '@module-federation/runtime': 2.9.7
       '@module-federation/sdk': 2.9.7
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
     transitivePeerDependencies:
       - bufferutil
       - typescript
@@ -9903,9 +9903,9 @@ snapshots:
     dependencies:
       '@oclif/core': 4.14.0
 
-  '@oclif/plugin-not-found@3.3.0(@types/node@22.20.8)':
+  '@oclif/plugin-not-found@3.3.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/prompts': 7.10.1(@types/node@22.20.8)
+      '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       '@oclif/core': 4.14.0
       ansis: 3.17.0
       fast-levenshtein: 3.0.0
@@ -10249,7 +10249,7 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.5.1':
     optional: true
 
-  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
+  '@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.21
       artichokie: 0.4.6
@@ -10257,7 +10257,7 @@ snapshots:
       rolldown: 1.5.1
     optionalDependencies:
       '@babel/runtime': 7.29.20
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
 
   '@rolldown/pluginutils@1.1.2': {}
 
@@ -10298,11 +10298,11 @@ snapshots:
       nanoid: 6.0.2
       rxjs: 7.8.2
 
-  '@sanity/blueprints-init@0.4.0(2c8fd0e6dda12070114e3fe2920593af)':
+  '@sanity/blueprints-init@0.4.0(ec8450a5c795b11716fc3d1cd32ef17e)':
     dependencies:
-      '@sanity/blueprints': 0.41.2(624e5befffa8e02c05502715565191cf)
+      '@sanity/blueprints': 0.41.2(5e3abc89286a2f572061b9a9d155d0f3)
     optionalDependencies:
-      '@inquirer/prompts': 8.8.2(@types/node@22.20.8)
+      '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@sanity/cli-build'
       - jiti
@@ -10310,41 +10310,41 @@ snapshots:
 
   '@sanity/blueprints-parser@0.5.1': {}
 
-  '@sanity/blueprints@0.35.0(624e5befffa8e02c05502715565191cf)':
+  '@sanity/blueprints@0.35.0(5e3abc89286a2f572061b9a9d155d0f3)':
     dependencies:
       parse-duration: 2.2.0
     optionalDependencies:
-      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
       jiti: 2.7.0
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
 
-  '@sanity/blueprints@0.39.0(624e5befffa8e02c05502715565191cf)':
+  '@sanity/blueprints@0.39.0(5e3abc89286a2f572061b9a9d155d0f3)':
     dependencies:
       parse-duration: 2.2.0
     optionalDependencies:
-      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
       jiti: 2.7.0
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
 
-  '@sanity/blueprints@0.41.2(624e5befffa8e02c05502715565191cf)':
+  '@sanity/blueprints@0.41.2(5e3abc89286a2f572061b9a9d155d0f3)':
     dependencies:
       parse-duration: 2.2.0
     optionalDependencies:
-      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
       jiti: 2.7.0
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
 
-  '@sanity/cli-build@7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
+  '@sanity/cli-build@7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
     dependencies:
       '@oclif/core': 4.14.0
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
-      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/generate-help-url': 4.0.0
       '@sanity/schema': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
       '@sanity/telemetry': 1.1.0(react@19.3.1)
       '@sanity/types': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
-      '@sanity/workbench-cli': 2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
-      '@vitejs/plugin-react': 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@sanity/workbench-cli': 2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@vitejs/plugin-react': 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
       browserslist: 4.30.0
       chokidar: 6.0.1
       cjs-module-lexer: 2.3.0
@@ -10359,10 +10359,10 @@ snapshots:
       react: 19.3.1
       react-is: 19.3.1
       semver: 7.8.6
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       zod: 4.6.7
     optionalDependencies:
-      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
     transitivePeerDependencies:
       - '@babel/core'
       - '@babel/plugin-transform-runtime'
@@ -10392,10 +10392,10 @@ snapshots:
       - xstate
       - yaml
 
-  '@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)':
+  '@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.8)
-      '@inquirer/prompts': 8.8.2(@types/node@22.20.8)
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
       '@oclif/core': 4.14.0
       '@sanity/client': 8.18.0(vitest@5.1.2)
       boxen: 8.0.1
@@ -10410,7 +10410,7 @@ snapshots:
       obug: 3.0.0
       ora: 9.4.1
       rxjs: 7.8.2
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       wrap-ansi: 9.0.2
       zod: 4.6.7
     transitivePeerDependencies:
@@ -10429,23 +10429,23 @@ snapshots:
       - vitest
       - yaml
 
-  '@sanity/cli-setup@0.1.2(624e5befffa8e02c05502715565191cf)':
+  '@sanity/cli-setup@0.1.2(5e3abc89286a2f572061b9a9d155d0f3)':
     dependencies:
-      '@sanity/blueprints': 0.35.0(624e5befffa8e02c05502715565191cf)
+      '@sanity/blueprints': 0.35.0(5e3abc89286a2f572061b9a9d155d0f3)
     transitivePeerDependencies:
       - '@sanity/cli-build'
       - jiti
       - vite
 
-  '@sanity/cli@8.42.0(1a58c4ad38a201f16654a2b61811f556)':
+  '@sanity/cli@8.42.0(d233d65bff00c736072041d0d2aef3f4)':
     dependencies:
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
-      '@oclif/plugin-not-found': 3.3.0(@types/node@22.20.8)
-      '@sanity/blueprints': 0.39.0(624e5befffa8e02c05502715565191cf)
-      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
-      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
-      '@sanity/cli-setup': 0.1.2(624e5befffa8e02c05502715565191cf)
+      '@oclif/plugin-not-found': 3.3.0(@types/node@26.6.12)
+      '@sanity/blueprints': 0.39.0(5e3abc89286a2f572061b9a9d155d0f3)
+      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
+      '@sanity/cli-setup': 0.1.2(5e3abc89286a2f572061b9a9d155d0f3)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/codegen': 8.3.6(react@19.3.1)(typescript@6.0.3)
       '@sanity/descriptors': 1.3.0
@@ -10454,7 +10454,7 @@ snapshots:
       '@sanity/id-utils': 2.0.0
       '@sanity/import': 7.1.2(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(vitest@5.1.2)
       '@sanity/migrate': 8.0.6(@types/react@19.3.4)(vitest@5.1.2)(xstate@5.33.5)
-      '@sanity/runtime-cli': 17.30.0(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/runtime-cli': 17.30.0(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
       '@sanity/schema': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
       '@sanity/schema-descriptor-utils': 1.4.0
       '@sanity/telemetry': 1.1.0(react@19.3.1)
@@ -10462,10 +10462,10 @@ snapshots:
       '@sanity/types': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
       '@sanity/util': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
       '@sanity/validation': 6.28.2(@types/react@19.3.4)(typescript@6.0.3)(vitest@5.1.2)
-      '@sanity/workbench-cli': 2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/workbench-cli': 2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
       '@sanity/worker-channels': 2.0.0
       '@sanity/workflows': 0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2)
-      '@sanity/workflows-cli': 0.42.0(@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1))(@sanity/workflows@0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2))(react@19.3.1)(vitest@5.1.2)
+      '@sanity/workflows-cli': 0.42.0(@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1))(@sanity/workflows@0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2))(react@19.3.1)(vitest@5.1.2)
       '@vercel/frameworks': 3.35.2
       chokidar: 6.0.1
       console-table-printer: 2.16.4
@@ -10500,7 +10500,7 @@ snapshots:
       tar-stream: 3.3.0(bare-buffer@3.7.4)
       tinyglobby: 0.2.17
       valibot: 1.6.0(typescript@6.0.3)
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       which: 6.0.1
       wrap-ansi: 9.0.2
       yaml: 2.9.1
@@ -10664,14 +10664,14 @@ snapshots:
 
   '@sanity/json-match@1.0.5': {}
 
-  '@sanity/language-filter@4.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@sanity/language-filter@4.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@sanity/icons': 3.8.0(react@19.3.1)
       '@sanity/incompatible-plugin': 1.0.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sanity/ui': 3.5.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@sanity/util': 5.31.2(@types/react@19.3.4)
       react: 19.3.1
-      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
       styled-components: 6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
@@ -10771,21 +10771,21 @@ snapshots:
     optionalDependencies:
       prismjs: 1.30.0
 
-  '@sanity/runtime-cli@17.30.0(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
+  '@sanity/runtime-cli@17.30.0(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
     dependencies:
       '@architect/hydrate': 6.0.2
       '@architect/inventory': 6.1.0
       '@aws/durable-execution-sdk-js': 3.3.0
       '@aws/durable-execution-sdk-js-testing': 1.4.2(@aws/durable-execution-sdk-js@3.3.0)
-      '@inquirer/prompts': 8.8.2(@types/node@22.20.8)
+      '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
       '@sanity-labs/oclif-plugin-skills-flag': 0.3.1(@oclif/core@4.14.0)
-      '@sanity/blueprints': 0.41.2(624e5befffa8e02c05502715565191cf)
-      '@sanity/blueprints-init': 0.4.0(2c8fd0e6dda12070114e3fe2920593af)
+      '@sanity/blueprints': 0.41.2(5e3abc89286a2f572061b9a9d155d0f3)
+      '@sanity/blueprints-init': 0.4.0(ec8450a5c795b11716fc3d1cd32ef17e)
       '@sanity/blueprints-parser': 0.5.1
-      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
-      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
+      '@sanity/cli-build': 7.7.5(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(rolldown@1.5.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)
+      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       adm-zip: 0.6.1
       array-treeify: 0.2.0
@@ -10800,7 +10800,7 @@ snapshots:
       strip-ansi: 7.2.0
       tar-fs: 3.1.4(bare-buffer@3.7.4)
       tar-stream: 3.3.0(bare-buffer@3.7.4)
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       ws: 8.23.4
       xdg-basedir: 5.1.0
     transitivePeerDependencies:
@@ -11044,7 +11044,7 @@ snapshots:
       - typescript
       - vitest
 
-  '@sanity/vision@6.28.2(@babel/runtime@7.29.20)(@codemirror/lint@6.9.7)(@codemirror/theme-one-dark@6.1.2)(codemirror@6.0.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.2)':
+  '@sanity/vision@6.28.2(@babel/runtime@7.29.20)(@codemirror/lint@6.9.7)(@codemirror/theme-one-dark@6.1.2)(codemirror@6.0.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.2)':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/commands': 6.11.2
@@ -11073,7 +11073,7 @@ snapshots:
       react: 19.3.1
       react-rx: 7.1.1(react@19.3.1)(rxjs@7.8.2)
       rxjs: 7.8.2
-      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
       ui5: '@sanity/ui@5.0.0-alpha.30(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       use-effect-event: 2.0.4(react@19.3.1)
     transitivePeerDependencies:
@@ -11107,7 +11107,7 @@ snapshots:
     optionalDependencies:
       '@sanity/types': 7.1.0(@types/react@19.3.4)(vitest@5.1.2)
 
-  '@sanity/visual-editing@6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)':
+  '@sanity/visual-editing@6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)':
     dependencies:
       '@sanity/comlink': 4.1.2
       '@sanity/icons': 5.4.1(react@19.3.1)
@@ -11130,7 +11130,7 @@ snapshots:
       xstate: 5.33.5
     optionalDependencies:
       '@sanity/client': 8.18.0(vitest@5.1.2)
-      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - remix
@@ -11139,20 +11139,20 @@ snapshots:
 
   '@sanity/webhook@4.0.4': {}
 
-  '@sanity/workbench-cli@2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
+  '@sanity/workbench-cli@2.24.1(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react@19.3.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(react@19.3.1)(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)(yaml@2.9.1)':
     dependencies:
       '@module-federation/runtime': 2.9.7
-      '@module-federation/vite': 1.26.0(typescript@6.0.3)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
-      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
+      '@module-federation/vite': 1.26.0(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/sdk': 3.22.0(@types/react@19.3.4)(immer@10.1.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(vitest@5.1.2)(xstate@5.33.5)
       '@sanity/types': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
-      '@vitejs/plugin-react': 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@vitejs/plugin-react': 6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
       form-data: 4.0.7
       open: 11.0.4
       rxjs: 7.8.2
       semver: 7.8.6
       tar: 8.1.12
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@noble/hashes'
@@ -11185,11 +11185,11 @@ snapshots:
 
   '@sanity/worker-channels@2.0.0': {}
 
-  '@sanity/workflows-cli@0.42.0(@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1))(@sanity/workflows@0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2))(react@19.3.1)(vitest@5.1.2)':
+  '@sanity/workflows-cli@0.42.0(@sanity/cli-core@3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1))(@sanity/workflows@0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2))(react@19.3.1)(vitest@5.1.2)':
     dependencies:
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
-      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@22.20.8)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
+      '@sanity/cli-core': 3.19.1(@noble/hashes@2.5.1)(@types/node@26.6.12)(esbuild@0.28.1)(terser@5.39.0)(tsx@4.23.8)(vitest@5.1.2)(yaml@2.9.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/telemetry': 1.1.0(react@19.3.1)
       '@sanity/workflows': 0.42.0(@types/react@19.3.4)(react@19.3.1)(typescript@6.0.3)(vitest@5.1.2)
@@ -11487,7 +11487,7 @@ snapshots:
       picocolors: 1.1.1
       redent: 3.0.0
     optionalDependencies:
-      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -11545,9 +11545,9 @@ snapshots:
 
   '@types/json5@0.0.29': {}
 
-  '@types/node@22.20.8':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
   '@types/prismjs@1.26.6': {}
 
@@ -11565,7 +11565,7 @@ snapshots:
 
   '@types/set-cookie-parser@2.4.10':
     dependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
 
   '@types/statuses@2.0.6': {}
 
@@ -11926,9 +11926,9 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@vercel/analytics@2.0.1(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
-      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
   '@vercel/error-utils@2.2.2': {}
@@ -11941,12 +11941,12 @@ snapshots:
 
   '@vercel/stega@1.1.0': {}
 
-  '@vitejs/plugin-react@6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.4.0(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
     optionalDependencies:
-      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@rolldown/plugin-babel': 0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
     dependencies:
@@ -11958,7 +11958,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.2.0': {}
 
@@ -11966,15 +11966,15 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.2.0
 
-  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.2
     optionalDependencies:
-      msw: 2.15.0(@types/node@22.20.8)(typescript@6.0.3)
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      msw: 2.15.0(@types/node@26.6.12)(typescript@6.0.3)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -13329,7 +13329,7 @@ snapshots:
     dependencies:
       undici: 7.30.5
     optionalDependencies:
-      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
 
   get-latest-version@6.0.1:
     dependencies:
@@ -14128,9 +14128,9 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3):
+  msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3):
     dependencies:
-      '@inquirer/confirm': 6.1.1(@types/node@22.20.8)
+      '@inquirer/confirm': 6.1.1(@types/node@26.6.12)
       '@mswjs/interceptors': 0.41.9
       '@open-draft/deferred-promise': 3.0.0
       '@types/statuses': 2.0.6
@@ -14178,7 +14178,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  next-intl@4.17.5(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+  next-intl@4.17.5(@swc/helpers@0.5.24)(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@eloqnt/extractor': 0.1.2(@swc/helpers@0.5.24)
       '@eloqnt/icu-minify': 4.16.1
@@ -14188,7 +14188,7 @@ snapshots:
       '@parcel/watcher': 2.6.0
       '@swc/core': 1.16.32(@swc/helpers@0.5.24)
       negotiator: 1.1.0
-      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       use-intl: 4.16.2(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
@@ -14196,21 +14196,21 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  next-sanity@13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2):
+  next-sanity@13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2):
     dependencies:
       '@portabletext/react': 8.0.3(react@19.3.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/generate-help-url': 4.0.0
       '@sanity/image-url': 2.2.0
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0(vitest@5.1.2))
-      '@sanity/visual-editing': 6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)
+      '@sanity/visual-editing': 6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)(vitest@5.1.2)
       '@sanity/webhook': 4.0.4
       groq: 7.1.0
       history: 5.3.0
-      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
       styled-components: 6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@sveltejs/kit'
@@ -14226,7 +14226,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -14247,7 +14247,7 @@ snapshots:
       '@next/swc-win32-arm64-msvc': 16.5.3
       '@next/swc-win32-x64-msvc': 16.5.3
       '@playwright/test': 1.66.1
-      sharp: 0.35.6(@types/node@22.20.8)
+      sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@babel/core'
       - '@next/safe-image-optimization-wasm32'
@@ -14867,23 +14867,23 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sanity-plugin-internationalized-array@5.3.12(128631648b4764a3e6fe50cc9aa234da):
+  sanity-plugin-internationalized-array@5.3.12(0877be258fd3d6d3772f37bd40594cb4):
     dependencies:
       '@sanity/icons': 5.4.1(react@19.3.1)
-      '@sanity/language-filter': 4.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@sanity/language-filter': 4.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2))(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@sanity/ui': 4.4.17(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@sanity/util': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
       lodash-es: 4.18.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
+      sanity: 6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2)
     transitivePeerDependencies:
       - '@types/react'
       - remix
       - styled-components
       - vitest
 
-  sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@22.20.8)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2):
+  sanity@6.28.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(@noble/hashes@2.5.1)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.21)(@babel/runtime@7.29.20)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)))(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.1)(immer@10.1.3)(jiti@2.7.0)(prismjs@1.30.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(terser@5.39.0)(tsx@4.23.8)(typescript@6.0.3)(vitest@5.1.2):
     dependencies:
       '@algorithm.ts/lcs': 4.0.6
       '@date-fns/tz': 1.5.0
@@ -14911,7 +14911,7 @@ snapshots:
       '@sanity/access-ui': 6.28.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.1.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(vitest@5.1.2)
       '@sanity/asset-utils': 2.3.0
       '@sanity/bifur-client': 3.0.1
-      '@sanity/cli': 8.42.0(1a58c4ad38a201f16654a2b61811f556)
+      '@sanity/cli': 8.42.0(d233d65bff00c736072041d0d2aef3f4)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/color': 3.0.9
       '@sanity/comlink': 4.1.2
@@ -15092,7 +15092,7 @@ snapshots:
 
   shallowequal@1.1.0: {}
 
-  sharp@0.35.6(@types/node@22.20.8):
+  sharp@0.35.6(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -15123,7 +15123,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
     optional: true
 
   shebang-command@2.0.0:
@@ -15477,14 +15477,14 @@ snapshots:
 
   ts-brand@0.2.0: {}
 
-  ts-node@10.9.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@types/node@22.20.8)(typescript@6.0.3):
+  ts-node@10.9.2(@swc/core@1.16.32(@swc/helpers@0.5.24))(@types/node@26.6.12)(typescript@6.0.3):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.12
       '@tsconfig/node12': 1.0.11
       '@tsconfig/node14': 1.0.3
       '@tsconfig/node16': 1.0.4
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       acorn: 8.17.0
       acorn-walk: 8.3.5
       arg: 4.1.3
@@ -15598,7 +15598,7 @@ snapshots:
       has-symbols: 1.1.0
       which-boxed-primitive: 1.1.1
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
   undici@7.30.1: {}
 
@@ -15766,7 +15766,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1):
+  vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -15774,7 +15774,7 @@ snapshots:
       rolldown: 1.5.1
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       esbuild: 0.28.1
       fsevents: 2.3.3
       jiti: 2.7.0
@@ -15783,10 +15783,10 @@ snapshots:
       tsx: 4.23.8
       yaml: 2.9.1
 
-  vitest@5.1.2(@edge-runtime/vm@3.2.0)(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)):
+  vitest@5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@27.4.0(@noble/hashes@2.5.1))(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@22.20.8)(typescript@6.0.3))(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@26.6.12)(typescript@6.0.3))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -15797,11 +15797,11 @@ snapshots:
       tinybench: 6.2.6
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      vite: 8.4.5(@types/node@22.20.8)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.39.0)(tsx@4.23.8)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@edge-runtime/vm': 3.2.0
-      '@types/node': 22.20.8
+      '@types/node': 26.6.12
       '@vitest/coverage-v8': 5.1.2(vitest@5.1.2)
       jsdom: 27.4.0(@noble/hashes@2.5.1)
     transitivePeerDependencies:
