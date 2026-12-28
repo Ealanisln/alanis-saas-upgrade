@@ -7,13 +7,6 @@
 **Priority:** P2
 The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, and `e2e/visual-editing.spec.ts` asserts the public site ships no overlay, but nothing exercises the real handshake. That e2e needs a real Sanity project with an authenticated Studio session and a Viewer `SANITY_API_READ_TOKEN`. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
 
-## CI / Infrastructure
-
-### Run the Sanity Studio e2e spec in CI
-
-**Priority:** P1
-`e2e/sanity-studio.spec.ts` self-skips when `NEXT_PUBLIC_SANITY_PROJECT_ID` is the `ci-placeholder` fallback, so the riskiest surface (embedded Studio) is still not exercised by the pipeline. The workflow side is done: `.github/workflows/ci.yml` now reads `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` from repository variables (then same-named secrets, then the placeholders). Remaining: the repo owner sets those three under Settings → Secrets and variables → Actions → Variables (no write token needed), then confirms the 7 studio tests run and pass on the next CI run.
-
 ## Proxy / Routing
 
 ### Measure the CDN effect of the conditional x-locale cookie
@@ -43,6 +36,12 @@ Turnstile single-use tokens are the throttle on the public contact action; witho
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
 ## Completed
+
+### Run the Sanity Studio e2e spec in CI
+
+**Priority:** P1
+`e2e/sanity-studio.spec.ts` self-skips when `NEXT_PUBLIC_SANITY_PROJECT_ID` is the `ci-placeholder` fallback, so the embedded Studio was not exercised by the pipeline. `.github/workflows/ci.yml` reads the three Sanity values from repository variables (then same-named secrets, then fallbacks), and `NEXT_PUBLIC_SANITY_PROJECT_ID` has been set as a repository variable since 2026-12-22. `NEXT_PUBLIC_SANITY_DATASET` and `NEXT_PUBLIC_SANITY_API_VERSION` are not set and use the workflow fallbacks (`production`, `2024-01-14`), which is enough. Verified in the E2E job log of PR #123: all 7 studio tests ran and passed, 155 passed in total, none skipped.
+**Completed:** 2026-12-28 (verification only, no code change)
 
 ### Deferred redesign sub-items: dead shadcn token cleanup
 
