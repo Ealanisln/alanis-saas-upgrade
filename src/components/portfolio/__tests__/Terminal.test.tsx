@@ -7,7 +7,9 @@ import Terminal from "../Terminal";
 // next-intl is mocked in vitest.setup.ts: t(key) echoes the key, so output
 // lines render as "term1" etc. — the typed commands themselves are literals.
 
-// jsdom ships no matchMedia; the component treats that as "motion allowed".
+// jsdom ships its own matchMedia since 31.1, so no test may rely on it being
+// absent or on its default answer: every test installs one of the two stubs
+// below, and afterEach restores the original through vi.unstubAllGlobals().
 function stubReducedMotion(initial: boolean) {
   let matches = initial;
   const listeners = new Set<() => void>();
@@ -32,6 +34,12 @@ function stubReducedMotion(initial: boolean) {
   };
 }
 
+// Environments without matchMedia; the component treats that as "motion
+// allowed" and must not call the missing function.
+function removeMatchMedia() {
+  vi.stubGlobal("matchMedia", undefined);
+}
+
 function expectFinishedScript(container: HTMLElement) {
   expect(screen.getByText(/whoami/)).toBeInTheDocument();
   expect(screen.getByText(/cat stack\.txt/)).toBeInTheDocument();
@@ -48,6 +56,8 @@ function expectFinishedScript(container: HTMLElement) {
 describe("Terminal", () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    // Default for every test: matchMedia exists and motion is allowed
+    stubReducedMotion(false);
   });
 
   afterEach(() => {
@@ -98,6 +108,37 @@ describe("Terminal", () => {
     // Nothing left to fire → no post-unmount setState
     act(() => {
       vi.runAllTimers();
+    });
+  });
+
+  describe("without matchMedia", () => {
+    beforeEach(() => {
+      removeMatchMedia();
+    });
+
+    it("runs in an environment where matchMedia is really absent", () => {
+      expect(typeof window.matchMedia).not.toBe("function");
+    });
+
+    it("replays the script as if motion were allowed", () => {
+      const { container } = render(<Terminal />);
+      // Pre-typing frame first: the finished script is not shown at once
+      expect(screen.getByText("termUser")).toBeInTheDocument();
+      expect(screen.queryByText(/whoami/)).not.toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(30_000);
+      });
+      expectFinishedScript(container);
+    });
+
+    it("unmounts without pending timers", () => {
+      const { unmount } = render(<Terminal />);
+      act(() => {
+        vi.advanceTimersByTime(700); // mid-typing
+      });
+      unmount();
+      expect(vi.getTimerCount()).toBe(0);
     });
   });
 
