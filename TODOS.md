@@ -7,19 +7,23 @@
 **Priority:** P2
 The Studio → Presentation → enable → edit → click-to-edit loop is only verified by hand. Unit tests cover the draft-mode client selection and both `/api/draft-mode` routes, and `e2e/visual-editing.spec.ts` asserts the public site ships no overlay, but nothing exercises the real handshake. That e2e needs a real Sanity project with an authenticated Studio session and a Viewer `SANITY_API_READ_TOKEN`. Note: Presentation does not work in Safari at all (sanity-io/sanity#12806, open) — use Chrome for any e2e run.
 
-## Proxy / Routing
-
-### Measure the CDN effect of the conditional x-locale cookie
-
-**Priority:** P3
-`src/proxy.ts` now only sets `x-locale` when its value changes, but the Vercel cache-hit behavior was never measured before or after. Compare `x-vercel-cache` HIT/MISS ratios on ISR pages (home, blog) for returning visitors once the change is deployed.
-
 ## Content / Assets
 
 ### Replace placeholder image slots with real screenshots
 
 **Priority:** P1
-The project cards (Consumer Lending 4:3, Ready Set + Destino SF 16:10) and the blog-fallback cover render neutral `bg-slot` placeholder blocks per the handoff. Source real product screenshots and drop them in. Also: several Sanity posts lack EN translations (Spanish titles show on the EN page via fallback), `publishedAt`, and categories — fix in Studio.
+The project cards (Consumer Lending 4:3, Ready Set + Destino SF 16:10) and the blog-fallback cover render neutral `bg-slot` placeholder blocks per the handoff. Source real product screenshots and drop them in.
+
+### Fix the blog content gaps in Sanity Studio
+
+**Priority:** P1
+Audit of the 12 published posts through the public API on 2026-12-29; only `hola-mundo-in-spanish` has no gaps. Content work in Studio, no code.
+
+- **Spanish text in the `en` title slot, no `es` title (4):** `introduccion-a-next-js`, `5-formas-de-ganar-dinero-como-desarrollador-junior`, `model-context-protocol-mcp-la-revolucion-silenciosa-que-esta-transformando-nuestro-uso-de-la-ia`, `los-nuevos-desarrolladores-no-saben-programar-y-la-ia-tiene-la-culpa`. No fallback is involved: the EN pages show the Spanish title and the JSON-LD labels it as English. Move the text to `es` and write a real EN title; check the excerpt and body of each for the same problem.
+- **No `es` title, English only (3):** `hello-world`, `demystifying-server-side-rendering-in-react-with-next-js-a-simple-guide-for-beginners`, `creating-responsive-content-with-tailwind-css-and-next-js`. `/es` falls back to the English text.
+- **No `publishedAt` (3):** `5-formas-de-ganar-dinero-como-desarrollador-junior`, `why-websites-dont-generate-clients`, `s3-explorer-self-hosted-console-for-any-s3-storage`. The post page shows no date; the home section substitutes `_createdAt`.
+- **No category (5):** `claude-code`, `model-context-protocol-mcp-…`, `why-websites-dont-generate-clients`, `creating-responsive-content-with-tailwind-css-and-next-js`, `los-nuevos-desarrolladores-…`. The home blog section shows no category chip for them.
+- **Also reported by the audit, not double-checked:** 8 posts without image alt text (the site falls back to the title), and the three category documents carry only an `en` title, one of them "Desarrollo web".
 
 ## Contact form
 
@@ -36,6 +40,12 @@ Turnstile single-use tokens are the throttle on the public contact action; witho
 `script-src` keeps `'unsafe-inline'`, which blunts the CSP's XSS protection. Move to nonce-based script-src (Next.js supports nonces via the proxy/headers) or hashes. From the v0.6.0 release review. Investigated 2026-12-21, not implemented: nonces require every page to render dynamically (no ISR, no CDN-cached HTML) and the CSP to move from `next.config.js` into `src/proxy.ts`. The site is already fully dynamic because `src/app/layout.tsx` calls `cookies()`, so nonces cost nothing today but would rule out ever restoring static/ISR rendering. Decide that first.
 
 ## Completed
+
+### Measure the CDN effect of the conditional x-locale cookie
+
+**Priority:** P3
+Measured on 2026-12-29 against `www.alanis.dev` (home and blog, both locales, with and without the `x-locale` cookie): every HTML response is `x-vercel-cache: MISS` with `cache-control: private, no-cache, no-store`, 24 of 24, while a static asset returns HIT. The conditional cookie works (a visitor who already sends `x-locale` does not get it set again) but cannot affect caching: `src/app/layout.tsx` calls `cookies()`, which makes every route dynamic, so the `revalidate` exports on the home page and blog index are inert. A before/after comparison was not possible because the unconditional behavior is no longer deployed. Whether the site should be CDN-cached at all is the same static-versus-dynamic decision as "CSP hardening" above.
+**Completed:** 2026-12-29 (measurement only, no code change)
 
 ### Run the Sanity Studio e2e spec in CI
 
